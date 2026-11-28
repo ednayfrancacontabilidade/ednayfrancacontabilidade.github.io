@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ednayfrancacontabilidade.github.io/sitemap.xml
