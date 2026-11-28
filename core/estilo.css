@@ -112,50 +112,90 @@ img { max-width: 100%; height: auto; }
   position: sticky;
   top: 0;
   z-index: 30;
-  background: color-mix(in srgb, var(--papel) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--papel) 92%, transparent);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--borda);
+  box-shadow: 0 1px 14px rgba(15, 42, 4, .05);
+}
+.topo::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ouro), rgba(240, 190, 50, 0) 60%);
+  opacity: .65;
 }
 
 .topo__linha {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 66px;
+  gap: 12px;
+  min-height: 72px;
 }
 
 .marca {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
   color: var(--tinta);
-  line-height: 1.15;
 }
-.marca strong {
+.marca__selo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--verde-grad);
+  border: 1px solid rgba(240, 190, 50, .5);
+  color: var(--ouro);
+  font-family: var(--fonte-titulo);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+.marca__texto { display: flex; flex-direction: column; line-height: 1.15; }
+.marca__texto strong {
   font-family: var(--fonte-titulo);
   font-size: 1.12rem;
 }
-.marca small {
+.marca__texto small {
   font-size: .72rem;
   color: var(--texto-suave);
   letter-spacing: .16em;
   text-transform: uppercase;
 }
 
-.topo nav { display: flex; align-items: center; gap: 6px; }
+.topo nav { display: flex; align-items: center; gap: 4px; }
 .topo nav a {
+  position: relative;
   text-decoration: none;
   color: var(--texto-suave);
-  font-size: .9rem;
-  padding: 8px 10px;
+  font-size: .92rem;
+  font-weight: 600;
+  padding: 9px 11px;
   border-radius: var(--raio-pequeno);
-  transition: background-color .12s ease, color .12s ease;
+  transition: color .15s ease;
 }
-.topo nav a:hover { background: var(--marca-clara); color: var(--link); }
-.topo nav a[aria-current="page"] { background: var(--marca-clara); color: var(--tinta); font-weight: 600; }
+.topo nav a::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ouro);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .2s ease;
+}
+.topo nav a:hover { color: var(--link); }
+.topo nav a:hover::after,
+.topo nav a[aria-current="page"]::after { transform: scaleX(1); }
+.topo nav a[aria-current="page"] { color: var(--tinta); }
 
-.topo__cta { min-height: 38px; padding: 0 14px; font-size: .85rem; }
+.topo__cta { min-height: 42px; padding: 0 16px; font-size: .87rem; }
 
 @keyframes entrar {
   from { opacity: 0; transform: translateY(12px); }
@@ -329,11 +369,11 @@ img { max-width: 100%; height: auto; }
 }
 
 .botao--ouro {
-  background: var(--ouro);
+  background: linear-gradient(180deg, #f6d97a, #f0be32);
   color: #182609;
   box-shadow: 0 6px 16px rgba(240, 190, 50, .3);
 }
-.botao--ouro:hover { background: #e2ae21; color: #182609; transform: translateY(-2px); }
+.botao--ouro:hover { color: #182609; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(240, 190, 50, .42); }
 
 .botao--contorno {
   background: transparent;
@@ -531,9 +571,14 @@ a.cartao:hover {
 }
 
 @media (max-width: 640px) {
-  .topo nav a { font-size: .82rem; padding: 6px 8px; }
-  .topo__cta { display: none; }
-  .marca small { display: none; }
+  .topo__linha { min-height: 62px; }
+  .marca__selo { width: 36px; height: 36px; border-radius: 10px; font-size: .95rem; }
+  .marca__texto small { display: none; }
+  .topo nav a { font-size: .82rem; padding: 7px 8px; }
+  .nav-inicio { display: none; }
+  .topo__cta { width: 44px; min-height: 44px; padding: 0; flex: none; }
+  .topo__cta .topo__cta-rotulo { display: none; }
+  .topo__cta .botao__icone { width: 20px; height: 20px; }
   .hero { border-radius: 18px; margin-top: 16px; }
   .acoes .botao { width: 100%; }
   .grade { grid-template-columns: 1fr; }
