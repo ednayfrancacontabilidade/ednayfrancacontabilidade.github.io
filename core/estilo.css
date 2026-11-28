@@ -528,6 +528,23 @@ a.cartao:hover {
   100% { box-shadow: 0 0 0 0 rgba(127, 208, 166, 0); }
 }
 
+.selo-breve {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-family: var(--fonte-mono);
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ouro);
+  border: 1px solid rgba(240, 190, 50, .45);
+  background: rgba(240, 190, 50, .07);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
 .indice {
   display: flex;
   flex-wrap: wrap;
@@ -691,7 +708,7 @@ a.cartao:hover {
   .marca__selo { width: 36px; height: 36px; border-radius: 10px; font-size: .95rem; }
   .marca__texto small { display: none; }
   .topo nav a { font-size: .82rem; padding: 7px 8px; }
-  .nav-inicio { display: none; }
+  .nav-inicio, .nav-contato { display: none; }
   .topo__cta { width: 44px; min-height: 44px; padding: 0; flex: none; }
   .topo__cta .topo__cta-rotulo { display: none; }
   .topo__cta .botao__icone { width: 20px; height: 20px; }
