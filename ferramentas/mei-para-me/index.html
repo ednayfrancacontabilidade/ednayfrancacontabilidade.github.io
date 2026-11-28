@@ -54,7 +54,7 @@
     <section class="secao">
       <div class="painel">
         <h2>Simule com seu faturamento</h2>
-        <p>Digite sua média mensal de vendas (receita bruta — tudo o que a empresa fatura, sem descontar despesas):</p>
+        <p>Digite sua média mensal de vendas (receita bruta — tudo o que a empresa fatura, sem descontar despesas). A simulação aceita até R$ 1 milhão por mês:</p>
         <div class="campo-valor">
           <label for="faturamento">Faturamento médio por mês (R$)</label>
           <input id="faturamento" type="number" min="0" step="50" inputmode="decimal" placeholder="ex.: 6500" />
@@ -176,6 +176,17 @@
           '<span class="resultado__rotulo">Hmm</span>' +
           '<div class="resultado__valor">Número inválido</div>' +
           '<p class="resultado__total">Digite um valor a partir de zero.</p>';
+        return;
+      }
+
+      if (calc.acima_limite) {
+        resultado.hidden = false;
+        acoes.hidden = false;
+        resultado.innerHTML =
+          '<span class="resultado__rotulo">Faturamento informado: ' + moeda(calc.mensal) + ' por mês</span>' +
+          '<div class="resultado__valor">Fora do alcance desta simulação</div>' +
+          '<p class="resultado__total">Esse patamar já vive muito além do MEI e do ME — pede análise de regime tributário sob medida (Simples acima do ME, Lucro Presumido...). A Ednay faz essa conta com você.</p>';
+        cta.href = 'https://wa.me/5581984474821?text=' + encodeURIComponent('Olá, Ednay! Faturei em média ' + moeda(calc.mensal) + ' por mês e quero uma análise de regime tributário.');
         return;
       }
 

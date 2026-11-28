@@ -26,6 +26,10 @@
 
     function centavos(n) { return Math.round(n * 100) / 100; }
 
+    if (regra.limite_simulacao_mensal != null && mensal > regra.limite_simulacao_mensal) {
+      return { acima_limite: true, mensal: centavos(mensal) };
+    }
+
     var anual = centavos(mensal * 12);
     var tetoExcesso = centavos(regra.teto_mei * (1 + (regra.margem_excesso_pct || 0) / 100));
 

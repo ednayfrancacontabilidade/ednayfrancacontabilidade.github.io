@@ -9,9 +9,21 @@ const regraValida = {
   teto_2027: 110000,
   teto_2028: 140000,
   teto_me_simples: 360000,
+  limite_simulacao_mensal: 1000000,
   status: 'validado',
   revisado_por: 'Ednay França'
 };
+
+const noLimite = simularMeiParaMe(1000000, regraValida);
+assert.strictEqual(noLimite.estado, 'estourou');
+assert.strictEqual(noLimite.anual, 12000000);
+
+const acimaLimite = simularMeiParaMe(1000001, regraValida);
+assert.strictEqual(acimaLimite.acima_limite, true);
+assert.strictEqual(acimaLimite.mensal, 1000001);
+
+assert.strictEqual(simularMeiParaMe(5000000, regraValida).acima_limite, true);
+assert.strictEqual(simularMeiParaMe(1000001, { ...regraValida, limite_simulacao_mensal: null }).acima_limite, undefined);
 
 const dentro = simularMeiParaMe(5000, regraValida);
 assert.strictEqual(dentro.estado, 'dentro');
