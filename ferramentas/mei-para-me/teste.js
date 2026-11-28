@@ -1,5 +1,15 @@
 const assert = require('assert');
-const { simularMeiParaMe, situacaoRegra } = require('./calculo.js');
+const { simularMeiParaMe, sanitizarEntrada, situacaoRegra } = require('./calculo.js');
+
+assert.strictEqual(sanitizarEntrada('6500', 10), '6500');
+assert.strictEqual(sanitizarEntrada('6500,50', 10), '6500.50');
+assert.strictEqual(sanitizarEntrada('6.500,50', 10), '6500.50');
+assert.strictEqual(sanitizarEntrada('1.234,56', 10), '1234.56');
+assert.strictEqual(sanitizarEntrada('1234.567', 10), '1234.56');
+assert.strictEqual(sanitizarEntrada('99999999999', 10), '9999999999');
+assert.strictEqual(sanitizarEntrada('12a3!@#', 10), '123');
+assert.strictEqual(sanitizarEntrada('abc', 10), '');
+assert.strictEqual(sanitizarEntrada(null, 10), '');
 
 const regraValida = {
   vigencia_inicio: '2026-01-01',

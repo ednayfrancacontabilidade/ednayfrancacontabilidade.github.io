@@ -57,7 +57,7 @@
         <p>Digite sua média mensal de vendas (receita bruta — tudo o que a empresa fatura, sem descontar despesas). A simulação aceita até R$ 1 milhão por mês:</p>
         <div class="campo-valor">
           <label for="faturamento">Faturamento médio por mês (R$)</label>
-          <input id="faturamento" type="number" min="0" step="50" inputmode="decimal" placeholder="ex.: 6500" />
+          <input id="faturamento" type="text" inputmode="decimal" maxlength="10" placeholder="ex.: 6500 ou 6500,50" />
         </div>
 
         <div class="resultado" id="resultado" aria-live="polite"></div>
@@ -238,6 +238,8 @@
     }
 
     entrada.addEventListener('input', function () {
+      var limpo = CalculoMeiParaMe.sanitizarEntrada(entrada.value, 10);
+      if (limpo !== entrada.value) entrada.value = limpo;
       try { localStorage.setItem(CHAVE, entrada.value); } catch (e) {}
       render();
     });
@@ -248,7 +250,7 @@
       render();
     });
 
-    try { entrada.value = localStorage.getItem(CHAVE) || ''; } catch (e) {}
+    try { entrada.value = CalculoMeiParaMe.sanitizarEntrada(localStorage.getItem(CHAVE) || '', 10); } catch (e) {}
     render();
   })();
   </script>

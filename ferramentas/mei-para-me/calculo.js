@@ -55,8 +55,20 @@
     };
   }
 
+  function sanitizarEntrada(bruto, limiteCaracteres) {
+    var s = String(bruto == null ? '' : bruto);
+    s = s.replace(/[^\d.,]/g, '');
+    s = s.replace(/[.,](?=[^.,]*[.,])/g, '');
+    s = s.replace(',', '.');
+    var pos = s.indexOf('.');
+    if (pos !== -1) s = s.slice(0, pos + 3);
+    if (limiteCaracteres) s = s.slice(0, limiteCaracteres);
+    return s;
+  }
+
   var api = {
     simularMeiParaMe: simularMeiParaMe,
+    sanitizarEntrada: sanitizarEntrada,
     regraVigenteEm: regraVigenteEm,
     situacaoRegra: situacaoRegra
   };
