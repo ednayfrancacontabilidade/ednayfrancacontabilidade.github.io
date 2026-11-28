@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2a04">
+  <title>Calculadora do DAS do MEI — Ednay França Contabilidade</title>
+  <meta name="description" content="Quanto custa ser MEI por mês? Calcule o valor do DAS conforme sua atividade: comércio, serviços ou ambos. Sem cadastro, direto no navegador.">
+  <link rel="canonical" href="https://ednayfrancacontabilidade.github.io/ferramentas/das-mei/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../core/estilo.css">
+</head>
+<body>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo__linha">
+      <a class="marca" href="../../">
+        <span class="marca__selo" aria-hidden="true">EF</span>
+        <span class="marca__texto">
+          <strong>Ednay França</strong>
+          <small>Contabilidade</small>
+        </span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a class="nav-inicio" href="../../">Início</a>
+        <a href="../../servicos/">Serviços</a>
+        <a href="../" aria-current="page">Ferramentas</a>
+        <a class="nav-contato" href="../../contato/">Contato</a>
+      </nav>
+      <a class="botao botao--verde topo__cta" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Quero%20abrir%20meu%20MEI%20e%20entender%20o%20valor%20do%20DAS.">
+        <svg class="botao__icone" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.3-2.2c2.3 1.3 5 1.9 7.7 1.9 8.8 0 16-7.2 16-16S24.8 0 16 0zm0 29.2c-2.4 0-4.8-.6-6.9-1.8l-.5-.3-4.9 1.3 1.3-4.8-.3-.5c-1.3-2.1-2-4.5-2-7.1C2.7 8.7 8.7 2.7 16 2.7S29.3 8.7 29.3 16 23.3 29.2 16 29.2zm7.4-9.8c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.3-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.2-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.4 3.9 1.6 4.2c.2.3 2.9 4.4 7 6.2 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-2 .3-1 .3-1.8.2-2-.1-.2-.3-.3-.7-.5z"/></svg>
+        <span class="topo__cta-rotulo">WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container">
+
+    <section class="hero">
+      <div class="hero__texto">
+        <span class="selo-capa">Ferramenta 01 · DAS do MEI</span>
+        <h1>Quanto custa ser <em>MEI</em> por mês?</h1>
+        <p>O DAS é a guia mensal do MEI. Escolha o tipo da sua atividade e veja o valor vigente — sem cadastro, direto no navegador.</p>
+        <ul class="hero__temas">
+          <li>Valor mensal</li>
+          <li>Composição detalhada</li>
+          <li>Custo em 12 guias</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="painel">
+        <h2>Calcule em 10 segundos</h2>
+        <p>Sua atividade como MEI é de comércio/indústria, de serviços — ou as duas juntas? Toque numa opção:</p>
+        <div class="chips" role="group" aria-label="Tipo de atividade">
+          <button type="button" class="chip" data-atividade="comercio" aria-pressed="false">Comércio / Indústria</button>
+          <button type="button" class="chip" data-atividade="servicos" aria-pressed="false">Serviços</button>
+          <button type="button" class="chip" data-atividade="ambos" aria-pressed="false">Comércio + Serviços</button>
+        </div>
+
+        <div class="resultado" id="resultado" aria-live="polite"></div>
+
+        <p class="aviso-legal"><strong>Ferramenta auxiliar de organização e estimativa.</strong> Não substitui a análise do seu contador, a convenção coletiva da sua categoria nem a legislação vigente. Confira as regras atuais antes de decidir.</p>
+
+        <div class="acoes" id="acoes-resultado" hidden>
+          <a class="botao botao--ouro" id="cta-abrir" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Quero%20abrir%20meu%20MEI%20e%20entender%20o%20valor%20do%20DAS.">Quero abrir meu MEI</a>
+          <button type="button" class="botao botao--discreto" id="apagar">Apagar minha escolha</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="contato-final">
+      <div>
+        <span class="sobrancelha sobrancelha--claro">Fez a conta?</span>
+        <h2>A Ednay abre seu MEI com a atividade certa</h2>
+        <p>Formalização sem erro, com quem cuida de MEI todo dia.</p>
+      </div>
+      <div class="acoes">
+        <a class="botao botao--ouro" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Quero%20abrir%20meu%20MEI%20e%20entender%20o%20valor%20do%20DAS.">Quero abrir meu MEI</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grade">
+        <div>
+          <strong>Ednay França Contabilidade</strong>
+          <p>Contadora em Ouro Preto, Olinda-PE. Expertise em MEI, Simples Nacional e Lucro Presumido, serviços previdenciários via ADM e Mentoria MEI do Zero.</p>
+        </div>
+        <div>
+          <strong>Navegação</strong>
+          <a href="../../">Início</a>
+          <a href="../../servicos/">Serviços</a>
+          <a href="../">Ferramentas</a>
+          <a href="../../contato/">Contato</a>
+        </div>
+        <div>
+          <strong>Contato</strong>
+          <a href="https://wa.me/5581984474821">WhatsApp (81) 98447-4821</a>
+          <a href="https://instagram.com/ednayfrancacontabilidade">@ednayfrancacontabilidade</a>
+        </div>
+      </div>
+      <div class="rodape__linha">© <span class="ano-atual"></span> Ednay França Contabilidade · Ouro Preto, Olinda-PE</div>
+    </div>
+  </footer>
+
+  <a class="flutua-whats" aria-label="Falar no WhatsApp" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Vim%20pelo%20site%20e%20quero%20saber%20mais.">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.3-2.2c2.3 1.3 5 1.9 7.7 1.9 8.8 0 16-7.2 16-16S24.8 0 16 0zm0 29.2c-2.4 0-4.8-.6-6.9-1.8l-.5-.3-4.9 1.3 1.3-4.8-.3-.5c-1.3-2.1-2-4.5-2-7.1C2.7 8.7 8.7 2.7 16 2.7S29.3 8.7 29.3 16 23.3 29.2 16 29.2zm7.4-9.8c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.3-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.2-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.4 3.9 1.6 4.2c.2.3 2.9 4.4 7 6.2 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-2 .3-1 .3-1.8.2-2-.1-.2-.3-.3-.7-.5z"/></svg>
+  </a>
+
+  <script src="regra.js"></script>
+  <script src="calculo.js"></script>
+  <script src="../../core/app.js"></script>
+  <script>
+  (function () {
+    var CHAVE = 'efc:das-mei:atividade';
+    var resultado = document.getElementById('resultado');
+    var acoes = document.getElementById('acoes-resultado');
+    var ctaAbrir = document.getElementById('cta-abrir');
+    var apagar = document.getElementById('apagar');
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+
+    function moeda(n) {
+      return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function vigenciaCurta(iso) {
+      var p = iso.split('-');
+      return p[1] + '/' + p[0];
+    }
+
+    function atividadeSalva() {
+      try { return localStorage.getItem(CHAVE); } catch (e) { return null; }
+    }
+
+    function pintarChips(atividade) {
+      chips.forEach(function (c) {
+        c.setAttribute('aria-pressed', String(c.dataset.atividade === atividade));
+      });
+    }
+
+    function ctaPadrao() {
+      ctaAbrir.href = 'https://wa.me/5581984474821?text=' + encodeURIComponent('Olá, Ednay! Quero abrir meu MEI e entender o valor do DAS da minha atividade.');
+    }
+
+    function render() {
+      var hoje = new Date().toISOString().slice(0, 10);
+      var sit = CalculoDasMei.situacaoRegra(hoje, REGRAS_DAS_MEI);
+      var atividade = atividadeSalva();
+
+      if (sit.estado !== 'valida') {
+        resultado.hidden = false;
+        acoes.hidden = false;
+        ctaPadrao();
+        var motivo = sit.estado === 'expirada'
+          ? 'A regra vigente expirou e está sendo conferida pelo escritório.'
+          : 'O valor vigente do DAS está sendo conferido pelo escritório.';
+        resultado.innerHTML =
+          '<span class="resultado__rotulo">Regra fiscal em atualização</span>' +
+          '<div class="resultado__valor">Em conferência</div>' +
+          '<p class="resultado__total">' + motivo + ' Chame no WhatsApp que eu te passo o número certo hoje.</p>';
+        return;
+      }
+
+      if (!atividade) {
+        resultado.hidden = false;
+        acoes.hidden = true;
+        resultado.innerHTML =
+          '<span class="resultado__rotulo">Sua vez</span>' +
+          '<div class="resultado__valor">Escolha a atividade</div>' +
+          '<p class="resultado__total">Toque em um dos botões acima para ver o valor do seu DAS.</p>';
+        return;
+      }
+
+      var calc = CalculoDasMei.calcularDasMei(atividade, sit.regra);
+      if (calc.pendente) {
+        resultado.hidden = false;
+        acoes.hidden = false;
+        ctaPadrao();
+        resultado.innerHTML =
+          '<span class="resultado__rotulo">Regra fiscal em atualização</span>' +
+          '<div class="resultado__valor">Em conferência</div>' +
+          '<p class="resultado__total">O valor está sendo conferido pelo escritório. Chame no WhatsApp para receber o número certo hoje.</p>';
+        return;
+      }
+
+      var linhas = calc.componentes.map(function (c) {
+        return '<li><span>' + c.nome + '</span><span>' + moeda(c.valor) + '</span></li>';
+      }).join('');
+      var conferencia = calc.revisado_por ? ' · conferida por ' + calc.revisado_por : '';
+
+      resultado.hidden = false;
+      acoes.hidden = false;
+      resultado.innerHTML =
+        '<span class="resultado__rotulo">DAS mensal · vigência ' + vigenciaCurta(calc.vigencia_inicio) + ' a ' + vigenciaCurta(calc.vigencia_fim) + '</span>' +
+        '<div class="resultado__valor">' + moeda(calc.mensal) + '</div>' +
+        '<ul class="resultado__linhas">' + linhas + '</ul>' +
+        '<p class="resultado__total">Em 12 guias: <strong>' + moeda(calc.anual) + '</strong> por ano' + conferencia + '</p>';
+
+      ctaAbrir.href = 'https://wa.me/5581984474821?text=' + encodeURIComponent('Olá, Ednay! Quero abrir meu MEI. Vi pelo site que o DAS da minha atividade é ' + moeda(calc.mensal) + ' por mês.');
+    }
+
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        try { localStorage.setItem(CHAVE, c.dataset.atividade); } catch (e) {}
+        pintarChips(c.dataset.atividade);
+        render();
+      });
+    });
+
+    apagar.addEventListener('click', function () {
+      try { localStorage.removeItem(CHAVE); } catch (e) {}
+      pintarChips(null);
+      render();
+    });
+
+    var salva = atividadeSalva();
+    if (salva) pintarChips(salva);
+    render();
+  })();
+  </script>
+</body>
+</html>

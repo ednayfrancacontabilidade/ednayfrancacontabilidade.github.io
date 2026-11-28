@@ -545,6 +545,81 @@ a.cartao:hover {
   padding: 4px 10px;
 }
 
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.chip {
+  border: 1px solid var(--borda);
+  background: color-mix(in srgb, var(--papel-2) 65%, transparent);
+  color: var(--texto);
+  border-radius: 999px;
+  padding: 12px 18px;
+  font: 600 .92rem/1 var(--fonte-texto);
+  cursor: pointer;
+  transition: border-color .12s ease, background-color .12s ease, color .12s ease;
+}
+.chip:hover { border-color: rgba(240, 190, 50, .6); color: var(--ouro-texto); }
+.chip[aria-pressed="true"] {
+  background: linear-gradient(180deg, #f6d97a, #f0be32);
+  border-color: transparent;
+  color: #182609;
+}
+
+.resultado {
+  margin-top: 4px;
+  padding: 22px;
+  border-radius: var(--raio-pequeno);
+  background: var(--marca-clara);
+  border: 1px solid color-mix(in srgb, var(--marca) 20%, transparent);
+}
+.resultado__rotulo {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: .68rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  margin-bottom: 8px;
+}
+.resultado__valor {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  color: var(--ouro);
+  line-height: 1.1;
+}
+.resultado__linhas {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 7px;
+}
+.resultado__linhas li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .88rem;
+  color: var(--texto);
+  border-bottom: 1px dashed color-mix(in srgb, var(--borda) 70%, transparent);
+  padding-bottom: 7px;
+}
+.resultado__linhas span:last-child { font-family: var(--fonte-mono); color: var(--ouro-texto); }
+.resultado__total { margin: 14px 0 0; font-size: .95rem; color: var(--texto); }
+.resultado__total strong { color: var(--tinta); }
+
+.aviso-legal {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio-pequeno);
+  font-size: .78rem;
+  color: var(--texto-suave);
+}
+.aviso-legal strong { color: var(--texto); }
+
 .indice {
   display: flex;
   flex-wrap: wrap;
