@@ -620,6 +620,41 @@ a.cartao:hover {
 }
 .aviso-legal strong { color: var(--texto); }
 
+.barra {
+  margin: 16px 0 8px;
+  height: 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--borda) 55%, transparent);
+  overflow: hidden;
+}
+.barra__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1c4410, var(--ok));
+  transition: width .4s ease;
+}
+.barra__fill--atencao { background: linear-gradient(90deg, #b98a12, var(--ouro)); }
+.barra__fill--estourou { background: linear-gradient(90deg, #7a1f1f, var(--erro)); }
+
+.campo-valor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+  max-width: 340px;
+}
+.campo-valor label { font-size: .86rem; font-weight: 600; color: var(--texto-suave); }
+.campo-valor input {
+  min-height: 48px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--papel);
+  color: var(--texto);
+  padding: 0 14px;
+  font: 400 1.05rem var(--fonte-texto);
+}
+.campo-valor input::placeholder { color: var(--texto-suave); opacity: .7; }
+
 .indice {
   display: flex;
   flex-wrap: wrap;

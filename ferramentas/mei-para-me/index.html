@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2a04">
+  <title>Simulador MEI → ME — Ednay França Contabilidade</title>
+  <meta name="description" content="Sua empresa ainda cabe no MEI? Simule com seu faturamento e descubra se precisa migrar para ME — considerando os novos tetos de R$ 110 mil (2027) e R$ 140 mil (2028) da LC 238/2026.">
+  <link rel="canonical" href="https://ednayfrancacontabilidade.github.io/ferramentas/mei-para-me/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../../core/estilo.css">
+</head>
+<body>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo__linha">
+      <a class="marca" href="../../">
+        <span class="marca__selo" aria-hidden="true">EF</span>
+        <span class="marca__texto">
+          <strong>Ednay França</strong>
+          <small>Contabilidade</small>
+        </span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a class="nav-inicio" href="../../">Início</a>
+        <a href="../../servicos/">Serviços</a>
+        <a href="../" aria-current="page">Ferramentas</a>
+        <a class="nav-contato" href="../../contato/">Contato</a>
+      </nav>
+      <a class="botao botao--verde topo__cta" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Quero%20avaliar%20minha%20migra%C3%A7%C3%A3o%20de%20MEI%20para%20ME.">
+        <svg class="botao__icone" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.3-2.2c2.3 1.3 5 1.9 7.7 1.9 8.8 0 16-7.2 16-16S24.8 0 16 0zm0 29.2c-2.4 0-4.8-.6-6.9-1.8l-.5-.3-4.9 1.3 1.3-4.8-.3-.5c-1.3-2.1-2-4.5-2-7.1C2.7 8.7 8.7 2.7 16 2.7S29.3 8.7 29.3 16 23.3 29.2 16 29.2zm7.4-9.8c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.3-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.2-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.4 3.9 1.6 4.2c.2.3 2.9 4.4 7 6.2 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-2 .3-1 .3-1.8.2-2-.1-.2-.3-.3-.7-.5z"/></svg>
+        <span class="topo__cta-rotulo">WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container">
+
+    <section class="hero">
+      <div class="hero__texto">
+        <span class="selo-capa">Ferramenta 02 · MEI → ME</span>
+        <h1>Sua empresa ainda <em>cabe</em> no MEI?</h1>
+        <p>Com os novos tetos da LC 238/2026 — R$ 110 mil em 2027 e R$ 140 mil em 2028 — muita gente que ia migrar continua podendo ser MEI. Simule com seu faturamento e veja onde você se encaixa.</p>
+        <ul class="hero__temas">
+          <li>Teto 2026: R$ 81 mil</li>
+          <li>Teto 2027: R$ 110 mil</li>
+          <li>Excesso de até 20% tem regra própria</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="painel">
+        <h2>Simule com seu faturamento</h2>
+        <p>Digite sua média mensal de vendas (receita bruta — tudo o que a empresa fatura, sem descontar despesas):</p>
+        <div class="campo-valor">
+          <label for="faturamento">Faturamento médio por mês (R$)</label>
+          <input id="faturamento" type="number" min="0" step="50" inputmode="decimal" placeholder="ex.: 6500" />
+        </div>
+
+        <div class="resultado" id="resultado" aria-live="polite"></div>
+
+        <p class="aviso-legal"><strong>Ferramenta auxiliar de organização e estimativa.</strong> Não substitui a análise do seu contador, a convenção coletiva da sua categoria nem a legislação vigente. Confira as regras atuais antes de decidir.</p>
+
+        <div class="acoes" id="acoes" hidden>
+          <a class="botao botao--ouro" id="cta" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Quero%20avaliar%20minha%20migra%C3%A7%C3%A3o%20de%20MEI%20para%20ME.">A Ednay analisa meu caso</a>
+          <button type="button" class="botao botao--discreto" id="apagar">Apagar meu dado</button>
+        </div>
+      </div>
+
+      <div class="painel">
+        <h2>O que muda ao virar ME</h2>
+        <ul>
+          <li>O DAS deixa de ser fixo (R$ 82 a R$ 87) e passa a ser um percentual do seu faturamento no Simples Nacional.</li>
+          <li>O limite de faturamento sobe: ME no Simples pode faturar até R$ 360 mil por ano.</li>
+          <li>Pode contratar mais gente — e o próprio MEI passa a permitir até 2 empregados a partir de 2027 (LC 238/2026).</li>
+          <li>Entram escrituração e obrigações fiscais completas — exatamente o trabalho que a Ednay faz por você.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contato-final">
+      <div>
+        <span class="sobrancelha sobrancelha--claro">Cresceu? Parabéns</span>
+        <h2>A Ednay organiza o seu próximo passo</h2>
+        <p>Migração MEI → ME no momento certo, sem multas e sem pagar mais do que deve.</p>
+      </div>
+      <div class="acoes">
+        <a class="botao botao--ouro" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Quero%20avaliar%20minha%20migra%C3%A7%C3%A3o%20de%20MEI%20para%20ME.">Quero conversar</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grade">
+        <div>
+          <strong>Ednay França Contabilidade</strong>
+          <p>Contadora em Ouro Preto, Olinda-PE. Expertise em MEI, Simples Nacional e Lucro Presumido, serviços previdenciários via ADM e Mentoria MEI do Zero.</p>
+        </div>
+        <div>
+          <strong>Navegação</strong>
+          <a href="../../">Início</a>
+          <a href="../../servicos/">Serviços</a>
+          <a href="../">Ferramentas</a>
+          <a href="../../contato/">Contato</a>
+        </div>
+        <div>
+          <strong>Contato</strong>
+          <a href="https://wa.me/5581984474821">WhatsApp (81) 98447-4821</a>
+          <a href="https://instagram.com/ednayfrancacontabilidade">@ednayfrancacontabilidade</a>
+        </div>
+      </div>
+      <div class="rodape__linha">© <span class="ano-atual"></span> Ednay França Contabilidade · Ouro Preto, Olinda-PE</div>
+    </div>
+  </footer>
+
+  <a class="flutua-whats" aria-label="Falar no WhatsApp" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Vim%20pelo%20site%20e%20quero%20saber%20mais.">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.3-2.2c2.3 1.3 5 1.9 7.7 1.9 8.8 0 16-7.2 16-16S24.8 0 16 0zm0 29.2c-2.4 0-4.8-.6-6.9-1.8l-.5-.3-4.9 1.3 1.3-4.8-.3-.5c-1.3-2.1-2-4.5-2-7.1C2.7 8.7 8.7 2.7 16 2.7S29.3 8.7 29.3 16 23.3 29.2 16 29.2zm7.4-9.8c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.3-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.2-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.4 3.9 1.6 4.2c.2.3 2.9 4.4 7 6.2 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-2 .3-1 .3-1.8.2-2-.1-.2-.3-.3-.7-.5z"/></svg>
+  </a>
+
+  <script src="regra.js"></script>
+  <script src="calculo.js"></script>
+  <script src="../../core/app.js"></script>
+  <script>
+  (function () {
+    var CHAVE = 'efc:mei-para-me:faturamento';
+    var entrada = document.getElementById('faturamento');
+    var resultado = document.getElementById('resultado');
+    var acoes = document.getElementById('acoes');
+    var cta = document.getElementById('cta');
+    var apagar = document.getElementById('apagar');
+
+    function moeda(n) {
+      return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function ctaPadrao() {
+      cta.href = 'https://wa.me/5581984474821?text=' + encodeURIComponent('Olá, Ednay! Quero avaliar minha migração de MEI para ME.');
+    }
+
+    function render() {
+      var hoje = new Date().toISOString().slice(0, 10);
+      var sit = CalculoMeiParaMe.situacaoRegra(hoje, REGRAS_MEI_PARA_ME);
+      var digitado = entrada.value.trim();
+
+      if (sit.estado === 'pendente' || sit.estado === 'expirada' || sit.estado === 'sem-regra') {
+        resultado.hidden = false;
+        acoes.hidden = false;
+        ctaPadrao();
+        resultado.innerHTML =
+          '<span class="resultado__rotulo">Regra fiscal em atualização</span>' +
+          '<div class="resultado__valor">Em conferência</div>' +
+          '<p class="resultado__total">Os tetos vigentes estão sendo conferidos pelo escritório. Chame no WhatsApp para receber a análise certa hoje.</p>';
+        return;
+      }
+
+      if (digitado === '' || isNaN(Number(digitado))) {
+        resultado.hidden = false;
+        acoes.hidden = true;
+        resultado.innerHTML =
+          '<span class="resultado__rotulo">Sua vez</span>' +
+          '<div class="resultado__valor">Digite seu faturamento</div>' +
+          '<p class="resultado__total">Coloque sua média mensal de vendas acima para simular.</p>';
+        return;
+      }
+
+      var calc = CalculoMeiParaMe.simularMeiParaMe(Number(digitado), sit.regra);
+      if (calc.pendente || calc.invalido) {
+        resultado.hidden = false;
+        acoes.hidden = true;
+        resultado.innerHTML =
+          '<span class="resultado__rotulo">Hmm</span>' +
+          '<div class="resultado__valor">Número inválido</div>' +
+          '<p class="resultado__total">Digite um valor a partir de zero.</p>';
+        return;
+      }
+
+      var largura = Math.min(calc.pct_teto, 100);
+      var barra = '<div class="barra"><div class="barra__fill barra__fill--' + calc.estado + '" style="width:' + largura + '%"></div></div>';
+      var previa = calc.em_conferencia ? '<span class="selo-breve">Prévia · em conferência pela contadora</span>' : '';
+      var html = '';
+      var nota = '';
+
+      if (calc.estado === 'dentro') {
+        html =
+          '<span class="resultado__rotulo">Faturamento anual: ' + moeda(calc.anual) + ' · ' + calc.pct_teto + '% do teto de 2026</span>' +
+          '<div class="resultado__valor">Cabe no MEI em 2026</div>' + previa + barra +
+          '<ul class="resultado__linhas">' +
+          '<li><span>Faturamento projetado (12 meses)</span><span>' + moeda(calc.anual) + '</span></li>' +
+          '<li><span>Teto do MEI em 2026</span><span>' + moeda(calc.teto) + '</span></li>' +
+          (calc.diferenca < 0 ? '<li><span>Falta para o teto</span><span>' + moeda(Math.abs(calc.diferenca)) + '</span></li>' : '') +
+          '</ul>';
+        nota = calc.teto_2027 && calc.pct_teto_2027 !== null
+          ? '<p class="resultado__total">Em 2027 o teto sobe para ' + moeda(calc.teto_2027) + ' (LC 238/2026) — seu faturamento usaria <strong>' + calc.pct_teto_2027 + '%</strong> do teto novo. Muita gente que ia migrar continua cabendo no MEI.</p>'
+          : '';
+      } else if (calc.estado === 'atencao') {
+        html =
+          '<span class="resultado__rotulo">Faturamento anual: ' + moeda(calc.anual) + ' · excesso de ' + moeda(calc.diferenca) + '</span>' +
+          '<div class="resultado__valor">Zona de atenção</div>' + previa + barra +
+          '<ul class="resultado__linhas">' +
+          '<li><span>Faturamento projetado (12 meses)</span><span>' + moeda(calc.anual) + '</span></li>' +
+          '<li><span>Teto do MEI em 2026</span><span>' + moeda(calc.teto) + '</span></li>' +
+          '<li><span>Teto + 20% (limite da zona)</span><span>' + moeda(calc.teto_excesso) + '</span></li>' +
+          '</ul>';
+        nota = '<p class="resultado__total">Pela regra vigente, o desenquadramento vale a partir de 01/2027, com imposto da diferença em parcela única. <strong>Mas atenção:</strong> com a LC 238/2026, o teto de 2027 vai a ' + moeda(calc.teto_2027) + ' e quem fatura até isso pode pedir (re)enquadramento — seu caso merece análise da Ednay.</p>';
+      } else {
+        html =
+          '<span class="resultado__rotulo">Faturamento anual: ' + moeda(calc.anual) + ' · ' + calc.pct_teto + '% do teto</span>' +
+          '<div class="resultado__valor">Passou do limite</div>' + previa + barra +
+          '<ul class="resultado__linhas">' +
+          '<li><span>Faturamento projetado (12 meses)</span><span>' + moeda(calc.anual) + '</span></li>' +
+          '<li><span>Excesso sobre o teto de 2026</span><span>' + moeda(calc.diferenca) + '</span></li>' +
+          '<li><span>Excesso sobre o teto + 20%</span><span>' + moeda(Math.round((calc.anual - calc.teto_excesso) * 100) / 100) + '</span></li>' +
+          '</ul>';
+        nota = '<p class="resultado__total">Acima de ' + moeda(calc.teto_excesso) + ' o desenquadramento é retroativo a 01/01 de 2026, com tributos do Simples desde então. A comunicação à Receita é obrigatória até o último dia útil do mês seguinte ao excesso (multa de R$ 50,00 se atrasar). <strong>Age cedo com a Ednay e evita a poeira.</strong></p>';
+      }
+
+      resultado.hidden = false;
+      acoes.hidden = false;
+      resultado.innerHTML = html + nota;
+
+      cta.href = 'https://wa.me/5581984474821?text=' + encodeURIComponent('Olá, Ednay! Faturei em média ' + moeda(calc.mensal) + ' por mês (' + moeda(calc.anual) + ' no ano) e quero avaliar MEI → ME.');
+    }
+
+    entrada.addEventListener('input', function () {
+      try { localStorage.setItem(CHAVE, entrada.value); } catch (e) {}
+      render();
+    });
+
+    apagar.addEventListener('click', function () {
+      try { localStorage.removeItem(CHAVE); } catch (e) {}
+      entrada.value = '';
+      render();
+    });
+
+    try { entrada.value = localStorage.getItem(CHAVE) || ''; } catch (e) {}
+    render();
+  })();
+  </script>
+</body>
+</html>
