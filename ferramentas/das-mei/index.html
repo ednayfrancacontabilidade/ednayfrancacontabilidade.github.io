@@ -59,6 +59,7 @@
           <button type="button" class="chip" data-atividade="comercio" aria-pressed="false">Comércio / Indústria</button>
           <button type="button" class="chip" data-atividade="servicos" aria-pressed="false">Serviços</button>
           <button type="button" class="chip" data-atividade="ambos" aria-pressed="false">Comércio + Serviços</button>
+          <button type="button" class="chip" data-atividade="caminhoneiro" aria-pressed="false">Transporte de cargas</button>
         </div>
 
         <div class="resultado" id="resultado" aria-live="polite"></div>
@@ -153,7 +154,7 @@
       var sit = CalculoDasMei.situacaoRegra(hoje, REGRAS_DAS_MEI);
       var atividade = atividadeSalva();
 
-      if (sit.estado !== 'valida') {
+      if (sit.estado === 'pendente' || sit.estado === 'expirada' || sit.estado === 'sem-regra') {
         resultado.hidden = false;
         acoes.hidden = false;
         ctaPadrao();
@@ -193,14 +194,20 @@
         return '<li><span>' + c.nome + '</span><span>' + moeda(c.valor) + '</span></li>';
       }).join('');
       var conferencia = calc.revisado_por ? ' · conferida por ' + calc.revisado_por : '';
+      var previa = calc.em_conferencia ? '<span class="selo-breve">Prévia · em conferência pela contadora</span>' : '';
+      var nota = atividade === 'caminhoneiro'
+        ? '<p class="resultado__total">Transporte de cargas com prestação de serviço municipal soma ISS — confirme seu caso com a Ednay.</p>'
+        : '';
 
       resultado.hidden = false;
       acoes.hidden = false;
       resultado.innerHTML =
         '<span class="resultado__rotulo">DAS mensal · vigência ' + vigenciaCurta(calc.vigencia_inicio) + ' a ' + vigenciaCurta(calc.vigencia_fim) + '</span>' +
         '<div class="resultado__valor">' + moeda(calc.mensal) + '</div>' +
+        previa +
         '<ul class="resultado__linhas">' + linhas + '</ul>' +
-        '<p class="resultado__total">Em 12 guias: <strong>' + moeda(calc.anual) + '</strong> por ano' + conferencia + '</p>';
+        '<p class="resultado__total">Em 12 guias: <strong>' + moeda(calc.anual) + '</strong> por ano' + conferencia + '</p>' +
+        nota;
 
       ctaAbrir.href = 'https://wa.me/5581984474821?text=' + encodeURIComponent('Olá, Ednay! Quero abrir meu MEI. Vi pelo site que o DAS da minha atividade é ' + moeda(calc.mensal) + ' por mês.');
     }

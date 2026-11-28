@@ -8,22 +8,29 @@
   function situacaoRegra(dataISO, regras) {
     var vigente = regraVigenteEm(dataISO, regras);
     if (vigente) {
-      return { estado: vigente.status === 'validado' ? 'valida' : 'pendente', regra: vigente };
+      if (vigente.status === 'validado') return { estado: 'valida', regra: vigente };
+      if (vigente.status === 'pendente_validacao') return { estado: 'previa', regra: vigente };
+      return { estado: 'pendente', regra: vigente };
     }
     var passada = regras.some(function (r) { return r.vigencia_fim < dataISO; });
     return { estado: passada ? 'expirada' : 'sem-regra', regra: null };
   }
 
   function calcularDasMei(atividade, regra) {
-    if (!regra || regra.status !== 'validado' || regra.salario_minimo == null) {
-      return { pendente: true };
-    }
+    if (!regra) return { pendente: true };
+    if (regra.status !== 'validado' && regra.status !== 'pendente_validacao') return { pendente: true };
+    if (regra.salario_minimo == null) return { pendente: true };
 
     function centavos(n) { return Math.round(n * 100) / 100; }
 
+    var caminhoneiro = atividade === 'caminhoneiro';
+    var percentual = caminhoneiro ? regra.percentual_inss_caminhoneiro : regra.percentual_inss;
+    var rotuloInss = caminhoneiro
+      ? 'INSS (' + regra.percentual_inss_caminhoneiro + '% do salário mínimo)'
+      : 'INSS (' + regra.percentual_inss + '% do salário mínimo)';
+
     var componentes = [
-      { nome: 'INSS/CPRB (' + regra.percentual_inss + '% do salário mínimo)', valor: centavos(regra.salario_minimo * regra.percentual_inss / 100) },
-      { nome: 'IRPJ (fixo)', valor: centavos(regra.irpj) }
+      { nome: rotuloInss, valor: centavos(regra.salario_minimo * percentual / 100) }
     ];
     if (atividade === 'comercio' || atividade === 'ambos') {
       componentes.push({ nome: 'ICMS (fixo)', valor: centavos(regra.icms) });
@@ -31,11 +38,15 @@
     if (atividade === 'servicos' || atividade === 'ambos') {
       componentes.push({ nome: 'ISS (fixo)', valor: centavos(regra.iss) });
     }
+    if (caminhoneiro) {
+      componentes.push({ nome: 'ICMS (fixo, transporte de cargas)', valor: centavos(regra.icms) });
+    }
 
     var mensal = centavos(componentes.reduce(function (s, c) { return s + c.valor; }, 0));
 
     return {
       pendente: false,
+      em_conferencia: regra.status === 'pendente_validacao',
       atividade: atividade,
       componentes: componentes,
       mensal: mensal,
