@@ -476,7 +476,8 @@
 
   function abrirTrilha() {
     var p = carregar();
-    var html = '<section class="secao__cabeca"><span class="sobrancelha">Trilha</span><h2>7 módulos, 36 lições</h2>' +
+    var html = seletorModos('jogo') +
+      '<section class="secao__cabeca"><span class="sobrancelha">Trilha</span><h2>7 módulos, 36 lições</h2>' +
       '<p>Conclua uma lição (seções + mini-quiz 70%) para liberar a próxima. Vencendo o chefão de cada módulo: +150 XP.</p></section>';
 
     var hoje = hojeISO();
@@ -573,7 +574,7 @@
     salvar(p);
     var nomeModulo = (C.modulos.find(function (m) { return m.id === lic.modulo; }) || {}).nome || '';
 
-    var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/">&larr; Trilha</a></nav>' +
+    var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/trilha">&larr; Trilha</a></nav>' +
       '<section class="painel licao__cabeca"><span class="sobrancelha">' + esc(nomeModulo) + ' · ' + id + '</span>' +
       '<h2 class="licao__titulo">' + esc(lic.titulo) + '</h2>' +
       '<span class="vigencia" id="lic-meta"></span>' +
@@ -625,34 +626,7 @@
       });
     });
 
-    visaoEl.querySelectorAll('[data-reportar]').forEach(function (botao) {
-      botao.addEventListener('click', function () {
-        var sid = botao.getAttribute('data-reportar');
-        var artigo = botao.closest('.secao-licao');
-        var existente = artigo.querySelector('.reporte-form');
-        if (existente) { existente.remove(); return; }
-        var form = document.createElement('div');
-        form.className = 'reporte-form';
-        form.innerHTML = '<p class="licao__p">O que está diferente? Fica salvo no seu navegador e dá pra exportar no Perfil.</p>' +
-          '<textarea class="reporte__texto" rows="3" placeholder="ex.: o botão se chama X, o caminho na verdade é Y..."></textarea>' +
-          '<div class="acoes"><button type="button" class="botao botao--verde" data-registrar>Registrar</button>' +
-          '<button type="button" class="botao botao--discreto" data-cancelar>Cancelar</button></div>';
-        artigo.appendChild(form);
-        form.querySelector('[data-cancelar]').addEventListener('click', function () { form.remove(); });
-        form.querySelector('[data-registrar]').addEventListener('click', function () {
-          var texto = form.querySelector('.reporte__texto').value.trim();
-          if (!texto) return;
-          var pp = carregar();
-          pp.relatorios.push({ licao: id, secao: sid, comentario: texto, data: hojeISO() });
-          salvar(pp);
-          if (pp.relatorios.length >= 3) garantirConquista('cacador', 'Caçador de Dúvidas', pp);
-          form.remove();
-          botao.textContent = '✓ Reportado — obrigado!';
-          botao.disabled = true;
-          toast('Dúvida registrada');
-        });
-      });
-    });
+    ligarReportes(visaoEl, id);
 
     visaoEl.querySelectorAll('.chip-caminho').forEach(function (chip) {
       chip.addEventListener('click', function (ev) {
@@ -722,7 +696,7 @@
       var st = p.licoes[mod.id + '-L' + n];
       if (st && st.concluida) concluidas++;
     }
-    var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/">&larr; Trilha</a></nav>' +
+    var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/trilha">&larr; Trilha</a></nav>' +
       '<section class="painel"><span class="sobrancelha">Chefão · ' + mod.id + '</span>' +
       '<h2 class="licao__titulo">🏆 Chefão de ' + esc(mod.nome) + '</h2>';
 
@@ -772,7 +746,7 @@
           '<div class="resultado__valor">' + pct + '%</div>' +
           '<p class="resultado__total">' + (pct >= 80 ? '🏆 Vencido! Conquista de ' + esc(mod.nome) + ' conquistada.' : 'Abaixo de 80% — releia as lições e volte mais forte.') + '</p></div>' +
           '<div class="acoes"><button type="button" class="botao botao--discreto" id="tentar-chefao">Tentar de novo</button>' +
-          '<a class="botao botao--ouro" href="#/">Voltar à trilha</a></div>';
+          '<a class="botao botao--ouro" href="#/trilha">Voltar à trilha</a></div>';
         document.getElementById('tentar-chefao').addEventListener('click', jogar);
       });
     }
@@ -829,7 +803,7 @@
     var p = carregar();
     var devidos = cartoesDevidos(p);
     var total = Object.keys(p.cartoes).length;
-    var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/">&larr; Trilha</a></nav>' +
+    var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/trilha">&larr; Trilha</a></nav>' +
       '<section class="painel"><span class="sobrancelha">Revisão</span><h2 class="licao__titulo">🃏 Cartões de hoje</h2>' +
       '<p class="licao__p">Repetição espaçada (caixas de Leitner): acertou, o cartão avança e volta em <strong>1, 3 ou 7 dias</strong>; errou, volta à <strong>caixa 1</strong> e reaparece amanhã. +3 XP por acerto.</p>' +
       '<div id="revisao-area"></div></section>';
@@ -856,7 +830,7 @@
       var escolhidos = devidos.slice(0, 10).map(function (d) { return d.q; });
       renderizarQuiz(area, escolhidos, function (pct, container) {
         container.innerHTML = '<div class="resultado"><span class="resultado__rotulo">Sessão de revisão</span><div class="resultado__valor">' + pct + '%</div><p class="resultado__total">Cartões errados voltam à caixa 1 (amanhã); os certos voltam em 3 ou 7 dias.</p></div>' +
-          '<div class="acoes"><a class="botao botao--ouro" href="#/">Voltar à trilha</a></div>';
+          '<div class="acoes"><a class="botao botao--ouro" href="#/trilha">Voltar à trilha</a></div>';
       }, function (q, correta) {
         var pp = carregar();
         var card = pp.cartoes[q.id];
@@ -874,10 +848,170 @@
     });
   }
 
+  function seletorModos(ativo) {
+    var wikiAtiva = ativo === 'wiki';
+    return '<section class="painel"><span class="sobrancelha">Dois modos</span><h2>Como você quer usar a Academia?</h2>' +
+      '<div class="grade grade--bento">' +
+      '<a class="cartao cartao--medio modo-card' + (wikiAtiva ? ' modo-card--ativo' : '') + '" href="#/wiki">' +
+      '<span class="cartao__num">📚</span><h3>Consultar (wiki)</h3>' +
+      '<p>Busca livre, glossário e todas as lições destravadas para consulta rápida' + (wikiAtiva ? ' — você está aqui.' : '.') + '</p></a>' +
+      '<a class="cartao cartao--medio modo-card' + (wikiAtiva ? '' : ' modo-card--ativo') + '" href="#/trilha">' +
+      '<span class="cartao__num">🎮</span><h3>Aprender jogando</h3>' +
+      '<p>Trilha com XP, quizzes, chefões, cartões de revisão e desafio diário' + (wikiAtiva ? '.' : ' — você está aqui.') + '</p></a>' +
+      '</div></section>';
+  }
+
+  function abrirWiki() {
+    var html = seletorModos('wiki') +
+      '<section class="painel"><span class="sobrancelha">Consulta rápida</span><h2>O que você procura?</h2>' +
+      '<div class="campo-valor wiki-busca"><label for="wiki-busca">Busque em lições, caminhos de menu e glossário (ou aperte <span class="kbd">Shift</span>)</label>' +
+      '<input id="wiki-busca" type="text" placeholder="ex.: limite atualizações, e-cac, certificado, XML..." autocomplete="off"></div>' +
+      '<ul class="busca__resultados wiki-resultados" id="wiki-resultados"></ul></section>';
+
+    C.modulos.forEach(function (m) {
+      var itens = '';
+      for (var n = 1; n <= m.total; n++) {
+        var id = m.id + '-L' + n;
+        var lic = C.licoes[id];
+        itens += '<li><a class="licao-item" href="#/wiki/' + id + '">' +
+          '<span class="licao-item__id">' + id + '</span>' +
+          '<span class="licao-item__titulo">' + esc(lic.titulo) + '</span>' +
+          '<span class="licao-item__meta">' + lic.tempo + ' min</span></a></li>';
+      }
+      html += '<section class="painel modulo"><h2><span class="cartao__num">' + m.id + '</span> ' + esc(m.nome) + '</h2>' +
+        '<ul class="trilha-lista">' + itens + '</ul></section>';
+    });
+
+    html += '<section class="painel" id="glossario"><span class="sobrancelha">Glossário</span><h2>' + C.glossario.length + ' termos</h2>' +
+      C.glossario.map(function (g) {
+        return '<p class="licao__p glossario__termo"><strong>' + esc(g.termo) + '</strong> — ' + inline(g.definicao) + '</p>';
+      }).join('') + '</section>';
+
+    visaoEl.innerHTML = html;
+    animar();
+
+    var campo = document.getElementById('wiki-busca');
+    campo.addEventListener('input', function () { renderWikiResultados(campo.value); });
+  }
+
+  function renderWikiResultados(q) {
+    var ul = document.getElementById('wiki-resultados');
+    if (!ul) return;
+    if (!q.trim()) { ul.innerHTML = ''; return; }
+    var tokens = normalizar(q).split(/[^a-z0-9]+/).filter(function (t) { return t.length > 1; });
+    var achados = buscarTermos(q).slice(0, 12);
+    if (!achados.length) {
+      ul.innerHTML = '<li class="busca__vazio">Não consta nos vídeos. Tente outra palavra (ex.: guias, certificado, XML, WhatsApp).</li>';
+      return;
+    }
+    ul.innerHTML = achados.map(function (r) {
+      var item = r.item;
+      var selo = item.tipo === 'glossario' ? '<span class="selo-breve">Glossário</span>' : '<span class="selo-breve">' + item.id + '</span>';
+      var dados = item.tipo === 'licao'
+        ? ' data-licao="' + item.id + '" data-alvo="' + secaoDoTermo(C.licoes[item.id], tokens) + '"'
+        : ' data-termo-busca="' + esc(item.titulo) + '"';
+      return '<li class="busca__item busca__item--clicavel"' + dados + '>' + selo +
+        '<strong>' + esc(item.titulo) + '</strong>' +
+        '<span class="busca__trecho">' + esc(trecho(item, tokens)) + '</span></li>';
+    }).join('');
+
+    ul.querySelectorAll('[data-licao]').forEach(function (li) {
+      li.addEventListener('click', function () {
+        alvoBusca = li.getAttribute('data-alvo');
+        location.hash = '#/wiki/' + li.getAttribute('data-licao');
+      });
+    });
+    ul.querySelectorAll('[data-termo-busca]').forEach(function (li) {
+      li.addEventListener('click', function () {
+        var termo = li.getAttribute('data-termo-busca');
+        var painel = document.getElementById('glossario');
+        if (!painel) return;
+        var alvoEl = null;
+        painel.querySelectorAll('.glossario__termo').forEach(function (el) {
+          if (!alvoEl && normalizar(el.textContent).indexOf(normalizar(termo)) === 0) alvoEl = el;
+        });
+        if (alvoEl) {
+          alvoEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          alvoEl.classList.add('destaque-busca');
+          setTimeout(function () { alvoEl.classList.remove('destaque-busca'); }, 2400);
+        }
+      });
+    });
+  }
+
+  function abrirWikiLicao(id) {
+    var lic = C.licoes[id];
+    if (!lic) { location.hash = '#/wiki'; return; }
+    var nomeModulo = (C.modulos.find(function (m) { return m.id === lic.modulo; }) || {}).nome || '';
+    var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/wiki">&larr; Wiki</a></nav>' +
+      '<section class="painel licao__cabeca"><span class="sobrancelha">' + esc(nomeModulo) + ' · ' + id + '</span>' +
+      '<h2 class="licao__titulo">' + esc(lic.titulo) + '</h2>' +
+      '<span class="vigencia">' + lic.tempo + ' min de leitura · modo consulta</span></section>';
+    lic.secoes.forEach(function (s) {
+      html += '<article class="painel secao-licao" data-secao="' + s.id + '">' +
+        s.blocos.map(renderBloco).join('') +
+        '<div class="acoes"><a class="botao botao--discreto" href="#/licao/' + id + '">Fazer esta lição com XP →</a>' +
+        '<button type="button" class="botao botao--discreto" data-reportar="' + s.id + '">⚠️ Isso está diferente no sistema</button></div>' +
+        '</article>';
+    });
+    visaoEl.innerHTML = html;
+    animar();
+    visaoEl.querySelectorAll('.chip-caminho').forEach(function (chip) {
+      chip.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if (navigator.clipboard) navigator.clipboard.writeText(chip.getAttribute('data-copia'));
+        toast('Caminho copiado');
+      });
+    });
+    ligarReportes(visaoEl, id);
+    if (alvoBusca) {
+      var alvo = visaoEl.querySelector('[data-secao="' + alvoBusca + '"]') || visaoEl.querySelector('.secao-licao');
+      if (alvo) {
+        setTimeout(function () {
+          alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          alvo.classList.add('destaque-busca');
+          setTimeout(function () { alvo.classList.remove('destaque-busca'); }, 2400);
+        }, 60);
+      }
+      alvoBusca = null;
+    }
+  }
+
+  function ligarReportes(scopeEl, licaoId) {
+    scopeEl.querySelectorAll('[data-reportar]').forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        var sid = botao.getAttribute('data-reportar');
+        var artigo = botao.closest('.secao-licao');
+        var existente = artigo.querySelector('.reporte-form');
+        if (existente) { existente.remove(); return; }
+        var form = document.createElement('div');
+        form.className = 'reporte-form';
+        form.innerHTML = '<p class="licao__p">O que está diferente? Fica salvo no seu navegador e dá pra exportar no Perfil.</p>' +
+          '<textarea class="reporte__texto" rows="3" placeholder="ex.: o botão se chama X, o caminho na verdade é Y..."></textarea>' +
+          '<div class="acoes"><button type="button" class="botao botao--verde" data-registrar>Registrar</button>' +
+          '<button type="button" class="botao botao--discreto" data-cancelar>Cancelar</button></div>';
+        artigo.appendChild(form);
+        form.querySelector('[data-cancelar]').addEventListener('click', function () { form.remove(); });
+        form.querySelector('[data-registrar]').addEventListener('click', function () {
+          var texto = form.querySelector('.reporte__texto').value.trim();
+          if (!texto) return;
+          var pp = carregar();
+          pp.relatorios.push({ licao: licaoId, secao: sid, comentario: texto, data: hojeISO() });
+          salvar(pp);
+          if (pp.relatorios.length >= 3) garantirConquista('cacador', 'Caçador de Dúvidas', pp);
+          form.remove();
+          botao.textContent = '✓ Reportado — obrigado!';
+          botao.disabled = true;
+          toast('Dúvida registrada');
+        });
+      });
+    });
+  }
+
   function abrirPerfil() {
     var p = carregar();
     var nv = nivel(p.xp);
-    var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/">&larr; Trilha</a></nav>' +
+    var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/trilha">&larr; Trilha</a></nav>' +
       '<section class="painel"><span class="sobrancelha">Perfil</span><h2>Seu progresso</h2>' +
       '<div class="resultado"><span class="resultado__rotulo">⚡ ' + p.xp + ' XP</span>' +
       '<div class="resultado__valor">' + nv.nome + '</div>' +
@@ -1168,10 +1302,17 @@
     ul.querySelectorAll('[data-licao]').forEach(function (li) {
       li.addEventListener('click', function () {
         alvoBusca = li.getAttribute('data-alvo');
-        var destino = '#/licao/' + li.getAttribute('data-licao');
+        var id = li.getAttribute('data-licao');
         fecharBusca();
-        if (location.hash === destino) abrirLicao(li.getAttribute('data-licao'));
-        else location.hash = destino;
+        if (modoAtual === 'wiki') {
+          var destinoWiki = '#/wiki/' + id;
+          if (location.hash === destinoWiki) abrirWikiLicao(id);
+          else location.hash = destinoWiki;
+        } else {
+          var destino = '#/licao/' + id;
+          if (location.hash === destino) abrirLicao(id);
+          else location.hash = destino;
+        }
       });
     });
   }
@@ -1219,15 +1360,26 @@
     }
   });
 
+  var modoAtual = 'wiki';
+
+  function definirModo(m) {
+    modoAtual = m;
+    hudEl.hidden = (m === 'wiki');
+  }
+
   function rotear() {
     var h = location.hash || '#/';
     var m = h.match(/^#\/licao\/(P\d-L\d+)/);
-    if (m) { abrirLicao(m[1]); return; }
+    if (m) { definirModo('jogo'); abrirLicao(m[1]); return; }
     var mc = h.match(/^#\/chefao\/(P\d)/);
-    if (mc) { abrirChefao(mc[1]); return; }
-    if (h.indexOf('#/revisao') === 0) { abrirRevisao(); return; }
-    if (h.indexOf('#/perfil') === 0) { abrirPerfil(); return; }
-    abrirTrilha();
+    if (mc) { definirModo('jogo'); abrirChefao(mc[1]); return; }
+    if (h.indexOf('#/revisao') === 0) { definirModo('jogo'); abrirRevisao(); return; }
+    if (h.indexOf('#/perfil') === 0) { definirModo('jogo'); abrirPerfil(); return; }
+    if (h.indexOf('#/trilha') === 0) { definirModo('jogo'); abrirTrilha(); return; }
+    var mw = h.match(/^#\/wiki\/(P\d-L\d+)/);
+    if (mw) { definirModo('wiki'); abrirWikiLicao(mw[1]); return; }
+    definirModo('wiki');
+    abrirWiki();
   }
 
   window.addEventListener('hashchange', rotear);

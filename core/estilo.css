@@ -911,6 +911,15 @@ details.caixa--confirmar .licao__lista { margin-top: 10px; }
 }
 .reporte__texto:focus-visible { outline: 3px solid var(--ouro); outline-offset: 1px; }
 
+.modo-card--ativo {
+  border-color: rgba(240, 190, 50, .7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), var(--brilho-ouro);
+}
+.wiki-busca { max-width: none; }
+.wiki-resultados { max-height: none; overflow: visible; }
+.busca__item--clicavel { cursor: pointer; }
+.glossario__termo { padding: 4px 8px; border-radius: 6px; }
+
 @media (max-width: 640px) {
   .busca { padding-top: 6vh; }
   .hud { gap: 8px 12px; }
