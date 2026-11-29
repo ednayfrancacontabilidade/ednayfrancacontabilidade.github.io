@@ -1796,6 +1796,7 @@ const CONTEUDO_ACADEMIA = {
  ],
  "perguntas": [
   {
+   "source": "manual",
    "id": "q001",
    "lessonId": "P1-L1",
    "type": "mc",
@@ -1810,6 +1811,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "No cadastro de colaborador, as informações de acesso permitem administrador, gestor ou colaborador."
   },
   {
+   "source": "manual",
    "id": "q002",
    "lessonId": "P1-L3",
    "type": "mc",
@@ -1824,6 +1826,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "O certificado do escritório sobe as procurações usadas para trazer guias."
   },
   {
+   "source": "manual",
    "id": "q003",
    "lessonId": "P1-L4",
    "type": "mc",
@@ -1838,6 +1841,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Só o envio por link permite rastrear visualização."
   },
   {
+   "source": "manual",
    "id": "q004",
    "lessonId": "P1-L5",
    "type": "case",
@@ -1852,6 +1856,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Exemplo do vídeo: entrega até o dia 14, envio agendado para o dia 15."
   },
   {
+   "source": "manual",
    "id": "q005",
    "lessonId": "P1-L6",
    "type": "where",
@@ -1866,6 +1871,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Baixe o modelo de planilha, preencha e suba o arquivo."
   },
   {
+   "source": "manual",
    "id": "q006",
    "lessonId": "P2-L1",
    "type": "case",
@@ -1880,6 +1886,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "A guia não é emitida sozinha após o agendamento; faça atualização manual (conta no limite mensal do plano)."
   },
   {
+   "source": "manual",
    "id": "q007",
    "lessonId": "P2-L1",
    "type": "tf",
@@ -1892,6 +1899,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "A ferramenta só emite a guia; a declaração precisa já estar entregue."
   },
   {
+   "source": "manual",
    "id": "q008",
    "lessonId": "P2-L3",
    "type": "mc",
@@ -1906,6 +1914,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "A guia é unificada e tem vencimento no dia 20 (conferir)."
   },
   {
+   "source": "manual",
    "id": "q009",
    "lessonId": "P2-L5",
    "type": "mc",
@@ -1920,6 +1929,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "O sistema traz as últimas 6 guias pendentes e não emite se houver mais de 6 pendências."
   },
   {
+   "source": "manual",
    "id": "q010",
    "lessonId": "P2-L6",
    "type": "mc",
@@ -1934,6 +1944,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Emite CND federal e estadual."
   },
   {
+   "source": "manual",
    "id": "q011",
    "lessonId": "P2-L7",
    "type": "mc",
@@ -1948,6 +1959,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "e-CAC é diária; FGTS e DET seguem o agendamento."
   },
   {
+   "source": "manual",
    "id": "q012",
    "lessonId": "P3-L2",
    "type": "mc",
@@ -1962,6 +1974,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "O sistema identifica o cliente pelo nome da pasta."
   },
   {
+   "source": "manual",
    "id": "q013",
    "lessonId": "P3-L4",
    "type": "mc",
@@ -1976,6 +1989,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Conferir com o Hubstrom, pois planos mudam."
   },
   {
+   "source": "manual",
    "id": "q014",
    "lessonId": "P4-L1",
    "type": "mc",
@@ -1990,6 +2004,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "A partir da 11ª série é preciso configurar a saída."
   },
   {
+   "source": "manual",
    "id": "q015",
    "lessonId": "P4-L2",
    "type": "mc",
@@ -2004,6 +2019,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Ícone de nuvem (arrastar) ou Buscar NFE por chave."
   },
   {
+   "source": "manual",
    "id": "q016",
    "lessonId": "P4-L11",
    "type": "mc",
@@ -2018,6 +2034,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "A simulação só considera esses dois impactos."
   },
   {
+   "source": "manual",
    "id": "q017",
    "lessonId": "P5-L2",
    "type": "mc",
@@ -2032,6 +2049,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Opção da aba Tarefas do modelo."
   },
   {
+   "source": "manual",
    "id": "q018",
    "lessonId": "P5-L3",
    "type": "mc",
@@ -2046,6 +2064,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Ex.: o cliente não teve movimento no mês."
   },
   {
+   "source": "manual",
    "id": "q019",
    "lessonId": "P5-L3",
    "type": "mc",
@@ -2060,6 +2079,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Por WhatsApp, e-mail e chat do aplicativo, conforme contatos cadastrados."
   },
   {
+   "source": "manual",
    "id": "q020",
    "lessonId": "P6-L1",
    "type": "where",
@@ -2074,6 +2094,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "O cliente passa a ver os documentos no aplicativo."
   },
   {
+   "source": "manual",
    "id": "q021",
    "lessonId": "P6-L1",
    "type": "mc",
@@ -2088,6 +2109,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Depois é excluído definitivamente de forma automática."
   },
   {
+   "source": "manual",
    "id": "q022",
    "lessonId": "P7-L1",
    "type": "mc",
@@ -2102,6 +2124,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Dá para enviar os acessos em lote por WhatsApp e/ou e-mail."
   },
   {
+   "source": "manual",
    "id": "q023",
    "lessonId": "P7-L1",
    "type": "mc",
@@ -2116,6 +2139,7 @@ const CONTEUDO_ACADEMIA = {
    "explanation": "Custo adicional por cliente por mês (conferir valor)."
   },
   {
+   "source": "manual",
    "id": "q024",
    "lessonId": "P7-L1",
    "type": "where",
@@ -2128,6 +2152,1134 @@ const CONTEUDO_ACADEMIA = {
    ],
    "answer": 0,
    "explanation": "Mostra a visão que o cliente tem."
+  },
+  {
+   "id": "c-P1-L1-1",
+   "lessonId": "P1-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "Preencha _____.",
+   "options": [
+    "nome, telefone, e-mail e departamento",
+    "informações de acesso",
+    "administrador, gestor ou colaborador",
+    "foto"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Preencha nome, telefone, e-mail e departamento.\""
+  },
+  {
+   "id": "c-P1-L1-2",
+   "lessonId": "P1-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "Em _____, escolha o perfil: **administrador, gestor ou colaborador**.",
+   "options": [
+    "administrador, gestor ou colaborador",
+    "informações de acesso",
+    "foto",
+    "senha"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Em informações de acesso, escolha o perfil: administrador, gestor ou colaborador.\""
+  },
+  {
+   "id": "o-P1-L1",
+   "lessonId": "P1-L1",
+   "type": "order",
+   "source": "ordem",
+   "prompt": "Ordene os passos: Equipe",
+   "options": [
+    "Abra a aba Equipe.",
+    "Clique em Adicionar colaborador.",
+    "Preencha nome, telefone, e-mail e departamento.",
+    "Em informações de acesso, escolha o perfil: administrador, gestor ou colaborador.",
+    "Adicione ou remova a foto e defina a senha de acesso.",
+    "Clique em Salvar e repita para toda a equipe."
+   ],
+   "answer": 0,
+   "explanation": "Sequência conforme o passo a passo da lição."
+  },
+  {
+   "id": "c-P1-L2-1",
+   "lessonId": "P1-L2",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "Abra a aba _____: já existem alguns **departamentos pré-definidos**.",
+   "options": [
+    "Departamento",
+    "Equipe",
+    "Adicionar colaborador",
+    "nome, telefone, e-mail e departamento"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Abra a aba Departamento: já existem alguns departamentos pré-definidos.\""
+  },
+  {
+   "id": "c-P1-L2-2",
+   "lessonId": "P1-L2",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "Clique em um departamento para editar _____ e **colaboradores** (adicionar ou remover).",
+   "options": [
+    "Adicionar colaborador",
+    "nome, cor, gestor",
+    "nome, telefone, e-mail e departamento",
+    "informações de acesso"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Clique em um departamento para editar nome, cor, gestor e colaboradores (adicionar ou remover).\""
+  },
+  {
+   "id": "o-P1-L2",
+   "lessonId": "P1-L2",
+   "type": "order",
+   "source": "ordem",
+   "prompt": "Ordene os passos: Departamentos",
+   "options": [
+    "Abra a aba Departamento: já existem alguns departamentos pré-definidos.",
+    "Clique em um departamento para editar nome, cor, gestor e colaboradores (adicionar ou remover).",
+    "Salve as alterações. Vale para todos os departamentos.",
+    "Se faltar o departamento que você precisa, crie um novo."
+   ],
+   "answer": 0,
+   "explanation": "Sequência conforme o passo a passo da lição."
+  },
+  {
+   "id": "c-P1-L3-1",
+   "lessonId": "P1-L3",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "Clique na _____ do topo e em **Configurações**.",
+   "options": [
+    "engrenagem",
+    "Equipe",
+    "Adicionar colaborador",
+    "nome, telefone, e-mail e departamento"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Clique na engrenagem do topo e em Configurações.\""
+  },
+  {
+   "id": "c-P1-L3-2",
+   "lessonId": "P1-L3",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "Clique em _____ (da contabilidade).",
+   "options": [
+    "Adicionar colaborador",
+    "Adicionar certificado digital",
+    "nome, telefone, e-mail e departamento",
+    "informações de acesso"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Clique em Adicionar certificado digital (da contabilidade).\""
+  },
+  {
+   "id": "o-P1-L3",
+   "lessonId": "P1-L3",
+   "type": "order",
+   "source": "ordem",
+   "prompt": "Ordene os passos: Configurações gerais (certificado digital do escritório)",
+   "options": [
+    "Clique na engrenagem do topo e em Configurações.",
+    "Clique em Adicionar certificado digital (da contabilidade).",
+    "Arraste ou solte o arquivo, informe a senha do certificado e salve.",
+    "O sistema sobe o certificado e as procurações."
+   ],
+   "answer": 0,
+   "explanation": "Sequência conforme o passo a passo da lição."
+  },
+  {
+   "id": "c-P1-L4-1",
+   "lessonId": "P1-L4",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ `Conectar meio de disparo` → leia o **QR code** com o WhatsApp.",
+   "options": [
+    "WhatsApp:",
+    "Equipe",
+    "Adicionar colaborador",
+    "nome, telefone, e-mail e departamento"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"WhatsApp: `Conectar meio de disparo` → leia o QR code com o WhatsApp.\""
+  },
+  {
+   "id": "c-P1-L4-2",
+   "lessonId": "P1-L4",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ `Configurar e-mail` → escolha **domínio próprio do Hubstrom** (sai por um e-mail deles) **ou domínio personalizado** (sai do e-mail do escritório; informe e-mail, senha, **servidor** e **porta**).",
+   "options": [
+    "Adicionar colaborador",
+    "E-mail de disparo:",
+    "nome, telefone, e-mail e departamento",
+    "informações de acesso"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"E-mail de disparo: `Configurar e-mail` → escolha domínio próprio do Hubstrom (sai por um e-mail deles) ou domínio personalizado (sai do e-mail do escritório; informe e-mail, senha, servidor e porta).\""
+  },
+  {
+   "id": "o-P1-L4",
+   "lessonId": "P1-L4",
+   "type": "order",
+   "source": "ordem",
+   "prompt": "Ordene os passos: Envios",
+   "options": [
+    "WhatsApp: `Conectar meio de disparo` → leia o QR code com o WhatsApp.",
+    "E-mail de disparo: `Configurar e-mail` → escolha domínio próprio do Hubstrom (sai por um e-mail deles) ou domínio personalizado (sai do e-mail do escritório; informe e-mail, senha, servidor e porta).",
+    "Escolha o formato do envio: link ou anexo.",
+    "Ajuste horários de envio.",
+    "Ative, se quiser, o lembrete de leitura da guia e defina o intervalo.",
+    "Edite o corpo do e-mail por imposto e a aparência (logo e cores)."
+   ],
+   "answer": 0,
+   "explanation": "Sequência conforme o passo a passo da lição."
+  },
+  {
+   "id": "c-P1-L5-1",
+   "lessonId": "P1-L5",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "Abra _____ (ligado ao **Monitor Hub**, que envia impostos aos clientes).",
+   "options": [
+    "Agendamentos",
+    "Equipe",
+    "Adicionar colaborador",
+    "nome, telefone, e-mail e departamento"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Abra Agendamentos (ligado ao Monitor Hub, que envia impostos aos clientes).\""
+  },
+  {
+   "id": "c-P1-L5-2",
+   "lessonId": "P1-L5",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "Defina a _____ (cada imposto pode ter uma data diferente).",
+   "options": [
+    "Adicionar colaborador",
+    "data de envio de cada imposto",
+    "nome, telefone, e-mail e departamento",
+    "informações de acesso"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Defina a data de envio de cada imposto (cada imposto pode ter uma data diferente).\""
+  },
+  {
+   "id": "o-P1-L5",
+   "lessonId": "P1-L5",
+   "type": "order",
+   "source": "ordem",
+   "prompt": "Ordene os passos: Agendamentos",
+   "options": [
+    "Abra Agendamentos (ligado ao Monitor Hub, que envia impostos aos clientes).",
+    "Defina a data de envio de cada imposto (cada imposto pode ter uma data diferente).",
+    "Defina a categoria de contato que recebe cada imposto (setor dentro da empresa do cliente)."
+   ],
+   "answer": 0,
+   "explanation": "Sequência conforme o passo a passo da lição."
+  },
+  {
+   "id": "c-P1-L6-1",
+   "lessonId": "P1-L6",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "com os certificados no sistema, o Hubstrom _____ dos certificados e das **procurações e-CAC**.",
+   "options": [
+    "monitora o vencimento",
+    "informações de acesso",
+    "administrador, gestor ou colaborador",
+    "foto"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"com os certificados no sistema, o Hubstrom monitora o vencimento dos certificados e das procurações e-CAC.\""
+  },
+  {
+   "id": "c-P1-L7-1",
+   "lessonId": "P1-L7",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "Total de _____, **certificados ativos**, **procurações e-CAC ativas**, certificados e procurações **vencendo**.",
+   "options": [
+    "clientes",
+    "Adicionar colaborador",
+    "nome, telefone, e-mail e departamento",
+    "informações de acesso"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Total de clientes, certificados ativos, procurações e-CAC ativas, certificados e procurações vencendo.\""
+  },
+  {
+   "id": "c-P1-L7-2",
+   "lessonId": "P1-L7",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "Distribuição por _____ e **natureza jurídica**; **crescimento** da base; **últimos clientes cadastrados**.",
+   "options": [
+    "nome, telefone, e-mail e departamento",
+    "estado, região, regime tributário",
+    "informações de acesso",
+    "administrador, gestor ou colaborador"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Distribuição por estado, região, regime tributário e natureza jurídica; crescimento da base; últimos clientes cadastrados.\""
+  },
+  {
+   "id": "c-P2-L1-1",
+   "lessonId": "P2-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ a primeira aba é o **dashboard**; a aba **Simples Nacional** envia **PGDAS-D e PGMEI** automaticamente.",
+   "options": [
+    "Estrutura:",
+    "dashboard",
+    "Simples Nacional",
+    "PGDAS-D e PGMEI"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Estrutura: a primeira aba é o dashboard; a aba Simples Nacional envia PGDAS-D e PGMEI automaticamente.\""
+  },
+  {
+   "id": "c-P2-L1-2",
+   "lessonId": "P2-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ `Associar clientes` → selecione → **Adicionar selecionados**.",
+   "options": [
+    "dashboard",
+    "Associar clientes:",
+    "Simples Nacional",
+    "PGDAS-D e PGMEI"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Associar clientes: `Associar clientes` → selecione → Adicionar selecionados.\""
+  },
+  {
+   "id": "c-P2-L2-1",
+   "lessonId": "P2-L2",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ (`Ações (três pontos)`): últimos **12 meses**; escolha o **período**; **Baixar PDF**; selecione o **contador e o CRC** que assinam; o arquivo vem **já assinado**.",
+   "options": [
+    "Relatório de faturamento",
+    "Estrutura:",
+    "dashboard",
+    "Simples Nacional"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Relatório de faturamento (`Ações (três pontos)`): últimos 12 meses; escolha o período; Baixar PDF; selecione o contador e o CRC que assinam; o arquivo vem já assinado.\""
+  },
+  {
+   "id": "c-P2-L2-2",
+   "lessonId": "P2-L2",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ por **tipo de sublimite**.",
+   "options": [
+    "dashboard",
+    "Filtro:",
+    "Simples Nacional",
+    "PGDAS-D e PGMEI"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Filtro: por tipo de sublimite.\""
+  },
+  {
+   "id": "c-P2-L3-1",
+   "lessonId": "P2-L3",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ comprovante de pagamento, categoria, origem, tipo, busca e valor. **Ver débitos** mostra os impostos que compõem a guia. Baixe a **guia do período**, a **declaração** ou o **extrato**.",
+   "options": [
+    "Histórico de busca (lupa):",
+    "Estrutura:",
+    "dashboard",
+    "Simples Nacional"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Histórico de busca (lupa): comprovante de pagamento, categoria, origem, tipo, busca e valor. Ver débitos mostra os impostos que compõem a guia. Baixe a guia do período, a declaração ou o extrato.\""
+  },
+  {
+   "id": "c-P2-L3-2",
+   "lessonId": "P2-L3",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ no **Simples Nacional** o sistema **só emite a guia**; na **DCTF Web** ele também **transmite**.",
+   "options": [
+    "dashboard",
+    "Diferença importante:",
+    "Simples Nacional",
+    "PGDAS-D e PGMEI"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Diferença importante: no Simples Nacional o sistema só emite a guia; na DCTF Web ele também transmite.\""
+  },
+  {
+   "id": "c-P2-L4-1",
+   "lessonId": "P2-L4",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **procuração do cliente** para consultar o FGTS Digital.",
+   "options": [
+    "Requisito:",
+    "Estrutura:",
+    "dashboard",
+    "Simples Nacional"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Requisito: procuração do cliente para consultar o FGTS Digital.\""
+  },
+  {
+   "id": "c-P2-L4-2",
+   "lessonId": "P2-L4",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ colaboradores **ativos**, **folha de pagamento**, **média salarial**, **total de FGTS recolhido no mês**, **remuneração total dos últimos 6 meses**, situação (**ativos, afastados, desligados**), **rescisões e motivos**, **recolhimentos mensais**.",
+   "options": [
+    "dashboard",
+    "Histórico de busca (lupa):",
+    "Simples Nacional",
+    "PGDAS-D e PGMEI"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Histórico de busca (lupa): colaboradores ativos, folha de pagamento, média salarial, total de FGTS recolhido no mês, remuneração total dos últimos 6 meses, situação (ativos, afastados, desligados), rescisões e motivos, recolhimentos mensais.\""
+  },
+  {
+   "id": "c-P2-L5-1",
+   "lessonId": "P2-L5",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ `Associar clientes` (vale para **todos** os parcelamentos). Só depois o sistema começa a enviar as guias.",
+   "options": [
+    "Preparação:",
+    "Estrutura:",
+    "dashboard",
+    "Simples Nacional"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Preparação: `Associar clientes` (vale para todos os parcelamentos). Só depois o sistema começa a enviar as guias.\""
+  },
+  {
+   "id": "c-P2-L5-2",
+   "lessonId": "P2-L5",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **Simples Nacional** (inclui MEI), **PGFN** (busca pelo **código de referência**), **Receita Federal** (**Simples Previdenciário** e **Não Previdenciário**) e **Especiais**.",
+   "options": [
+    "dashboard",
+    "Sub-abas:",
+    "Simples Nacional",
+    "PGDAS-D e PGMEI"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Sub-abas: Simples Nacional (inclui MEI), PGFN (busca pelo código de referência), Receita Federal (Simples Previdenciário e Não Previdenciário) e Especiais.\""
+  },
+  {
+   "id": "c-P2-L6-1",
+   "lessonId": "P2-L6",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **Relatório fiscal**, **Certidões**, **Comprovantes**.",
+   "options": [
+    "Três áreas:",
+    "Estrutura:",
+    "dashboard",
+    "Simples Nacional"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Três áreas: Relatório fiscal, Certidões, Comprovantes.\""
+  },
+  {
+   "id": "c-P2-L6-2",
+   "lessonId": "P2-L6",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ o mesmo do **e-CAC**; `Ações > histórico de busca` lista os emitidos; **Arquivo** baixa para enviar ao cliente.",
+   "options": [
+    "dashboard",
+    "Relatório fiscal:",
+    "Simples Nacional",
+    "PGDAS-D e PGMEI"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Relatório fiscal: o mesmo do e-CAC; `Ações > histórico de busca` lista os emitidos; Arquivo baixa para enviar ao cliente.\""
+  },
+  {
+   "id": "c-P2-L7-1",
+   "lessonId": "P2-L7",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **e-CAC**, **FGTS** e **DET** (Domicílio Eletrônico Trabalhista). Dá para **abrir e ler** a mensagem no sistema.",
+   "options": [
+    "Caixas monitoradas:",
+    "Estrutura:",
+    "dashboard",
+    "Simples Nacional"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Caixas monitoradas: e-CAC, FGTS e DET (Domicílio Eletrônico Trabalhista). Dá para abrir e ler a mensagem no sistema.\""
+  },
+  {
+   "id": "c-P2-L7-2",
+   "lessonId": "P2-L7",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ na **data de agendamento**.",
+   "options": [
+    "PGDAS-D e PGMEI",
+    "FGTS e DET:",
+    "Associar clientes:",
+    "Adicionar selecionados"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"FGTS e DET: na data de agendamento.\""
+  },
+  {
+   "id": "c-P2-L8-1",
+   "lessonId": "P2-L8",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____; é uma aba de **monitoramento**.",
+   "options": [
+    "sem configuração",
+    "Estrutura:",
+    "dashboard",
+    "Simples Nacional"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"sem configuração; é uma aba de monitoramento.\""
+  },
+  {
+   "id": "c-P2-L8-2",
+   "lessonId": "P2-L8",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **situação da declaração**, **última declaração**, **cliente**, **última busca**. Declarações acompanhadas: **PGDAS-D, DCTF Web, FGTS, DEFIS e DIRF**.",
+   "options": [
+    "dashboard",
+    "Mostra:",
+    "Simples Nacional",
+    "PGDAS-D e PGMEI"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Mostra: situação da declaração, última declaração, cliente, última busca. Declarações acompanhadas: PGDAS-D, DCTF Web, FGTS, DEFIS e DIRF.\""
+  },
+  {
+   "id": "c-P3-L1-1",
+   "lessonId": "P3-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **sonora** (escolha o som), **visual** (permita as notificações no **navegador**) e **avançadas** (**intervalo** entre notificações).",
+   "options": [
+    "Notificações:",
+    "sonora",
+    "visual",
+    "navegador"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Notificações: sonora (escolha o som), visual (permita as notificações no navegador) e avançadas (intervalo entre notificações).\""
+  },
+  {
+   "id": "c-P3-L1-2",
+   "lessonId": "P3-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **acesso completo** (todas as conversas), **somente URA** (só o que foi designado ao seu setor), **não ver**.",
+   "options": [
+    "sonora",
+    "Permissões de acesso (por colaborador):",
+    "visual",
+    "navegador"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Permissões de acesso (por colaborador): acesso completo (todas as conversas), somente URA (só o que foi designado ao seu setor), não ver.\""
+  },
+  {
+   "id": "c-P3-L2-1",
+   "lessonId": "P3-L2",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ envie **arquivos, áudios, fotos**; gere **sugestão de resposta com IA**.",
+   "options": [
+    "Conversas:",
+    "Notificações:",
+    "sonora",
+    "visual"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Conversas: envie arquivos, áudios, fotos; gere sugestão de resposta com IA.\""
+  },
+  {
+   "id": "c-P3-L2-2",
+   "lessonId": "P3-L2",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____",
+   "options": [
+    "sonora",
+    "Ações com IA (canto superior direito):",
+    "visual",
+    "navegador"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Ações com IA (canto superior direito):\""
+  },
+  {
+   "id": "c-P3-L3-1",
+   "lessonId": "P3-L3",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **notificação sonora** (som e volume), **visual**, **botão de nostalgia** (chamar atenção, como no MSN; chacoalha a tela do colega), **avançadas** (intervalo), **mini chat**.",
+   "options": [
+    "Configurações:",
+    "Notificações:",
+    "sonora",
+    "visual"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Configurações: notificação sonora (som e volume), visual, botão de nostalgia (chamar atenção, como no MSN; chacoalha a tela do colega), avançadas (intervalo), mini chat.\""
+  },
+  {
+   "id": "c-P3-L3-2",
+   "lessonId": "P3-L3",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **canal** (escritório inteiro), **grupos privados** (setores), **conversas individuais**, **ligação**, **chamada de vídeo**, **emojis**, **arquivos**, **áudio**.",
+   "options": [
+    "sonora",
+    "Funcionalidades:",
+    "visual",
+    "navegador"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Funcionalidades: canal (escritório inteiro), grupos privados (setores), conversas individuais, ligação, chamada de vídeo, emojis, arquivos, áudio.\""
+  },
+  {
+   "id": "c-P3-L4-1",
+   "lessonId": "P3-L4",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ `três pontos > Mais opções > Novo telefone` → leia o **QR code** → confirme. O sistema **espelha** suas conversas.",
+   "options": [
+    "Conectar:",
+    "Notificações:",
+    "sonora",
+    "visual"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Conectar: `três pontos > Mais opções > Novo telefone` → leia o QR code → confirme. O sistema espelha suas conversas.\""
+  },
+  {
+   "id": "c-P3-L4-2",
+   "lessonId": "P3-L4",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ ações de IA (resumir, satisfação, sugestões **profissionais** e **amigáveis**); arquivos/emojis/áudios; **desativar a URA numa conversa** (três pontos); **listas de transmissão** (ver contatos, listas, criar, **agendar transmissão** com data, horário, texto e anexo); **nova conversa** (ícone verde: nome, telefone, mensagem).",
+   "options": [
+    "visual",
+    "Funcionalidades:",
+    "navegador",
+    "avançadas"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Funcionalidades: ações de IA (resumir, satisfação, sugestões profissionais e amigáveis); arquivos/emojis/áudios; desativar a URA numa conversa (três pontos); listas de transmissão (ver contatos, listas, criar, agendar transmissão com data, horário, texto e anexo); nova conversa (ícone verde: nome, telefone, mensagem).\""
+  },
+  {
+   "id": "c-P4-L1-1",
+   "lessonId": "P4-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ `Ações > Adicionar ao monitoramento` → selecione os clientes.",
+   "options": [
+    "Adicionar clientes ao monitoramento (Central do XML):",
+    "Certificado:",
+    "certificado digital do cliente",
+    "não busca as notas"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Adicionar clientes ao monitoramento (Central do XML): `Ações > Adicionar ao monitoramento` → selecione os clientes.\""
+  },
+  {
+   "id": "c-P4-L1-2",
+   "lessonId": "P4-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ sem o **certificado digital do cliente**, o sistema **não busca as notas**; aparece um **ícone de atenção** → clique e **arraste ou solte** o certificado.",
+   "options": [
+    "certificado digital do cliente",
+    "Certificado:",
+    "não busca as notas",
+    "ícone de atenção"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Certificado: sem o certificado digital do cliente, o sistema não busca as notas; aparece um ícone de atenção → clique e arraste ou solte o certificado.\""
+  },
+  {
+   "id": "c-P4-L2-1",
+   "lessonId": "P4-L2",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ clique no ícone de **nuvem** (canto direito) e **arraste ou solte** os XMLs.",
+   "options": [
+    "Upload direto:",
+    "Certificado:",
+    "certificado digital do cliente",
+    "não busca as notas"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Upload direto: clique no ícone de nuvem (canto direito) e arraste ou solte os XMLs.\""
+  },
+  {
+   "id": "c-P4-L2-2",
+   "lessonId": "P4-L2",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ `Buscar NFE por chave` → informe as **chaves de acesso**.",
+   "options": [
+    "certificado digital do cliente",
+    "Busca por chave de acesso:",
+    "não busca as notas",
+    "ícone de atenção"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Busca por chave de acesso: `Buscar NFE por chave` → informe as chaves de acesso.\""
+  },
+  {
+   "id": "c-P4-L3-1",
+   "lessonId": "P4-L3",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **quantidade de clientes**, **total de XMLs baixados**, **XMLs baixados no mês**, **limite de XMLs** e **quantos estão na fila**.",
+   "options": [
+    "Painel:",
+    "Adicionar clientes ao monitoramento (Central do XML):",
+    "Certificado:",
+    "certificado digital do cliente"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Painel: quantidade de clientes, total de XMLs baixados, XMLs baixados no mês, limite de XMLs e quantos estão na fila.\""
+  },
+  {
+   "id": "c-P4-L3-2",
+   "lessonId": "P4-L3",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ `três pontos (canto direito) > Remover cliente` → o sistema **não captura mais** os XMLs dele.",
+   "options": [
+    "Certificado:",
+    "Remover cliente:",
+    "certificado digital do cliente",
+    "não busca as notas"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Remover cliente: `três pontos (canto direito) > Remover cliente` → o sistema não captura mais os XMLs dele.\""
+  },
+  {
+   "id": "c-P4-L4-1",
+   "lessonId": "P4-L4",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **situação, competência, etiqueta, período**.",
+   "options": [
+    "Filtros:",
+    "Adicionar clientes ao monitoramento (Central do XML):",
+    "Certificado:",
+    "certificado digital do cliente"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Filtros: situação, competência, etiqueta, período.\""
+  },
+  {
+   "id": "c-P4-L4-2",
+   "lessonId": "P4-L4",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **exportar para planilha** (conferência), **baixar PDF ou XML**, **manifestar** a nota, **adicionar etiquetas**.",
+   "options": [
+    "Certificado:",
+    "Ações:",
+    "certificado digital do cliente",
+    "não busca as notas"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Ações: exportar para planilha (conferência), baixar PDF ou XML, manifestar a nota, adicionar etiquetas.\""
+  },
+  {
+   "id": "c-P4-L5-1",
+   "lessonId": "P4-L5",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ o Hubstrom mantém os XMLs numa **pasta local**.",
+   "options": [
+    "Para Alterdata e Domínio (sistema contábil):",
+    "Adicionar clientes ao monitoramento (Central do XML):",
+    "Certificado:",
+    "certificado digital do cliente"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Para Alterdata e Domínio (sistema contábil): o Hubstrom mantém os XMLs numa pasta local.\""
+  },
+  {
+   "id": "c-P4-L5-2",
+   "lessonId": "P4-L5",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "`XML integração` → _____ (**executável** com passo a passo).",
+   "options": [
+    "Certificado:",
+    "baixar a integração",
+    "certificado digital do cliente",
+    "não busca as notas"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"`XML integração` → baixar a integração (executável com passo a passo).\""
+  },
+  {
+   "id": "c-P4-L6-1",
+   "lessonId": "P4-L6",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **botão verde com cifrão** (canto direito) → **detalhes do cliente** (a \"camada consultiva\").",
+   "options": [
+    "Como abrir:",
+    "Adicionar clientes ao monitoramento (Central do XML):",
+    "Certificado:",
+    "certificado digital do cliente"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Como abrir: botão verde com cifrão (canto direito) → detalhes do cliente (a \"camada consultiva\").\""
+  },
+  {
+   "id": "c-P4-L6-2",
+   "lessonId": "P4-L6",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **XMLs baixados**, **receita bruta**, **custos de entrada**, **lucro bruto**; gráfico de receita bruta × custo de entrada; **composição dos custos** (mercadorias, serviços de terceiros e fretes); **top 5 fornecedores de produtos** e **top 5 prestadores**; **mix de receita** (produtos × serviços), **ticket médio geral** e distribuição da receita.",
+   "options": [
+    "Certificado:",
+    "Resumo financeiro:",
+    "certificado digital do cliente",
+    "não busca as notas"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Resumo financeiro: XMLs baixados, receita bruta, custos de entrada, lucro bruto; gráfico de receita bruta × custo de entrada; composição dos custos (mercadorias, serviços de terceiros e fretes); top 5 fornecedores de produtos e top 5 prestadores; mix de receita (produtos × serviços), ticket médio geral e distribuição da receita.\""
+  },
+  {
+   "id": "c-P4-L7-1",
+   "lessonId": "P4-L7",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ notas de **saída e entrada**, **lucro bruto de produto** (e gráfico), **vendas × compras**, **produtos mais vendidos**, **maiores clientes**, **maiores fornecedores**, **itens mais comprados**.",
+   "options": [
+    "Mostra:",
+    "Adicionar clientes ao monitoramento (Central do XML):",
+    "Certificado:",
+    "certificado digital do cliente"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Mostra: notas de saída e entrada, lucro bruto de produto (e gráfico), vendas × compras, produtos mais vendidos, maiores clientes, maiores fornecedores, itens mais comprados.\""
+  },
+  {
+   "id": "c-P4-L8-1",
+   "lessonId": "P4-L8",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ notas **prestadas e tomadas**, **retenções sofridas e efetuadas**, **saldo líquido de serviços** (gráfico prestadas × tomadas).",
+   "options": [
+    "Mostra:",
+    "Adicionar clientes ao monitoramento (Central do XML):",
+    "Certificado:",
+    "certificado digital do cliente"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Mostra: notas prestadas e tomadas, retenções sofridas e efetuadas, saldo líquido de serviços (gráfico prestadas × tomadas).\""
+  },
+  {
+   "id": "c-P4-L8-2",
+   "lessonId": "P4-L8",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ receita por tomador, **concentração de receita**, evolução por tomador.",
+   "options": [
+    "Certificado:",
+    "Tomadores:",
+    "certificado digital do cliente",
+    "não busca as notas"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Tomadores: receita por tomador, concentração de receita, evolução por tomador.\""
+  },
+  {
+   "id": "c-P4-L9-1",
+   "lessonId": "P4-L9",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ mesmo modelo da tela de Notas Fiscais: **exportar para planilha, baixar o lote, etiquetar, manifestar, baixar PDF/XML**.",
+   "options": [
+    "Notas fiscais (do cliente):",
+    "Adicionar clientes ao monitoramento (Central do XML):",
+    "Certificado:",
+    "certificado digital do cliente"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Notas fiscais (do cliente): mesmo modelo da tela de Notas Fiscais: exportar para planilha, baixar o lote, etiquetar, manifestar, baixar PDF/XML.\""
+  },
+  {
+   "id": "c-P4-L9-2",
+   "lessonId": "P4-L9",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **apuração completa por tributo**: **ICMS**, **ISS**, **PIS e COFINS** apurados, calculados a partir das notas de **entrada e saída**; **retenções na fonte sofridas pelo emitente**; **evolução da carga tributária total** (gráfico) e **carga por categoria** (produtos × serviços).",
+   "options": [
+    "Certificado:",
+    "Fiscal detalhado:",
+    "certificado digital do cliente",
+    "não busca as notas"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Fiscal detalhado: apuração completa por tributo: ICMS, ISS, PIS e COFINS apurados, calculados a partir das notas de entrada e saída; retenções na fonte sofridas pelo emitente; evolução da carga tributária total (gráfico) e carga por categoria (produtos × serviços).\""
+  },
+  {
+   "id": "c-P4-L10-1",
+   "lessonId": "P4-L10",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ notas de **entrada** e notas de **serviços tomadas**.",
+   "options": [
+    "Usa:",
+    "Adicionar clientes ao monitoramento (Central do XML):",
+    "Certificado:",
+    "certificado digital do cliente"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Usa: notas de entrada e notas de serviços tomadas.\""
+  },
+  {
+   "id": "c-P4-L10-2",
+   "lessonId": "P4-L10",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **compras** e **ticket médio por nota**; **fornecedores que não geram crédito**; **evolução de compras**; **notas tomadas**; **prestadores sem crédito**; **evolução dos custos com serviços**; **top 10 maiores fornecedores** e **lista completa**.",
+   "options": [
+    "Certificado:",
+    "Mostra:",
+    "certificado digital do cliente",
+    "não busca as notas"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Mostra: compras e ticket médio por nota; fornecedores que não geram crédito; evolução de compras; notas tomadas; prestadores sem crédito; evolução dos custos com serviços; top 10 maiores fornecedores e lista completa.\""
+  },
+  {
+   "id": "c-P4-L11-1",
+   "lessonId": "P4-L11",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ ajuda a ver **o melhor cenário nos próximos anos** para o **Simples Híbrido**.",
+   "options": [
+    "Simulador (`gerar nova análise > Simular cenários`):",
+    "Adicionar clientes ao monitoramento (Central do XML):",
+    "Certificado:",
+    "certificado digital do cliente"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Simulador (`gerar nova análise > Simular cenários`): ajuda a ver o melhor cenário nos próximos anos para o Simples Híbrido.\""
+  },
+  {
+   "id": "c-P4-L11-2",
+   "lessonId": "P4-L11",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ receita bruta, compras totais, compras com e sem crédito, **vendas B2B**, recomendação do **Insight**.",
+   "options": [
+    "Certificado:",
+    "Dados:",
+    "certificado digital do cliente",
+    "não busca as notas"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Dados: receita bruta, compras totais, compras com e sem crédito, vendas B2B, recomendação do Insight.\""
+  },
+  {
+   "id": "c-P5-L1-1",
+   "lessonId": "P5-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **dashboard** (alimentado com o uso) e configurações de **departamentos, carteira de clientes e histórico de ações**.",
+   "options": [
+    "Mostra:",
+    "dashboard",
+    "departamentos, carteira de clientes e histórico de ações",
+    "Departamentos:"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Mostra: dashboard (alimentado com o uso) e configurações de departamentos, carteira de clientes e histórico de ações.\""
+  },
+  {
+   "id": "c-P5-L1-2",
+   "lessonId": "P5-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ há **padrões** e dá para **criar**; defina **cor, gestor e colaboradores**; **adicionar departamento** → **salvar**.",
+   "options": [
+    "dashboard",
+    "Departamentos:",
+    "departamentos, carteira de clientes e histórico de ações",
+    "padrões"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Departamentos: há padrões e dá para criar; defina cor, gestor e colaboradores; adicionar departamento → salvar.\""
+  },
+  {
+   "id": "c-P5-L2-1",
+   "lessonId": "P5-L2",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **processos pré-configurados** (rotinas de obrigações; exemplo: **EFD-Reinf**). Faltou um? **Importar modelo**. Quem usa planilha: **Utilizar planilha** (baixe o modelo, preencha, selecione, **gere os modelos**). Processos **mensais** ou **eventuais**.",
+   "options": [
+    "O que são:",
+    "Mostra:",
+    "dashboard",
+    "departamentos, carteira de clientes e histórico de ações"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"O que são: processos pré-configurados (rotinas de obrigações; exemplo: EFD-Reinf). Faltou um? Importar modelo. Quem usa planilha: Utilizar planilha (baixe o modelo, preencha, selecione, gere os modelos). Processos mensais ou eventuais.\""
+  },
+  {
+   "id": "c-P5-L2-2",
+   "lessonId": "P5-L2",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____",
+   "options": [
+    "dashboard",
+    "Abas de edição do processo:",
+    "departamentos, carteira de clientes e histórico de ações",
+    "Departamentos:"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Abas de edição do processo:\""
+  },
+  {
+   "id": "c-P5-L3-1",
+   "lessonId": "P5-L3",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ botão **+** (canto direito): **manualmente**, **usando um modelo** (escolhe cliente + modelo) ou **com inteligência artificial** (descreve; continua editável).",
+   "options": [
+    "Criar processo individual/eventual:",
+    "dashboard",
+    "departamentos, carteira de clientes e histórico de ações",
+    "Departamentos:"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Criar processo individual/eventual: botão + (canto direito): manualmente, usando um modelo (escolhe cliente + modelo) ou com inteligência artificial (descreve; continua editável).\""
+  },
+  {
+   "id": "c-P5-L3-2",
+   "lessonId": "P5-L3",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ clique no **dia**; mude a situação: **concluir, a fazer, em progresso, dispensar**.",
+   "options": [
+    "departamentos, carteira de clientes e histórico de ações",
+    "Tarefas no calendário:",
+    "Departamentos:",
+    "padrões"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Tarefas no calendário: clique no dia; mude a situação: concluir, a fazer, em progresso, dispensar.\""
+  },
+  {
+   "id": "c-P5-L4-1",
+   "lessonId": "P5-L4",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ gerencie, edite ou crie; **Criar formulário**: **manualmente** ou **com IA**. Preencha **departamento e responsáveis** (a solicitação chega ao lugar certo e o responsável é **notificado**). **Importar modelo**: formulários prontos para liberar aos clientes.",
+   "options": [
+    "Formulários de solicitação:",
+    "Mostra:",
+    "dashboard",
+    "departamentos, carteira de clientes e histórico de ações"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Formulários de solicitação: gerencie, edite ou crie; Criar formulário: manualmente ou com IA. Preencha departamento e responsáveis (a solicitação chega ao lugar certo e o responsável é notificado). Importar modelo: formulários prontos para liberar aos clientes.\""
+  },
+  {
+   "id": "c-P5-L4-2",
+   "lessonId": "P5-L4",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ o cliente escolhe o **serviço** e preenche **sem entrar no aplicativo**. Para um serviço específico, selecione o formulário e **Copiar link**.",
+   "options": [
+    "dashboard",
+    "Copiar link:",
+    "departamentos, carteira de clientes e histórico de ações",
+    "Departamentos:"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Copiar link: o cliente escolhe o serviço e preenche sem entrar no aplicativo. Para um serviço específico, selecione o formulário e Copiar link.\""
+  },
+  {
+   "id": "c-P6-L1-1",
+   "lessonId": "P6-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ **armazenamento usado**, **total de itens**, **últimos arquivos enviados pelo WhatsApp**, **pastas favoritas**, **últimos arquivos acessados**.",
+   "options": [
+    "Dashboard:",
+    "armazenamento usado",
+    "total de itens",
+    "últimos arquivos enviados pelo WhatsApp"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Dashboard: armazenamento usado, total de itens, últimos arquivos enviados pelo WhatsApp, pastas favoritas, últimos arquivos acessados.\""
+  },
+  {
+   "id": "c-P6-L1-2",
+   "lessonId": "P6-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ arquivos de acesso rápido. **Novo**: **criar pasta** ou **importar arquivo**.",
+   "options": [
+    "armazenamento usado",
+    "Área de trabalho:",
+    "total de itens",
+    "últimos arquivos enviados pelo WhatsApp"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Área de trabalho: arquivos de acesso rápido. Novo: criar pasta ou importar arquivo.\""
+  },
+  {
+   "id": "c-P7-L1-1",
+   "lessonId": "P7-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ `Personalizar o app` → informações do escritório (**logo, cores e marca**).",
+   "options": [
+    "Personalizar o app:",
+    "logo, cores e marca",
+    "Meus clientes:",
+    "integrados"
+   ],
+   "answer": 0,
+   "explanation": "A resposta está no texto da lição: \"Personalizar o app: `Personalizar o app` → informações do escritório (logo, cores e marca).\""
+  },
+  {
+   "id": "c-P7-L1-2",
+   "lessonId": "P7-L1",
+   "type": "cloze",
+   "source": "cloze",
+   "prompt": "_____ mostra **integrados**, com **App Hub Mais** e **não integrados**. Integrar: `Ações em lote > habilitar o acesso`.",
+   "options": [
+    "logo, cores e marca",
+    "Meus clientes:",
+    "integrados",
+    "App Hub Mais"
+   ],
+   "answer": 1,
+   "explanation": "A resposta está no texto da lição: \"Meus clientes: mostra integrados, com App Hub Mais e não integrados. Integrar: `Ações em lote > habilitar o acesso`.\""
   }
  ],
  "config": {

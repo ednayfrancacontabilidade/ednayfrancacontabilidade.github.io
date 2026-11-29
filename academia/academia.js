@@ -12,13 +12,18 @@
     for (var n = 1; n <= m.total; n++) ORDEM.push(m.id + '-L' + n);
   });
 
-  function vazio() { return { xp: 0, sequencia: 0, ultimaAtividade: null, modoLivre: false, licoes: {} }; }
+  function vazio() {
+    return { xp: 0, sequencia: 0, ultimaAtividade: null, modoLivre: false, licoes: {}, pausas: {}, chefões: {}, conquistas: [] };
+  }
 
   function carregar() {
     try {
       var p = JSON.parse(localStorage.getItem(CHAVE));
       if (!p || typeof p !== 'object') return vazio();
       p.licoes = p.licoes || {};
+      p.pausas = p.pausas || {};
+      p['chefões'] = p['chefões'] || {};
+      p.conquistas = p.conquistas || [];
       p.xp = p.xp || 0;
       p.sequencia = p.sequencia || 0;
       p.modoLivre = !!p.modoLivre;
@@ -97,8 +102,8 @@
     var nv = nivel(p.xp);
     hudEl.innerHTML =
       '<span class="hud__item">⚡ ' + p.xp + ' XP</span>' +
-      '<span class="hud__item hud__nivel">' + nv.nome + (nv.proximo ? '' : ' · nível máximo') + '</span>' +
-      '<span class="hud__item">🔥 sequência: ' + p.sequencia + '</span>' +
+      '<span class="hud__item hud__nivel">' + nv.nome + '</span>' +
+      '<span class="hud__item">🔥 ' + p.sequencia + '</span>' +
       '<div class="barra hud__barra"><div class="barra__fill" style="width:' + nv.pct + '%"></div></div>' +
       '<a class="botao botao--discreto" href="#/perfil">Perfil</a>' +
       '<button type="button" class="botao botao--ouro" id="btn-busca">Buscar <span class="kbd">Shift</span></button>';
@@ -111,6 +116,243 @@
     if (pos <= 0) return true;
     var anterior = ORDEM[pos - 1];
     return !!(p.licoes[anterior] && p.licoes[anterior].concluida);
+  }
+
+  function perguntasDaLicao(id) {
+    return C.perguntas.filter(function (q) { return q.lessonId === id; });
+  }
+
+  function embaralhar(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function rotuloTipo(q) {
+    if (q.type === 'where') return 'Onde fica?';
+    if (q.type === 'tf') return 'Verdadeiro ou falso';
+    if (q.type === 'order') return 'Ordene os passos';
+    if (q.type === 'case') return 'Caso prático';
+    if (q.type === 'cloze') return 'Complete a lacuna';
+    return 'Múltipla escolha';
+  }
+
+  function opcoesHtml(q) {
+    return q.options.map(function (o, i) {
+      if (q.type === 'order') return '<button type="button" class="desafio__opcao ordem-item" data-i="' + i + '">' + esc(o) + '</button>';
+      if (q.type === 'where') return '<button type="button" class="desafio__opcao" data-i="' + i + '">' + o.split(' > ').map(esc).join('<span class="chip-seta" aria-hidden="true"> › </span>') + '</button>';
+      return '<button type="button" class="desafio__opcao" data-i="' + i + '">' + inline(o) + '</button>';
+    }).join('');
+  }
+
+  function renderizarQuiz(container, perguntas, aoFinalizar) {
+    var idx = 0;
+    var acertos = 0;
+
+    function atual() {
+      var q = perguntas[idx];
+      container.innerHTML =
+        '<div class="desafio">' +
+        '<span class="resultado__rotulo">' + rotuloTipo(q) + ' · ' + (idx + 1) + ' de ' + perguntas.length + '</span>' +
+        '<h3 class="desafio__pergunta">' + inline(q.prompt) + '</h3>' +
+        '<div class="desafio__opcoes">' + opcoesHtml(q) + '</div>' +
+        '</div>';
+      var desafioEl = container.querySelector('.desafio');
+      var opcoesEl = container.querySelector('.desafio__opcoes');
+
+      function finalizar(correta, escolhido) {
+        acertos += correta ? 1 : 0;
+        if (q.type === 'order') {
+          opcoesEl.querySelectorAll('.ordem-item').forEach(function (b) {
+            var bi = Number(b.getAttribute('data-i'));
+            b.classList.add('desafio__opcao--certa');
+            var badge = b.querySelector('.ordem-item__badge');
+            if (!badge) { badge = document.createElement('span'); badge.className = 'ordem-item__badge'; b.appendChild(badge); }
+            badge.textContent = bi + 1;
+          });
+        } else {
+          opcoesEl.querySelectorAll('.desafio__opcao').forEach(function (b) {
+            b.disabled = true;
+            var bi = Number(b.getAttribute('data-i'));
+            if (bi === q.answer) b.classList.add('desafio__opcao--certa');
+          });
+          if (!correta) {
+            var escolhidoEl = opcoesEl.querySelector('[data-i="' + escolhido + '"]');
+            if (escolhidoEl) escolhidoEl.classList.add('desafio__opcao--errada');
+          }
+        }
+        var fb = document.createElement('p');
+        fb.className = 'desafio__feedback' + (correta ? ' desafio__feedback--ok' : ' desafio__feedback--erro');
+        fb.textContent = (correta ? '✓ ' : '✗ ') + (q.explanation || '');
+        desafioEl.appendChild(fb);
+        var acoes = document.createElement('div');
+        acoes.className = 'acoes';
+        var btn = document.createElement('button');
+        btn.className = 'botao botao--verde';
+        btn.textContent = idx + 1 >= perguntas.length ? 'Ver resultado' : 'Próxima';
+        btn.addEventListener('click', function () {
+          idx++;
+          if (idx >= perguntas.length) aoFinalizar(Math.round(acertos / perguntas.length * 100), container);
+          else atual();
+        });
+        acoes.appendChild(btn);
+        desafioEl.appendChild(acoes);
+      }
+
+      if (q.type === 'order') {
+        var escolha = [];
+        opcoesEl.querySelectorAll('.ordem-item').forEach(function (botao) {
+          botao.addEventListener('click', function () {
+            if (escolha.length >= q.options.length) return;
+            if (botao.classList.contains('ordem-item--escolhido')) return;
+            escolha.push(Number(botao.getAttribute('data-i')));
+            botao.classList.add('ordem-item--escolhido');
+            var badge = document.createElement('span');
+            badge.className = 'ordem-item__badge';
+            badge.textContent = escolha.length;
+            botao.appendChild(badge);
+            if (escolha.length === q.options.length) {
+              var correta = escolha.every(function (v, pos) { return v === pos; });
+              finalizar(correta);
+            }
+          });
+        });
+      } else {
+        var escolhido = null;
+        opcoesEl.querySelectorAll('.desafio__opcao').forEach(function (botao) {
+          botao.addEventListener('click', function () {
+            if (escolhido !== null) return;
+            escolhido = Number(botao.getAttribute('data-i'));
+            finalizar(escolhido === q.answer, escolhido);
+          });
+        });
+      }
+    }
+
+    atual();
+  }
+
+  function responderPausa(qid, correta) {
+    var p = carregar();
+    var st = p.pausas[qid] = p.pausas[qid] || { tentou: false, acertou: false };
+    if (correta && !st.acertou) {
+      var quantidade = st.tentou ? 5 : 10;
+      st.acertou = true;
+      salvar(p);
+      ganharXp(quantidade, 'desafio acertado');
+      return;
+    }
+    if (!correta) { st.tentou = true; salvar(p); }
+  }
+
+  function montarPausa(container, q) {
+    var p = carregar();
+    var ja = p.pausas[q.id] && p.pausas[q.id].acertou;
+
+    function render() {
+      container.innerHTML =
+        '<div class="desafio">' +
+        '<span class="resultado__rotulo">Pausa de revisão · ' + rotuloTipo(q) + ' · +' + (ja ? 'feito' : '10 XP') + '</span>' +
+        '<h3 class="desafio__pergunta">' + inline(q.prompt) + '</h3>' +
+        '<div class="desafio__opcoes">' + opcoesHtml(q) + '</div>' +
+        '<div class="acoes"><button type="button" class="botao botao--discreto" data-pular>Pular</button></div>' +
+        '</div>';
+      var desafioEl = container.querySelector('.desafio');
+      var opcoesEl = container.querySelector('.desafio__opcoes');
+
+      function finalizar(correta, escolhido) {
+        if (q.type === 'order') {
+          opcoesEl.querySelectorAll('.ordem-item').forEach(function (b) {
+            var bi = Number(b.getAttribute('data-i'));
+            b.classList.add('desafio__opcao--certa');
+            var badge = b.querySelector('.ordem-item__badge');
+            if (!badge) { badge = document.createElement('span'); badge.className = 'ordem-item__badge'; b.appendChild(badge); }
+            badge.textContent = bi + 1;
+          });
+        } else {
+          opcoesEl.querySelectorAll('.desafio__opcao').forEach(function (b) {
+            b.disabled = true;
+            var bi = Number(b.getAttribute('data-i'));
+            if (bi === q.answer) b.classList.add('desafio__opcao--certa');
+          });
+          if (!correta) {
+            var escolhidoEl = opcoesEl.querySelector('[data-i="' + escolhido + '"]');
+            if (escolhidoEl) escolhidoEl.classList.add('desafio__opcao--errada');
+          }
+        }
+        var fb = document.createElement('p');
+        fb.className = 'desafio__feedback' + (correta ? ' desafio__feedback--ok' : ' desafio__feedback--erro');
+        fb.textContent = (correta ? '✓ ' : '✗ ') + (q.explanation || '');
+        desafioEl.insertBefore(fb, desafioEl.querySelector('.acoes'));
+        responderPausa(q.id, correta);
+        var acoes = desafioEl.querySelector('.acoes');
+        acoes.innerHTML = '';
+        if (correta) {
+          var ok = document.createElement('button');
+          ok.className = 'botao botao--discreto';
+          ok.disabled = true;
+          ok.textContent = '✓ Respondida';
+          acoes.appendChild(ok);
+        } else {
+          var retry = document.createElement('button');
+          retry.className = 'botao botao--verde';
+          retry.textContent = 'Tentar de novo (+5 XP)';
+          retry.addEventListener('click', render);
+          acoes.appendChild(retry);
+        }
+      }
+
+      container.querySelector('[data-pular]').addEventListener('click', function () {
+        container.innerHTML = '<p class="licao__p">Pausa pulada — sem XP. Ela continua disponível se você recarregar a lição.</p>';
+      });
+
+      if (ja) {
+        opcoesEl.querySelectorAll('.desafio__opcao').forEach(function (b) {
+          b.disabled = true;
+          var bi = Number(b.getAttribute('data-i'));
+          if (q.type === 'order') b.classList.add('desafio__opcao--certa');
+          else if (bi === q.answer) b.classList.add('desafio__opcao--certa');
+        });
+        var fb = document.createElement('p');
+        fb.className = 'desafio__feedback desafio__feedback--ok';
+        fb.textContent = '✓ Você já respondeu esta pausa. ' + (q.explanation || '');
+        desafioEl.insertBefore(fb, desafioEl.querySelector('.acoes'));
+        return;
+      }
+
+      if (q.type === 'order') {
+        var escolha = [];
+        opcoesEl.querySelectorAll('.ordem-item').forEach(function (botao) {
+          botao.addEventListener('click', function () {
+            if (escolha.length >= q.options.length) return;
+            if (botao.classList.contains('ordem-item--escolhido')) return;
+            escolha.push(Number(botao.getAttribute('data-i')));
+            botao.classList.add('ordem-item--escolhido');
+            var badge = document.createElement('span');
+            badge.className = 'ordem-item__badge';
+            badge.textContent = escolha.length;
+            botao.appendChild(badge);
+            if (escolha.length === q.options.length) {
+              finalizar(escolha.every(function (v, pos) { return v === pos; }));
+            }
+          });
+        });
+      } else {
+        var escolhido = null;
+        opcoesEl.querySelectorAll('.desafio__opcao').forEach(function (botao) {
+          botao.addEventListener('click', function () {
+            if (escolhido !== null) return;
+            escolhido = Number(botao.getAttribute('data-i'));
+            finalizar(escolhido === q.answer, escolhido);
+          });
+        });
+      }
+    }
+
+    render();
   }
 
   function renderBloco(b) {
@@ -150,7 +392,7 @@
   function abrirTrilha() {
     var p = carregar();
     var html = '<section class="secao__cabeca"><span class="sobrancelha">Trilha</span><h2>7 módulos, 36 lições</h2>' +
-      '<p>Conclua uma lição para liberar a próxima — ou ative o modo livre no Perfil.</p></section>';
+      '<p>Conclua uma lição (seções + mini-quiz 70%) para liberar a próxima. Vencendo o chefão de cada módulo: +150 XP.</p></section>';
     C.modulos.forEach(function (m) {
       var feitas = 0;
       var itens = '';
@@ -163,12 +405,17 @@
         var livre = liberada(id, p);
         var classe = 'licao-item' + (concluida ? ' licao-item--concluida' : '') + (!livre ? ' licao-item--travada' : '');
         var conteudo = '<span class="licao-item__id">' + id + '</span><span class="licao-item__titulo">' + esc(lic.titulo) + '</span>' +
-          '<span class="licao-item__meta">' + lic.tempo + ' min · ' + lic.secoes.length + ' seções</span>';
+          '<span class="licao-item__meta">' + lic.tempo + ' min</span>';
         itens += livre
           ? '<li><a class="' + classe + '" href="#/licao/' + id + '">' + conteudo + (concluida ? '<span class="licao-item__ok">✓</span>' : '') + '</a></li>'
           : '<li><div class="' + classe + '" aria-label="Bloqueada">' + conteudo + '<span class="licao-item__cadeado">🔒</span></div></li>';
       }
       var pct = Math.round(feitas / m.total * 100);
+      var chefaoSt = p['chefões'][m.id];
+      var vencido = !!(chefaoSt && chefaoSt.vencido);
+      itens += (feitas === m.total)
+        ? '<li><a class="licao-item licao-item--chefao" href="#/chefao/' + m.id + '"><span class="licao-item__id">🏆</span><span class="licao-item__titulo">Chefão de ' + esc(m.nome) + '</span><span class="licao-item__meta">' + (vencido ? 'vencido ✓' : 'pronto') + '</span></a></li>'
+        : '<li><div class="licao-item licao-item--travada licao-item--chefao"><span class="licao-item__id">🏆</span><span class="licao-item__titulo">Chefão de ' + esc(m.nome) + '</span><span class="licao-item__meta">conclua o módulo</span></div></li>';
       html += '<section class="painel modulo">' +
         '<h2><span class="cartao__num">' + m.id + '</span> ' + esc(m.nome) + '</h2>' +
         '<ul class="trilha-lista">' + itens + '</ul>' +
@@ -179,60 +426,138 @@
     animar();
   }
 
+  function atualizarCabecalhoLicao(id) {
+    var lic = C.licoes[id];
+    var p = carregar();
+    var st = p.licoes[id] || { secoesLidas: [], concluida: false };
+    var lidas = lic.secoes.filter(function (s) { return st.secoesLidas.indexOf(s.id) !== -1; }).length;
+    var quizOk = st.quiz && st.quiz.feito && st.quiz.pct >= 70;
+    var pct = Math.round((lidas + (quizOk ? 1 : 0)) / (lic.secoes.length + 1) * 100);
+    var metaEl = document.getElementById('lic-meta');
+    var barraEl = document.getElementById('lic-barra');
+    if (metaEl) {
+      metaEl.textContent = lic.tempo + ' min · ' + lidas + '/' + lic.secoes.length + ' seções · mini-quiz: ' +
+        (st.quiz && st.quiz.feito ? st.quiz.pct + '%' : 'pendente') + (st.concluida ? ' · ✓ concluída' : '');
+    }
+    if (barraEl) barraEl.style.width = pct + '%';
+  }
+
+  function revisarConclusao(id) {
+    var lic = C.licoes[id];
+    var p = carregar();
+    var st = p.licoes[id];
+    if (!st || st.concluida) return;
+    var secoesOk = st.secoesLidas.length >= lic.secoes.length;
+    var quizOk = st.quiz && st.quiz.feito && st.quiz.pct >= 70;
+    if (secoesOk && quizOk) {
+      st.concluida = true;
+      salvar(p);
+      ganharXp(50, 'lição ' + id + ' concluída!');
+      atualizarCabecalhoLicao(id);
+    }
+  }
+
   function abrirLicao(id) {
     var lic = C.licoes[id];
     if (!lic) { location.hash = '#/'; return; }
     var p = carregar();
     var st = p.licoes[id] = p.licoes[id] || { secoesLidas: [], concluida: false };
     var nomeModulo = (C.modulos.find(function (m) { return m.id === lic.modulo; }) || {}).nome || '';
-    var lidas = lic.secoes.filter(function (s) { return st.secoesLidas.indexOf(s.id) !== -1; }).length;
-    var pct = Math.round(lidas / lic.secoes.length * 100);
 
     var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/">&larr; Trilha</a></nav>' +
       '<section class="painel licao__cabeca"><span class="sobrancelha">' + esc(nomeModulo) + ' · ' + id + '</span>' +
       '<h2 class="licao__titulo">' + esc(lic.titulo) + '</h2>' +
-      '<span class="vigencia">' + lic.tempo + ' min de leitura · ' + lidas + '/' + lic.secoes.length + ' seções lidas</span>' +
-      '<div class="barra"><div class="barra__fill" style="width:' + pct + '%"></div></div></section>';
+      '<span class="vigencia" id="lic-meta"></span>' +
+      '<div class="barra"><div class="barra__fill" id="lic-barra" style="width:0"></div></div></section>';
 
-    lic.secoes.forEach(function (s) {
+    var pool = perguntasDaLicao(id);
+    var pausaQ = pool.filter(function (q) { return q.source === 'manual'; })[0] || pool[0];
+    var quizPool = pool.filter(function (q) { return q !== pausaQ; });
+    if (!quizPool.length) quizPool = pool.slice();
+
+    lic.secoes.forEach(function (s, si) {
       var lida = st.secoesLidas.indexOf(s.id) !== -1;
       html += '<article class="painel secao-licao" data-secao="' + s.id + '">' +
         s.blocos.map(renderBloco).join('') +
         '<div class="acoes"><button type="button" class="botao ' + (lida ? 'botao--discreto' : 'botao--verde') + '" data-entendi="' + s.id + '"' + (lida ? ' disabled' : '') + '>' +
         (lida ? 'Seção lida ✓' : 'Entendi · +5 XP') + '</button></div>' +
         '</article>';
+      if (si === 0) html += '<article class="painel secao-licao" id="pausa-area" aria-label="Pausa de revisão"></article>';
     });
 
-    html += '<div class="acoes"><a class="botao botao--ouro" href="#/perfil">Ver meu progresso</a></div>';
+    html += '<article class="painel secao-licao" id="mini-quiz">' +
+      '<h3 class="licao__p"><strong>Mini-quiz da lição</strong></h3>' +
+      '<p class="licao__p">Acerte <strong>70%</strong> para concluir a lição. Errar não pune: entenda a explicação e tente de novo.</p>' +
+      '<div id="quiz-area"></div></article>' +
+      '<div class="acoes"><a class="botao botao--ouro" href="#/perfil">Ver meu progresso</a></div>';
+
     visaoEl.innerHTML = html;
     animar();
+    atualizarCabecalhoLicao(id);
+
+    if (pausaQ) montarPausa(document.getElementById('pausa-area'), pausaQ);
 
     visaoEl.querySelectorAll('[data-entendi]').forEach(function (botao) {
       botao.addEventListener('click', function () {
         var sid = botao.getAttribute('data-entendi');
         var pp = carregar();
         var lst = pp.licoes[id] = pp.licoes[id] || { secoesLidas: [], concluida: false };
-        if (lst.secoesLidas.indexOf(sid) === -1) {
-          lst.secoesLidas.push(sid);
-          ganharXp(5, 'seção lida');
-        }
-        if (lst.secoesLidas.length >= lic.secoes.length && !lst.concluida) {
-          lst.concluida = true;
-          ganharXp(50, 'lição ' + id + ' concluída!');
-        }
+        var novo = lst.secoesLidas.indexOf(sid) === -1;
+        if (novo) lst.secoesLidas.push(sid);
         salvar(pp);
-        abrirLicao(id);
+        if (novo) ganharXp(5, 'seção lida');
+        botao.textContent = 'Seção lida ✓';
+        botao.disabled = true;
+        botao.classList.remove('botao--verde');
+        botao.classList.add('botao--discreto');
+        atualizarCabecalhoLicao(id);
+        revisarConclusao(id);
       });
     });
 
     visaoEl.querySelectorAll('.chip-caminho').forEach(function (chip) {
       chip.addEventListener('click', function (ev) {
         ev.preventDefault();
-        var texto = chip.getAttribute('data-copia');
-        if (navigator.clipboard) navigator.clipboard.writeText(texto);
+        if (navigator.clipboard) navigator.clipboard.writeText(chip.getAttribute('data-copia'));
         toast('Caminho copiado');
       });
     });
+
+    var quizArea = document.getElementById('quiz-area');
+
+    function montarInicioQuiz() {
+      if (st.quiz && st.quiz.feito) {
+        quizArea.innerHTML = '<div class="resultado"><span class="resultado__rotulo">Mini-quiz</span>' +
+          '<div class="resultado__valor">' + st.quiz.pct + '%</div>' +
+          '<p class="resultado__total">' + (st.quiz.pct >= 70 ? '✓ Aprovado — conta para concluir a lição.' : 'Abaixo de 70%: leia o feedback e tente de novo.') + '</p></div>' +
+          '<div class="acoes"><button type="button" class="botao botao--discreto" id="refazer-quiz">Refazer mini-quiz</button></div>';
+        document.getElementById('refazer-quiz').addEventListener('click', iniciarQuiz);
+      } else {
+        quizArea.innerHTML = '<div class="acoes"><button type="button" class="botao botao--verde" id="iniciar-quiz">Iniciar mini-quiz (' + Math.min(4, quizPool.length) + ' perguntas)</button></div>';
+        document.getElementById('iniciar-quiz').addEventListener('click', iniciarQuiz);
+      }
+    }
+
+    function iniciarQuiz() {
+      var escolhidas = embaralhar(quizPool).slice(0, Math.min(4, quizPool.length));
+      renderizarQuiz(quizArea, escolhidas, function (pct, container) {
+        var pp = carregar();
+        var lst = pp.licoes[id] = pp.licoes[id] || { secoesLidas: [], concluida: false };
+        lst.quiz = { pct: pct, feito: true };
+        salvar(pp);
+        st = pp.licoes[id];
+        toast('Mini-quiz: ' + pct + '%');
+        container.innerHTML = '<div class="resultado"><span class="resultado__rotulo">Mini-quiz</span>' +
+          '<div class="resultado__valor">' + pct + '%</div>' +
+          '<p class="resultado__total">' + (pct >= 70 ? '✓ Aprovado!' : 'Abaixo de 70% — releia e tente de novo. Sem punição.') + '</p></div>' +
+          '<div class="acoes"><button type="button" class="botao botao--discreto" id="refazer-quiz">Refazer mini-quiz</button></div>';
+        document.getElementById('refazer-quiz').addEventListener('click', iniciarQuiz);
+        atualizarCabecalhoLicao(id);
+        revisarConclusao(id);
+      });
+    }
+
+    montarInicioQuiz();
 
     if (alvoBusca) {
       var alvo = visaoEl.querySelector('[data-secao="' + alvoBusca + '"]') || visaoEl.querySelector('.secao-licao');
@@ -247,21 +572,89 @@
     }
   }
 
+  function abrirChefao(modId) {
+    var mod = C.modulos.find(function (m) { return m.id === modId; });
+    if (!mod) { location.hash = '#/'; return; }
+    var p = carregar();
+    var concluidas = 0;
+    for (var n = 1; n <= mod.total; n++) {
+      var st = p.licoes[mod.id + '-L' + n];
+      if (st && st.concluida) concluidas++;
+    }
+    var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/">&larr; Trilha</a></nav>' +
+      '<section class="painel"><span class="sobrancelha">Chefão · ' + mod.id + '</span>' +
+      '<h2 class="licao__titulo">🏆 Chefão de ' + esc(mod.nome) + '</h2>';
+
+    if (concluidas < mod.total) {
+      html += '<p class="licao__p">Complete as ' + mod.total + ' lições do módulo para desafiar o chefão. Concluídas: <strong>' + concluidas + '/' + mod.total + '</strong>.</p></section>';
+      visaoEl.innerHTML = html;
+      animar();
+      return;
+    }
+
+    var chefaoSt = p['chefões'][mod.id];
+    html += '<p class="licao__p">Acerte <strong>80%</strong> para vencer: <strong>+150 XP</strong> e a conquista do módulo. Errar não pune.</p>' +
+      '<div id="chefao-area"></div></section>';
+    visaoEl.innerHTML = html;
+    animar();
+    var area = document.getElementById('chefao-area');
+
+    function inicio() {
+      var vencido = !!(chefaoSt && chefaoSt.vencido);
+      area.innerHTML = '<div class="resultado"><span class="resultado__rotulo">Chefão de ' + esc(mod.nome) + '</span>' +
+        '<div class="resultado__valor">' + (vencido ? 'Vencido ✓' : (chefaoSt ? 'Melhor: ' + chefaoSt.melhor + '%' : 'Pronto')) + '</div>' +
+        '<p class="resultado__total">' + (vencido ? '🏆 Conquista assegurada. Pode reforçar quando quiser.' : 'Sem punição por erro — treine à vontade.') + '</p></div>' +
+        '<div class="acoes"><button type="button" class="botao botao--verde" id="iniciar-chefao">Iniciar chefão</button></div>';
+      document.getElementById('iniciar-chefao').addEventListener('click', jogar);
+    }
+
+    function jogar() {
+      var pool = C.perguntas.filter(function (q) { return q.lessonId.slice(0, 2) === mod.id; });
+      var escolhidas = embaralhar(pool).slice(0, Math.min(6, pool.length));
+      renderizarQuiz(area, escolhidas, function (pct, container) {
+        var pp = carregar();
+        var cs = pp['chefões'][mod.id] = pp['chefões'][mod.id] || { melhor: 0, vencido: false };
+        cs.melhor = Math.max(cs.melhor, pct);
+        var venceuAgora = pct >= 80 && !cs.vencido;
+        if (venceuAgora) {
+          cs.vencido = true;
+          if (pp.conquistas.indexOf(mod.id) === -1) pp.conquistas.push(mod.id);
+        }
+        salvar(pp);
+        if (venceuAgora) {
+          ganharXp(150, 'chefão ' + mod.nome + ' vencido!');
+          toast('🏆 Conquista: ' + mod.nome);
+        } else {
+          toast('Chefão: ' + pct + '%' + (pct >= 80 ? '' : ' — acerte 80% para vencer'));
+        }
+        container.innerHTML = '<div class="resultado"><span class="resultado__rotulo">Resultado do chefão</span>' +
+          '<div class="resultado__valor">' + pct + '%</div>' +
+          '<p class="resultado__total">' + (pct >= 80 ? '🏆 Vencido! Conquista de ' + esc(mod.nome) + ' conquistada.' : 'Abaixo de 80% — releia as lições e volte mais forte.') + '</p></div>' +
+          '<div class="acoes"><button type="button" class="botao botao--discreto" id="tentar-chefao">Tentar de novo</button>' +
+          '<a class="botao botao--ouro" href="#/">Voltar à trilha</a></div>';
+        document.getElementById('tentar-chefao').addEventListener('click', jogar);
+      });
+    }
+
+    inicio();
+  }
+
   function abrirPerfil() {
     var p = carregar();
     var nv = nivel(p.xp);
     var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/">&larr; Trilha</a></nav>' +
       '<section class="painel"><span class="sobrancelha">Perfil</span><h2>Seu progresso</h2>' +
-      '<div class="resultado"><span class="resultado__rotulo">⚡ ' + p.xp + ' XP · ' + nv.nome + '</span>' +
+      '<div class="resultado"><span class="resultado__rotulo">⚡ ' + p.xp + ' XP</span>' +
       '<div class="resultado__valor">' + nv.nome + '</div>' +
       (nv.proximo ? '<p class="resultado__total">Faltam <strong>' + (nv.proximo.xp - p.xp) + ' XP</strong> para ' + nv.proximo.nome + '</p>' : '<p class="resultado__total">Nível máximo!</p>') +
       '<div class="barra"><div class="barra__fill" style="width:' + nv.pct + '%"></div></div>' +
       '<p class="resultado__total">🔥 Sequência: <strong>' + p.sequencia + ' ' + (p.sequencia === 1 ? 'dia' : 'dias') + '</strong></p></div>' +
-      '<p>Modo livre (pular lições bloqueadas):</p>' +
-      '<div class="acoes"><label class="item-check' + (p.modoLivre ? ' item-check--feito' : '') + '">' +
-      '<input type="checkbox" id="modo-livre"' + (p.modoLivre ? ' checked' : '') + '>' +
-      '<span class="item-check__caixa" aria-hidden="true"></span>' +
-      '<span class="item-check__texto">Pular por conta própria</span></label></div>' +
+      '<h3>Conquistas</h3><div>' +
+      C.modulos.map(function (m) {
+        var tem = p.conquistas.indexOf(m.id) !== -1;
+        var cs = p['chefões'][m.id];
+        return '<span class="conquista' + (tem ? '' : ' conquista--pendente') + '">' + (tem ? '🏆 ' : '') + m.id + ' · ' + esc(m.nome) + (cs ? ' · melhor ' + cs.melhor + '%' : '') + '</span>';
+      }).join('') + '</div>' +
       '<h3>Progresso por módulo</h3>';
 
     C.modulos.forEach(function (m) {
@@ -275,7 +668,12 @@
         '<div class="barra"><div class="barra__fill" style="width:' + pct + '%"></div></div>';
     });
 
-    html += '<div class="acoes">' +
+    html += '<h3>Preferências</h3>' +
+      '<div class="acoes"><label class="item-check' + (p.modoLivre ? ' item-check--feito' : '') + '">' +
+      '<input type="checkbox" id="modo-livre"' + (p.modoLivre ? ' checked' : '') + '>' +
+      '<span class="item-check__caixa" aria-hidden="true"></span>' +
+      '<span class="item-check__texto">Pular lições por conta própria</span></label></div>' +
+      '<div class="acoes">' +
       '<button type="button" class="botao botao--verde" id="exportar">Exportar progresso</button>' +
       '<button type="button" class="botao botao--discreto" id="importar">Importar progresso</button>' +
       '<button type="button" class="botao botao--discreto" id="apagar-progresso">Apagar tudo</button>' +
@@ -347,7 +745,7 @@
   function indice() {
     if (INDICE) return INDICE;
     INDICE = [];
-    Object.keys(licoesOrdenadas()).forEach(function (id) {
+    ORDEM.forEach(function (id) {
       var lic = C.licoes[id];
       var texto = lic.titulo + ' ' + textoDaLicao(lic);
       INDICE.push({ tipo: 'licao', id: id, titulo: lic.titulo, texto: texto, norm: normalizar(texto) });
@@ -357,12 +755,6 @@
       INDICE.push({ tipo: 'glossario', titulo: g.termo, texto: texto, norm: normalizar(texto) });
     });
     return INDICE;
-  }
-
-  function licoesOrdenadas() {
-    var ord = {};
-    ORDEM.forEach(function (id) { ord[id] = true; });
-    return ord;
   }
 
   function distancia(a, b) {
@@ -456,7 +848,6 @@
     var campo = document.getElementById('busca-campo');
     campo.focus();
     campo.addEventListener('input', function () { renderResultados(campo.value); });
-    overlay.__campo = campo;
   }
 
   function fecharBusca() {
@@ -483,7 +874,7 @@
       var item = r.item;
       var selo = item.tipo === 'glossario' ? '<span class="selo-breve">Glossário</span>' : '<span class="selo-breve">' + item.id + '</span>';
       var clicavel = item.tipo === 'licao';
-      return '<li class="busca__item' + (i === 0 ? ' busca__item--ativo' : '') + '"' + (clicavel ? ' data-licao="' + item.id + '"' : '') + ' data-alvo="' + (clicavel ? secaoDoTermo(C.licoes[item.id], tokens) : '') + '">' +
+      return '<li class="busca__item' + (i === 0 ? ' busca__item--ativo' : '') + ' busca__item--clicavel"' + (clicavel ? ' data-licao="' + item.id + '" data-alvo="' + secaoDoTermo(C.licoes[item.id], tokens) + '"' : '') + '>' +
         selo + '<strong>' + esc(item.titulo) + '</strong>' +
         '<span class="busca__trecho">' + esc(trecho(item, tokens)) + '</span></li>';
     }).join('');
@@ -545,6 +936,8 @@
     var h = location.hash || '#/';
     var m = h.match(/^#\/licao\/(P\d-L\d+)/);
     if (m) { abrirLicao(m[1]); return; }
+    var mc = h.match(/^#\/chefao\/(P\d)/);
+    if (mc) { abrirChefao(mc[1]); return; }
     if (h.indexOf('#/perfil') === 0) { abrirPerfil(); return; }
     abrirTrilha();
   }

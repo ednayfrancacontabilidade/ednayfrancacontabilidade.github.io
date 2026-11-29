@@ -192,6 +192,97 @@ Object.keys(licoes).forEach(function (id) {
   delete lic.blocos;
 });
 
+perguntas = perguntas.map(function (q) { return Object.assign({ source: 'manual' }, q); });
+
+function extrairTermos(texto) {
+  const encontrados = String(texto).match(/\*\*([^*]+)\*\*/g) || [];
+  return encontrados.map(function (x) { return x.slice(2, -2); });
+}
+
+function textosDoBloco(b) {
+  if (b.seloPreco) return [];
+  if (b.tipo === 'passos' || b.tipo === 'regras' || b.tipo === 'lista') return b.itens || [];
+  if (b.tipo === 'subtitulo' || b.tipo === 'texto') return b.texto ? [b.texto] : [];
+  return [];
+}
+
+const termosPorModulo = {};
+Object.keys(licoes).forEach(function (id) {
+  const lic = licoes[id];
+  termosPorModulo[lic.modulo] = termosPorModulo[lic.modulo] || [];
+  lic.secoes.forEach(function (s) {
+    s.blocos.forEach(function (b) {
+      textosDoBloco(b).forEach(function (item) {
+        extrairTermos(item).forEach(function (t) {
+          if (termosPorModulo[lic.modulo].indexOf(t) === -1) termosPorModulo[lic.modulo].push(t);
+        });
+      });
+    });
+  });
+});
+
+Object.keys(licoes).forEach(function (id) {
+  const lic = licoes[id];
+  const candidatos = [];
+  lic.secoes.forEach(function (s) {
+    s.blocos.forEach(function (b) {
+      textosDoBloco(b).forEach(function (item) { candidatos.push(item); });
+    });
+  });
+  let geradas = 0;
+  candidatos.forEach(function (item, idx) {
+    if (geradas >= 2) return;
+    const termos = extrairTermos(item);
+    if (!termos.length) return;
+    const alvo = termos[0];
+    if (alvo.length < 4) return;
+    if (String(item).split(/\s+/).length < 5) return;
+    const diferentes = (termosPorModulo[lic.modulo] || []).filter(function (t) { return t !== alvo; });
+    if (diferentes.length < 3) return;
+    const rotativo = [diferentes[idx % diferentes.length], diferentes[(idx + 1) % diferentes.length], diferentes[(idx + 2) % diferentes.length]];
+    const vistos = {};
+    const escolhidos = [];
+    rotativo.forEach(function (t) {
+      if (!vistos[t]) { vistos[t] = true; escolhidos.push(t); }
+    });
+    if (escolhidos.length < 3) return;
+    const opcoes = [alvo].concat(escolhidos);
+    const corte = opcoes.splice(0, 1)[0];
+    opcoes.splice(geradas % 4, 0, corte);
+    perguntas.push({
+      id: 'c-' + id + '-' + (geradas + 1),
+      lessonId: id,
+      type: 'cloze',
+      source: 'cloze',
+      prompt: String(item).replace('**' + alvo + '**', '_____'),
+      options: opcoes,
+      answer: opcoes.indexOf(alvo),
+      explanation: 'A resposta está no texto da lição: "' + String(item).replace(/\*\*/g, '') + '"'
+    });
+    geradas++;
+  });
+  let ordemPronta = false;
+  lic.secoes.forEach(function (s) {
+    if (ordemPronta) return;
+    s.blocos.forEach(function (b) {
+      if (ordemPronta) return;
+      if (b.tipo === 'passos' && b.itens && b.itens.length >= 3) {
+        perguntas.push({
+          id: 'o-' + id,
+          lessonId: id,
+          type: 'order',
+          source: 'ordem',
+          prompt: 'Ordene os passos: ' + lic.titulo,
+          options: b.itens.map(function (i) { return String(i).replace(/\*\*/g, ''); }),
+          answer: 0,
+          explanation: 'Sequência conforme o passo a passo da lição.'
+        });
+        ordemPronta = true;
+      }
+    });
+  });
+});
+
 const porModulo = {};
 Object.keys(licoes).forEach(function (id) {
   const m = id.slice(0, 2);
@@ -208,6 +299,17 @@ Object.keys(licoes).forEach(function (id) {
 });
 if (glossario.length < 25) throw new Error('glossario insuficiente: ' + glossario.length);
 if (perguntas.length < 20) throw new Error('perguntas insuficientes: ' + perguntas.length);
+
+const cobertura = {};
+perguntas.forEach(function (q) { cobertura[q.lessonId] = true; });
+Object.keys(licoes).forEach(function (id) {
+  if (!cobertura[id]) throw new Error(id + ' ficou sem pergunta (banco + cloze + ordem)');
+});
+perguntas.forEach(function (q) {
+  if (!q.id || !q.lessonId || !q.prompt || !Array.isArray(q.options) || q.options.length < 2) {
+    throw new Error('pergunta malformada: ' + JSON.stringify(q).slice(0, 120));
+  }
+});
 
 const conteudo = {
   geradoEm: new Date().toISOString().slice(0, 10),

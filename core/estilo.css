@@ -826,6 +826,70 @@ details.caixa--confirmar .licao__lista { margin-top: 10px; }
 
 .destaque-busca { outline: 3px solid var(--ouro); outline-offset: 3px; }
 
+.desafio__pergunta {
+  font-family: var(--fonte-texto);
+  font-weight: 650;
+  color: var(--tinta);
+  font-size: 1rem;
+  margin: 6px 0 14px;
+}
+.desafio__opcoes { display: grid; gap: 8px; }
+.desafio__opcao {
+  text-align: left;
+  border: 1px solid var(--borda);
+  background: color-mix(in srgb, var(--papel-2) 60%, transparent);
+  color: var(--texto);
+  border-radius: var(--raio-pequeno);
+  padding: 12px 14px;
+  font: 500 .92rem/1.45 var(--fonte-texto);
+  cursor: pointer;
+  transition: border-color .12s ease, background-color .12s ease, transform .12s ease;
+}
+.desafio__opcao:hover:not(:disabled) { border-color: rgba(240, 190, 50, .6); transform: translateY(-1px); }
+.desafio__opcao--certa { border-color: color-mix(in srgb, var(--ok) 60%, transparent); background: color-mix(in srgb, var(--ok) 12%, transparent); font-weight: 650; }
+.desafio__opcao--errada { border-color: color-mix(in srgb, var(--erro) 60%, transparent); background: color-mix(in srgb, var(--erro) 10%, transparent); }
+.desafio__opcao:disabled { cursor: default; transform: none; }
+.desafio__feedback {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--raio-pequeno);
+  border: 1px dashed var(--borda);
+  font-size: .86rem;
+  color: var(--texto);
+  line-height: 1.55;
+}
+.desafio__feedback--ok { border-color: color-mix(in srgb, var(--ok) 50%, transparent); }
+.desafio__feedback--erro { border-color: color-mix(in srgb, var(--erro) 50%, transparent); }
+.ordem-item { position: relative; }
+.ordem-item--escolhido { padding-left: 44px; border-color: rgba(240, 190, 50, .6); }
+.ordem-item__badge {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f6d97a, #f0be32);
+  color: #182609;
+  font: 700 .78rem/24px var(--fonte-mono);
+  text-align: center;
+}
+.licao-item--chefao { border-color: rgba(240, 190, 50, .45); }
+.conquista {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 8px 8px 0;
+  padding: 8px 14px;
+  border: 1px solid rgba(240, 190, 50, .5);
+  border-radius: 999px;
+  font: 600 .8rem/1 var(--fonte-texto);
+  color: var(--ouro);
+  background: rgba(240, 190, 50, .07);
+}
+.conquista--pendente { opacity: .45; border-color: var(--borda); color: var(--texto-suave); background: transparent; }
+
 @media (max-width: 640px) {
   .busca { padding-top: 6vh; }
   .hud { gap: 8px 12px; }
