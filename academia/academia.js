@@ -13,7 +13,7 @@
   });
 
   function vazio() {
-    return { xp: 0, sequencia: 0, ultimaAtividade: null, modoLivre: false, licoes: {}, pausas: {}, chefões: {}, conquistas: [] };
+    return { xp: 0, sequencia: 0, ultimaAtividade: null, modoLivre: false, licoes: {}, pausas: {}, chefões: {}, conquistas: [], cartoes: {}, desafio: null };
   }
 
   function carregar() {
@@ -24,6 +24,8 @@
       p.pausas = p.pausas || {};
       p['chefões'] = p['chefões'] || {};
       p.conquistas = p.conquistas || [];
+      p.cartoes = p.cartoes || {};
+      p.desafio = p.desafio || null;
       p.xp = p.xp || 0;
       p.sequencia = p.sequencia || 0;
       p.modoLivre = !!p.modoLivre;
@@ -88,6 +90,30 @@
     p.ultimaAtividade = hoje;
   }
 
+  var INTERVALOS = { 1: 1, 2: 3, 3: 7 };
+
+  function hojeISO() { return new Date().toISOString().slice(0, 10); }
+
+  function somarDias(iso, dias) {
+    var d = new Date(iso + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() + dias);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function cartoesDevidos(p) {
+    var hoje = hojeISO();
+    var devidos = [];
+    Object.keys(p.cartoes).forEach(function (qid) {
+      var card = p.cartoes[qid];
+      if (card.proxima <= hoje) {
+        var q = C.perguntas.find(function (x) { return x.id === qid; });
+        if (q) devidos.push({ q: q, card: card });
+      }
+    });
+    devidos.sort(function (a, b) { return a.card.proxima < b.card.proxima ? -1 : 1; });
+    return devidos;
+  }
+
   function ganharXp(quantidade, motivo) {
     var p = carregar();
     p.xp += quantidade;
@@ -104,6 +130,7 @@
       '<span class="hud__item">⚡ ' + p.xp + ' XP</span>' +
       '<span class="hud__item hud__nivel">' + nv.nome + '</span>' +
       '<span class="hud__item">🔥 ' + p.sequencia + '</span>' +
+      '<a class="botao botao--discreto" href="#/revisao">🃏 ' + cartoesDevidos(p).length + '</a>' +
       '<div class="barra hud__barra"><div class="barra__fill" style="width:' + nv.pct + '%"></div></div>' +
       '<a class="botao botao--discreto" href="#/perfil">Perfil</a>' +
       '<button type="button" class="botao botao--ouro" id="btn-busca">Buscar <span class="kbd">Shift</span></button>';
@@ -148,7 +175,7 @@
     }).join('');
   }
 
-  function renderizarQuiz(container, perguntas, aoFinalizar) {
+  function renderizarQuiz(container, perguntas, aoFinalizar, aoResponder) {
     var idx = 0;
     var acertos = 0;
 
@@ -165,6 +192,7 @@
 
       function finalizar(correta, escolhido) {
         acertos += correta ? 1 : 0;
+        if (aoResponder) aoResponder(q, correta);
         if (q.type === 'order') {
           opcoesEl.querySelectorAll('.ordem-item').forEach(function (b) {
             var bi = Number(b.getAttribute('data-i'));
@@ -393,6 +421,20 @@
     var p = carregar();
     var html = '<section class="secao__cabeca"><span class="sobrancelha">Trilha</span><h2>7 módulos, 36 lições</h2>' +
       '<p>Conclua uma lição (seções + mini-quiz 70%) para liberar a próxima. Vencendo o chefão de cada módulo: +150 XP.</p></section>';
+
+    var hoje = hojeISO();
+    var devidos = cartoesDevidos(p);
+    var desafioFeito = !!(p.desafio && p.desafio.data === hoje && p.desafio.feito);
+    var poolDesafio = C.perguntas.filter(function (q) {
+      var stl = p.licoes[q.lessonId];
+      return stl && (stl.iniciada || stl.concluida);
+    });
+    html += '<section class="painel"><span class="sobrancelha">Rotina diária</span><h2>Passo rápido de hoje</h2>' +
+      '<ul class="trilha-lista">' +
+      '<li><a class="licao-item" href="#/revisao"><span class="licao-item__id">🃏</span><span class="licao-item__titulo">Revisão de cartões</span><span class="licao-item__meta">' + (devidos.length ? devidos.length + ' para hoje' : 'em dia') + '</span></a></li>' +
+      '<li><div class="licao-item"><span class="licao-item__id">🎯</span><span class="licao-item__titulo">Desafio do dia</span><span class="licao-item__meta" id="desafio-meta">' + (desafioFeito ? '✓ feito' : (poolDesafio.length ? '+20 XP' : 'abra uma lição')) + '</span></div></li>' +
+      '</ul><div id="desafio-area"></div></section>';
+
     C.modulos.forEach(function (m) {
       var feitas = 0;
       var itens = '';
@@ -424,6 +466,7 @@
     });
     visaoEl.innerHTML = html;
     animar();
+    montarDesafio();
   }
 
   function atualizarCabecalhoLicao(id) {
@@ -462,6 +505,11 @@
     if (!lic) { location.hash = '#/'; return; }
     var p = carregar();
     var st = p.licoes[id] = p.licoes[id] || { secoesLidas: [], concluida: false };
+    if (!st.iniciada) st.iniciada = true;
+    perguntasDaLicao(id).forEach(function (q) {
+      if (q.type === 'cloze' && !p.cartoes[q.id]) p.cartoes[q.id] = { caixa: 1, proxima: hojeISO() };
+    });
+    salvar(p);
     var nomeModulo = (C.modulos.find(function (m) { return m.id === lic.modulo; }) || {}).nome || '';
 
     var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/">&larr; Trilha</a></nav>' +
@@ -637,6 +685,100 @@
     }
 
     inicio();
+  }
+
+  function montarDesafio() {
+    var area = document.getElementById('desafio-area');
+    if (!area) return;
+    var p = carregar();
+    var hoje = hojeISO();
+    var pool = C.perguntas.filter(function (q) {
+      var stl = p.licoes[q.lessonId];
+      return stl && (stl.iniciada || stl.concluida);
+    });
+
+    if (p.desafio && p.desafio.data === hoje && p.desafio.feito) {
+      area.innerHTML = '<p class="licao__p">✓ Desafio de hoje concluído — os +20 XP já entraram. Novo desafio amanhã.</p>';
+      return;
+    }
+    if (!pool.length) {
+      area.innerHTML = '<p class="licao__p">Abra a primeira lição para liberar o desafio diário (+20 XP).</p>';
+      return;
+    }
+
+    var partes = hoje.split('-');
+    var semente = Number(partes[0]) * 10000 + Number(partes[1]) * 100 + Number(partes[2]);
+    var q = pool[semente % pool.length];
+
+    function jogar() {
+      renderizarQuiz(area, [q], function (pct, container) {
+        if (pct >= 100) {
+          var pp = carregar();
+          pp.desafio = { data: hoje, feito: true };
+          salvar(pp);
+          ganharXp(20, 'desafio diário concluído');
+          container.innerHTML = '<div class="resultado"><span class="resultado__rotulo">Desafio diário</span><div class="resultado__valor">✓ +20 XP</div><p class="resultado__total">Amanhã tem outro sorteio.</p></div>';
+        } else {
+          container.innerHTML = '<div class="resultado"><span class="resultado__rotulo">Desafio diário</span><div class="resultado__valor">Quase!</div><p class="resultado__total">Sem punição — releia a explicação e volte quando estiver pronto. O desafio espera até acertar.</p></div>' +
+            '<div class="acoes"><button type="button" class="botao botao--verde" id="tentar-desafio">Tentar de novo</button></div>';
+          document.getElementById('tentar-desafio').addEventListener('click', jogar);
+        }
+        var meta = document.getElementById('desafio-meta');
+        if (meta && pct >= 100) meta.textContent = '✓ feito';
+      });
+    }
+
+    area.innerHTML = '<div class="acoes"><button type="button" class="botao botao--ouro" id="revelar-desafio">Revelar o desafio de hoje</button></div>';
+    document.getElementById('revelar-desafio').addEventListener('click', jogar);
+  }
+
+  function abrirRevisao() {
+    var p = carregar();
+    var devidos = cartoesDevidos(p);
+    var total = Object.keys(p.cartoes).length;
+    var html = '<nav class="voltar-topo" style="margin:14px 0 0" aria-label="Voltar"><a class="voltar-topo" href="#/">&larr; Trilha</a></nav>' +
+      '<section class="painel"><span class="sobrancelha">Revisão</span><h2 class="licao__titulo">🃏 Cartões de hoje</h2>' +
+      '<p class="licao__p">Repetição espaçada (caixas de Leitner): acertou, o cartão avança e volta em <strong>1, 3 ou 7 dias</strong>; errou, volta à <strong>caixa 1</strong> e reaparece amanhã. +3 XP por acerto.</p>' +
+      '<div id="revisao-area"></div></section>';
+    visaoEl.innerHTML = html;
+    animar();
+    var area = document.getElementById('revisao-area');
+
+    if (!total) {
+      area.innerHTML = '<div class="resultado"><span class="resultado__rotulo">Fila vazia</span><div class="resultado__valor">Sem cartões ainda</div><p class="resultado__total">Os cartões nascem sozinhos das lacunas das lições que você abre — complete a trilha e a fila enche.</p></div>';
+      return;
+    }
+    if (!devidos.length) {
+      var proxima = null;
+      Object.keys(p.cartoes).forEach(function (qid) {
+        var c = p.cartoes[qid];
+        if (!proxima || c.proxima < proxima) proxima = c.proxima;
+      });
+      area.innerHTML = '<div class="resultado"><span class="resultado__rotulo">Tudo em dia</span><div class="resultado__valor">Nada para hoje</div><p class="resultado__total">Próximo cartão em ' + proxima + '. Continue a trilha ou volte amanhã.</p></div>';
+      return;
+    }
+
+    area.innerHTML = '<div class="acoes"><button type="button" class="botao botao--verde" id="revisar">Revisar ' + Math.min(10, devidos.length) + ' cartões</button></div>';
+    document.getElementById('revisar').addEventListener('click', function () {
+      var escolhidos = devidos.slice(0, 10).map(function (d) { return d.q; });
+      renderizarQuiz(area, escolhidos, function (pct, container) {
+        container.innerHTML = '<div class="resultado"><span class="resultado__rotulo">Sessão de revisão</span><div class="resultado__valor">' + pct + '%</div><p class="resultado__total">Cartões errados voltam à caixa 1 (amanhã); os certos voltam em 3 ou 7 dias.</p></div>' +
+          '<div class="acoes"><a class="botao botao--ouro" href="#/">Voltar à trilha</a></div>';
+      }, function (q, correta) {
+        var pp = carregar();
+        var card = pp.cartoes[q.id];
+        if (!card) return;
+        if (correta) {
+          card.caixa = Math.min(3, card.caixa + 1);
+          card.proxima = somarDias(hojeISO(), INTERVALOS[card.caixa]);
+        } else {
+          card.caixa = 1;
+          card.proxima = somarDias(hojeISO(), 1);
+        }
+        salvar(pp);
+        if (correta) ganharXp(3, 'cartão acertado');
+      });
+    });
   }
 
   function abrirPerfil() {
@@ -938,6 +1080,7 @@
     if (m) { abrirLicao(m[1]); return; }
     var mc = h.match(/^#\/chefao\/(P\d)/);
     if (mc) { abrirChefao(mc[1]); return; }
+    if (h.indexOf('#/revisao') === 0) { abrirRevisao(); return; }
     if (h.indexOf('#/perfil') === 0) { abrirPerfil(); return; }
     abrirTrilha();
   }
