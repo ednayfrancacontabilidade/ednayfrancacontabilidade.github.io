@@ -13,7 +13,7 @@
   });
 
   function vazio() {
-    return { xp: 0, sequencia: 0, ultimaAtividade: null, modoLivre: false, licoes: {}, pausas: {}, chefões: {}, conquistas: [], cartoes: {}, desafio: null };
+    return { xp: 0, sequencia: 0, ultimaAtividade: null, modoLivre: false, licoes: {}, pausas: {}, chefões: {}, conquistas: [], cartoes: {}, desafio: null, relatorios: [], contadores: { onde: 0, buscas: 0 }, congelamento: null, concluidasPorDia: {}, nome: '' };
   }
 
   function carregar() {
@@ -26,6 +26,11 @@
       p.conquistas = p.conquistas || [];
       p.cartoes = p.cartoes || {};
       p.desafio = p.desafio || null;
+      p.relatorios = Array.isArray(p.relatorios) ? p.relatorios : [];
+      p.contadores = p.contadores || { onde: 0, buscas: 0 };
+      p.congelamento = p.congelamento || null;
+      p.concluidasPorDia = p.concluidasPorDia || {};
+      p.nome = p.nome || '';
       p.xp = p.xp || 0;
       p.sequencia = p.sequencia || 0;
       p.modoLivre = !!p.modoLivre;
@@ -83,11 +88,27 @@
   }
 
   function registrarAtividade(p) {
-    var hoje = new Date().toISOString().slice(0, 10);
+    var hoje = hojeISO();
     if (p.ultimaAtividade === hoje) return;
-    var ontem = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-    p.sequencia = (p.ultimaAtividade === ontem) ? p.sequencia + 1 : 1;
+    var ontem = somarDias(hoje, -1);
+    if (p.ultimaAtividade === ontem) {
+      p.sequencia = p.sequencia + 1;
+    } else if (p.ultimaAtividade) {
+      var semana = semanaISO();
+      if (p.congelamento !== semana) {
+        p.congelamento = semana;
+        p.sequencia = p.sequencia + 1;
+        p.congeladoAviso = true;
+      } else {
+        p.sequencia = 1;
+      }
+    } else {
+      p.sequencia = 1;
+    }
     p.ultimaAtividade = hoje;
+    if (p.congeladoAviso) { p.congeladoAviso = false; toast('❄️ Congelamento da semana usado — sequência preservada'); }
+    if (p.sequencia >= 7) garantirConquista('sequencia7', 'Sequência de 7 dias', p);
+    if (p.sequencia >= 30) garantirConquista('sequencia30', 'Sequência de 30 dias', p);
   }
 
   var INTERVALOS = { 1: 1, 2: 3, 3: 7 };
@@ -112,6 +133,40 @@
     });
     devidos.sort(function (a, b) { return a.card.proxima < b.card.proxima ? -1 : 1; });
     return devidos;
+  }
+
+  var CONQUISTAS = [
+    { id: 'detetive', nome: 'Detetive de Caminhos', descricao: '10 acertos em "Onde fica?"' },
+    { id: 'sem-erro', nome: 'Sem Erro', descricao: 'mini-quiz com 100% na primeira tentativa' },
+    { id: 'maratona', nome: 'Maratona', descricao: '3 lições concluídas no mesmo dia' },
+    { id: 'sequencia7', nome: 'Sequência de 7 dias', descricao: '7 dias seguidos de atividade' },
+    { id: 'sequencia30', nome: 'Sequência de 30 dias', descricao: '30 dias seguidos de atividade' },
+    { id: 'consultor', nome: 'Consultor', descricao: '20 buscas na consulta rápida' },
+    { id: 'cacador', nome: 'Caçador de Dúvidas', descricao: '3 itens reportados como incorretos' }
+  ];
+
+  function garantirConquista(id, nome, pOp) {
+    var p = pOp || carregar();
+    if (p.conquistas.indexOf(id) !== -1) return;
+    p.conquistas.push(id);
+    salvar(p);
+    toast('🏅 Conquista: ' + nome);
+  }
+
+  function rastrearAcertoQuiz(q, correta) {
+    if (!correta || q.type !== 'where') return;
+    var p = carregar();
+    p.contadores = p.contadores || { onde: 0, buscas: 0 };
+    p.contadores.onde = (p.contadores.onde || 0) + 1;
+    salvar(p);
+    if (p.contadores.onde >= 10) garantirConquista('detetive', 'Detetive de Caminhos', p);
+  }
+
+  function semanaISO() {
+    var d = new Date();
+    var inicio = new Date(d.getFullYear(), 0, 1);
+    var dia = Math.floor((d - inicio) / 86400000);
+    return d.getFullYear() + '-s' + Math.ceil((dia + inicio.getDay() + 1) / 7);
   }
 
   function ganharXp(quantidade, motivo) {
@@ -193,6 +248,7 @@
       function finalizar(correta, escolhido) {
         acertos += correta ? 1 : 0;
         if (aoResponder) aoResponder(q, correta);
+        rastrearAcertoQuiz(q, correta);
         if (q.type === 'order') {
           opcoesEl.querySelectorAll('.ordem-item').forEach(function (b) {
             var bi = Number(b.getAttribute('data-i'));
@@ -316,6 +372,7 @@
         fb.textContent = (correta ? '✓ ' : '✗ ') + (q.explanation || '');
         desafioEl.insertBefore(fb, desafioEl.querySelector('.acoes'));
         responderPausa(q.id, correta);
+        rastrearAcertoQuiz(q, correta);
         var acoes = desafioEl.querySelector('.acoes');
         acoes.innerHTML = '';
         if (correta) {
@@ -494,7 +551,11 @@
     var quizOk = st.quiz && st.quiz.feito && st.quiz.pct >= 70;
     if (secoesOk && quizOk) {
       st.concluida = true;
+      p.concluidasPorDia = p.concluidasPorDia || {};
+      var dia = hojeISO();
+      p.concluidasPorDia[dia] = (p.concluidasPorDia[dia] || 0) + 1;
       salvar(p);
+      if (p.concluidasPorDia[dia] >= 3) garantirConquista('maratona', 'Maratona', p);
       ganharXp(50, 'lição ' + id + ' concluída!');
       atualizarCabecalhoLicao(id);
     }
@@ -528,7 +589,8 @@
       html += '<article class="painel secao-licao" data-secao="' + s.id + '">' +
         s.blocos.map(renderBloco).join('') +
         '<div class="acoes"><button type="button" class="botao ' + (lida ? 'botao--discreto' : 'botao--verde') + '" data-entendi="' + s.id + '"' + (lida ? ' disabled' : '') + '>' +
-        (lida ? 'Seção lida ✓' : 'Entendi · +5 XP') + '</button></div>' +
+        (lida ? 'Seção lida ✓' : 'Entendi · +5 XP') + '</button>' +
+        '<button type="button" class="botao botao--discreto" data-reportar="' + s.id + '">⚠️ Isso está diferente no sistema</button></div>' +
         '</article>';
       if (si === 0) html += '<article class="painel secao-licao" id="pausa-area" aria-label="Pausa de revisão"></article>';
     });
@@ -563,6 +625,35 @@
       });
     });
 
+    visaoEl.querySelectorAll('[data-reportar]').forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        var sid = botao.getAttribute('data-reportar');
+        var artigo = botao.closest('.secao-licao');
+        var existente = artigo.querySelector('.reporte-form');
+        if (existente) { existente.remove(); return; }
+        var form = document.createElement('div');
+        form.className = 'reporte-form';
+        form.innerHTML = '<p class="licao__p">O que está diferente? Fica salvo no seu navegador e dá pra exportar no Perfil.</p>' +
+          '<textarea class="reporte__texto" rows="3" placeholder="ex.: o botão se chama X, o caminho na verdade é Y..."></textarea>' +
+          '<div class="acoes"><button type="button" class="botao botao--verde" data-registrar>Registrar</button>' +
+          '<button type="button" class="botao botao--discreto" data-cancelar>Cancelar</button></div>';
+        artigo.appendChild(form);
+        form.querySelector('[data-cancelar]').addEventListener('click', function () { form.remove(); });
+        form.querySelector('[data-registrar]').addEventListener('click', function () {
+          var texto = form.querySelector('.reporte__texto').value.trim();
+          if (!texto) return;
+          var pp = carregar();
+          pp.relatorios.push({ licao: id, secao: sid, comentario: texto, data: hojeISO() });
+          salvar(pp);
+          if (pp.relatorios.length >= 3) garantirConquista('cacador', 'Caçador de Dúvidas', pp);
+          form.remove();
+          botao.textContent = '✓ Reportado — obrigado!';
+          botao.disabled = true;
+          toast('Dúvida registrada');
+        });
+      });
+    });
+
     visaoEl.querySelectorAll('.chip-caminho').forEach(function (chip) {
       chip.addEventListener('click', function (ev) {
         ev.preventDefault();
@@ -587,8 +678,10 @@
     }
 
     function iniciarQuiz() {
+      var primeiraTentativa = !st.quiz;
       var escolhidas = embaralhar(quizPool).slice(0, Math.min(4, quizPool.length));
       renderizarQuiz(quizArea, escolhidas, function (pct, container) {
+        if (primeiraTentativa && pct === 100) garantirConquista('sem-erro', 'Sem Erro');
         var pp = carregar();
         var lst = pp.licoes[id] = pp.licoes[id] || { secoesLidas: [], concluida: false };
         lst.quiz = { pct: pct, feito: true };
@@ -792,11 +885,18 @@
       '<div class="barra"><div class="barra__fill" style="width:' + nv.pct + '%"></div></div>' +
       '<p class="resultado__total">🔥 Sequência: <strong>' + p.sequencia + ' ' + (p.sequencia === 1 ? 'dia' : 'dias') + '</strong></p></div>' +
       '<h3>Conquistas</h3><div>' +
+      CONQUISTAS.map(function (c) {
+        var tem = p.conquistas.indexOf(c.id) !== -1;
+        return '<span class="conquista' + (tem ? '' : ' conquista--pendente') + '">' + (tem ? '🏅 ' : '') + esc(c.nome) + ' · ' + esc(c.descricao) + '</span>';
+      }).join('') +
       C.modulos.map(function (m) {
         var tem = p.conquistas.indexOf(m.id) !== -1;
         var cs = p['chefões'][m.id];
         return '<span class="conquista' + (tem ? '' : ' conquista--pendente') + '">' + (tem ? '🏆 ' : '') + m.id + ' · ' + esc(m.nome) + (cs ? ' · melhor ' + cs.melhor + '%' : '') + '</span>';
       }).join('') + '</div>' +
+      '<h3>Placar local</h3>' +
+      '<div class="campo-valor"><label for="nome-placar">Seu nome (só no seu navegador)</label>' +
+      '<input id="nome-placar" type="text" maxlength="40" value="' + esc(p.nome) + '" placeholder="ex.: Ednay"></div>' +
       '<h3>Progresso por módulo</h3>';
 
     C.modulos.forEach(function (m) {
@@ -810,7 +910,15 @@
         '<div class="barra"><div class="barra__fill" style="width:' + pct + '%"></div></div>';
     });
 
-    html += '<h3>Preferências</h3>' +
+    html += '<h3>Isso está diferente no sistema</h3>' +
+      (p.relatorios.length
+        ? '<ul class="licao__lista licao__lista--solta">' + p.relatorios.map(function (r) {
+            return '<li><strong>' + r.licao + ' · ' + r.secao + '</strong> (' + r.data + '): ' + esc(r.comentario) + '</li>';
+          }).join('') + '</ul>' +
+          '<div class="acoes"><button type="button" class="botao botao--verde" id="exportar-reportes">Exportar em .md</button>' +
+          '<button type="button" class="botao botao--discreto" id="apagar-reportes">Apagar relatórios</button></div>'
+        : '<p class="licao__p">Nada reportado ainda. O botão "⚠️ Isso está diferente no sistema" fica no fim de cada seção de lição.</p>') +
+      '<h3>Preferências</h3>' +
       '<div class="acoes"><label class="item-check' + (p.modoLivre ? ' item-check--feito' : '') + '">' +
       '<input type="checkbox" id="modo-livre"' + (p.modoLivre ? ' checked' : '') + '>' +
       '<span class="item-check__caixa" aria-hidden="true"></span>' +
@@ -868,6 +976,38 @@
         abrirPerfil();
         toast('Progresso apagado');
       }
+    });
+
+    document.getElementById('nome-placar').addEventListener('change', function (e) {
+      var pp = carregar();
+      pp.nome = e.target.value.slice(0, 40);
+      salvar(pp);
+    });
+
+    var btnExportarRep = document.getElementById('exportar-reportes');
+    if (btnExportarRep) btnExportarRep.addEventListener('click', function () {
+      var pp = carregar();
+      var corpo = '# Isso está diferente no sistema — Academia Hubstrom\n\n' +
+        '_Gerado em ' + hojeISO() + '. Corrija o hubstrom.md e rode `node scripts/gerar-conteudo.js`._\n\n' +
+        pp.relatorios.map(function (r) {
+          return '## ' + r.licao + ' · seção ' + r.secao + ' (' + r.data + ')\n\n> ' + r.comentario.replace(/\n/g, '\n> ') + '\n';
+        }).join('\n');
+      var blob = new Blob([corpo], { type: 'text/markdown' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hubstrom-diferencas.md';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast('Relatórios exportados em .md');
+    });
+
+    var btnApagarRep = document.getElementById('apagar-reportes');
+    if (btnApagarRep) btnApagarRep.addEventListener('click', function () {
+      var pp = carregar();
+      pp.relatorios = [];
+      salvar(pp);
+      abrirPerfil();
+      toast('Relatórios apagados');
     });
   }
 
@@ -973,6 +1113,11 @@
   function abrirBusca() {
     if (buscaAberta) return;
     buscaAberta = true;
+    var pb = carregar();
+    pb.contadores = pb.contadores || { onde: 0, buscas: 0 };
+    pb.contadores.buscas = (pb.contadores.buscas || 0) + 1;
+    salvar(pb);
+    if (pb.contadores.buscas >= 20) garantirConquista('consultor', 'Consultor', pb);
     resultadoSelecionado = -1;
     var overlay = document.createElement('div');
     overlay.className = 'busca';

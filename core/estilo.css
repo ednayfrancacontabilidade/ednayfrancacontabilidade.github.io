@@ -890,6 +890,27 @@ details.caixa--confirmar .licao__lista { margin-top: 10px; }
 }
 .conquista--pendente { opacity: .45; border-color: var(--borda); color: var(--texto-suave); background: transparent; }
 
+.reporte-form {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: color-mix(in srgb, var(--papel-2) 55%, transparent);
+}
+.reporte__texto {
+  width: 100%;
+  min-height: 84px;
+  margin: 8px 0 4px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--papel);
+  color: var(--texto);
+  padding: 10px 12px;
+  font: 400 .92rem/1.5 var(--fonte-texto);
+  resize: vertical;
+}
+.reporte__texto:focus-visible { outline: 3px solid var(--ouro); outline-offset: 1px; }
+
 @media (max-width: 640px) {
   .busca { padding-top: 6vh; }
   .hud { gap: 8px 12px; }
