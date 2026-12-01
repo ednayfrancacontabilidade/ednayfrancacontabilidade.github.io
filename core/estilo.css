@@ -1,29 +1,50 @@
+/* Tema claro — base, mesmos tokens do EFCIX */
 :root {
-  --papel: #0c1507;
-  --papel-2: #141f0d;
-  --tinta: #eef3e5;
-  --texto: #dbe3d2;
-  --texto-suave: #9caa90;
+  --papel: #faf8f1;
+  --papel-2: #fffefa;
+  --tinta: #0f2a04;
+  --texto: #26351f;
+  --texto-suave: #5d6b52;
   --marca: #0f2a04;
   --marca-forte: #081a02;
-  --marca-clara: #1c2a14;
-  --link: #d3e6b8;
+  --marca-clara: #e9efdc;
+  --link: #0f2a04;
   --ouro: #f0be32;
-  --ouro-texto: #f0be32;
-  --ouro-claro: #3a2e0d;
-  --borda: #2b3a21;
-  --ok: #7fd0a6;
-  --erro: #f19a9a;
+  --ouro-texto: #7a5a0b;
+  --ouro-claro: #fcf1cb;
+  --borda: #e4e0d1;
+  --ok: #256b45;
+  --erro: #9b2c2c;
   --whats: #25d366;
   --verde-grad: linear-gradient(160deg, #1c4410, #0f2a04);
   --brilho-ouro: 0 12px 28px rgba(240, 190, 50, .32);
   --raio: 14px;
   --raio-pequeno: 9px;
-  --sombra: 0 1px 2px rgba(0, 0, 0, .35), 0 12px 32px rgba(0, 0, 0, .3);
+  --sombra: 0 1px 2px rgba(15, 42, 4, .05), 0 10px 28px rgba(15, 42, 4, .07);
   --vidro: color-mix(in srgb, var(--papel-2) 80%, transparent);
   --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --fonte-titulo: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --fonte-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  color-scheme: light;
+  scrollbar-color: var(--borda) var(--papel);
+}
+
+/* Tema escuro — mesmos tokens do EFCIX */
+html[data-tema="escuro"] {
+  --papel: #0c1507;
+  --papel-2: #141f0d;
+  --tinta: #eef3e5;
+  --texto: #dbe3d2;
+  --texto-suave: #9caa90;
+  --marca-clara: #1c2a14;
+  --link: #d3e6b8;
+  --ouro-texto: #f0be32;
+  --ouro-claro: #3a2e0d;
+  --borda: #2b3a21;
+  --ok: #7fd0a6;
+  --erro: #f19a9a;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .3);
+  color-scheme: dark;
   scrollbar-color: #2b3a21 var(--papel);
 }
 
@@ -42,13 +63,20 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(1100px 520px at 88% -10%, rgba(28, 68, 16, .38), transparent 62%),
-    radial-gradient(900px 420px at -12% 32%, rgba(240, 190, 50, .05), transparent 55%),
+    radial-gradient(1100px 520px at 88% -10%, rgba(28, 68, 16, .1), transparent 62%),
+    radial-gradient(900px 420px at -12% 32%, rgba(240, 190, 50, .12), transparent 55%),
     var(--papel);
   background-attachment: fixed;
   color: var(--texto);
   font: 16px/1.6 var(--fonte-texto);
   text-rendering: optimizeLegibility;
+}
+
+html[data-tema="escuro"] body {
+  background:
+    radial-gradient(1100px 520px at 88% -10%, rgba(28, 68, 16, .38), transparent 62%),
+    radial-gradient(900px 420px at -12% 32%, rgba(240, 190, 50, .05), transparent 55%),
+    var(--papel);
 }
 
 ::-webkit-scrollbar { width: 11px; }
@@ -113,8 +141,9 @@ img { max-width: 100%; height: auto; }
   background: color-mix(in srgb, var(--papel) 86%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--borda);
-  box-shadow: 0 1px 18px rgba(0, 0, 0, .25);
+  box-shadow: 0 1px 18px rgba(15, 42, 4, .08);
 }
+html[data-tema="escuro"] .topo { box-shadow: 0 1px 18px rgba(0, 0, 0, .25); }
 .topo::after {
   content: "";
   display: block;
@@ -454,7 +483,7 @@ img { max-width: 100%; height: auto; }
   font-weight: 700;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--ouro);
+  color: var(--ouro-texto);
   margin-bottom: 6px;
 }
 .sobrancelha::before { content: "// "; opacity: .85; }
@@ -504,7 +533,7 @@ a.cartao:hover {
   align-items: center;
   font-family: var(--fonte-mono);
   font-size: .7rem;
-  color: var(--ouro);
+  color: var(--ouro-texto);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -538,7 +567,7 @@ a.cartao:hover {
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--ouro);
+  color: var(--ouro-texto);
   border: 1px solid rgba(240, 190, 50, .45);
   background: rgba(240, 190, 50, .07);
   border-radius: 999px;
@@ -587,7 +616,7 @@ a.cartao:hover {
 .resultado__valor {
   font-family: var(--fonte-titulo);
   font-size: clamp(1.7rem, 4vw, 2.3rem);
-  color: var(--ouro);
+  color: var(--ouro-texto);
   line-height: 1.1;
 }
 .resultado__linhas {
@@ -669,7 +698,7 @@ a.cartao:hover {
   border-radius: var(--raio);
 }
 .hud__item { font-family: var(--fonte-mono); font-size: .8rem; color: var(--tinta); }
-.hud__nivel { color: var(--ouro); font-weight: 700; }
+.hud__nivel { color: var(--ouro-texto); font-weight: 700; }
 .hud__barra { flex: 1; min-width: 120px; margin: 0; }
 .kbd {
   display: inline-block;
@@ -699,7 +728,7 @@ a.cartao:hover {
 a.licao-item:hover { border-color: rgba(240, 190, 50, .55); transform: translateY(-2px); box-shadow: var(--brilho-ouro); color: inherit; }
 .licao-item--concluida { border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
 .licao-item--travada { opacity: .55; }
-.licao-item__id { font-family: var(--fonte-mono); font-size: .7rem; color: var(--ouro); flex: none; }
+.licao-item__id { font-family: var(--fonte-mono); font-size: .7rem; color: var(--ouro-texto); flex: none; }
 .licao-item__titulo { font-weight: 650; color: var(--tinta); flex: 1; font-size: .95rem; }
 .licao-item__meta { font-family: var(--fonte-mono); font-size: .7rem; color: var(--texto-suave); flex: none; }
 .licao-item__ok, .licao-item__cadeado { flex: none; }
@@ -726,7 +755,7 @@ a.licao-item:hover { border-color: rgba(240, 190, 50, .55); transform: translate
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--ouro);
+  color: var(--ouro-texto);
   margin-bottom: 8px;
 }
 .caixa__nota { display: block; margin-top: 8px; font-size: .78rem; color: var(--texto-suave); }
@@ -781,7 +810,7 @@ details.caixa--confirmar .licao__lista { margin-top: 10px; }
   padding: 14px;
 }
 .busca__linha { display: flex; align-items: center; gap: 10px; }
-.busca__lupa { width: 18px; height: 18px; color: var(--ouro); flex: none; }
+.busca__lupa { width: 18px; height: 18px; color: var(--ouro-texto); flex: none; }
 #busca-campo {
   flex: 1;
   min-height: 44px;
@@ -885,7 +914,7 @@ details.caixa--confirmar .licao__lista { margin-top: 10px; }
   border: 1px solid rgba(240, 190, 50, .5);
   border-radius: 999px;
   font: 600 .8rem/1 var(--fonte-texto);
-  color: var(--ouro);
+  color: var(--ouro-texto);
   background: rgba(240, 190, 50, .07);
 }
 .conquista--pendente { opacity: .45; border-color: var(--borda); color: var(--texto-suave); background: transparent; }
@@ -1151,4 +1180,35 @@ details.caixa--confirmar .licao__lista { margin-top: 10px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Botão de tema (claro/escuro) ---------- */
+.tema-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--borda);
+  background: color-mix(in srgb, var(--papel-2) 55%, transparent);
+  color: var(--texto);
+  cursor: pointer;
+  transition: border-color .15s ease, color .15s ease, transform .12s ease, background-color .15s ease;
+}
+.tema-botao:hover {
+  border-color: var(--ouro);
+  color: var(--ouro-texto);
+  transform: translateY(-1px);
+}
+.tema-botao__icone { width: 19px; height: 19px; }
+
+/* no claro (ou sem escolha salva) mostra a lua, no escuro mostra o sol */
+html:not([data-tema="escuro"]) .tema-botao__icone--sol { display: none; }
+html[data-tema="escuro"] .tema-botao__icone--lua { display: none; }
+
+@media (max-width: 640px) {
+  .tema-botao { width: 40px; height: 40px; }
 }
