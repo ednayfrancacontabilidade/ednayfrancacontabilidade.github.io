@@ -1,0 +1,50 @@
+{
+  "hero": {
+    "selo": "Serviços",
+    "titulo": "Cada fase do seu negócio pede uma",
+    "destaque": "contabilidade diferente",
+    "texto": "Veja como ajudamos — e chame no WhatsApp para uma conversa sem compromisso.",
+    "cardTitulo": "Como funciona",
+    "cardPassos": [
+      "Você chama no WhatsApp e conta sua situação.",
+      "A Ednay aponta o caminho, sem compromisso.",
+      "Se fizer sentido, a gente cuida do resto."
+    ]
+  },
+  "secao": {
+    "sobrancelha": "Nossos serviços",
+    "titulo": "Tudo que a gente cuida",
+    "texto": "Toque num tema para pular direto — ou role a página no seu ritmo."
+  },
+  "servicos": [
+    {
+      "titulo": "Abertura e regularização de MEI",
+      "texto": "Formalize sua atividade com segurança desde o primeiro passo — e fique em dia com o que o MEI precisa entregar."
+    },
+    {
+      "titulo": "Simples Nacional",
+      "texto": "Para empresas já formalizadas no Simples: guias, declarações e planejamento para não pagar mais do que deve."
+    },
+    {
+      "titulo": "Lucro Presumido",
+      "texto": "Quando o negócio cresce, a tributação precisa acompanhar. Planejamento para quem fatura acima do MEI e do Simples."
+    },
+    {
+      "titulo": "Serviços previdenciários via ADM",
+      "texto": "Aposentadoria é direito construído ao longo dos anos. Organizamos sua jornada previdenciária com perícia técnica."
+    },
+    {
+      "titulo": "Mentoria MEI do Zero",
+      "texto": "Você quer ser MEI mas não sabe por onde começar? A mentoria acompanha você do zero até o negócio formalizado e funcionando."
+    },
+    {
+      "titulo": "Mudança de regime e migrações",
+      "texto": "O MEI cresceu e precisa virar ME? A empresa quer trocar de regime? Fazemos a migração no momento certo, sem multas."
+    }
+  ],
+  "contato": {
+    "sobrancelha": "Sem compromisso",
+    "titulo": "Ainda com dúvida sobre o que precisa?",
+    "texto": "Me conta sua situação no WhatsApp e eu aponto o caminho."
+  }
+}

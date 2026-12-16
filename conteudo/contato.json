@@ -1,0 +1,35 @@
+{
+  "hero": {
+    "selo": "Contato",
+    "titulo": "Fale com a",
+    "destaque": "Ednay",
+    "texto": "O WhatsApp é nosso canal principal: resposta rápida, sem formulário e sem espera."
+  },
+  "secao": {
+    "sobrancelha": "Canais",
+    "titulo": "Escolha como falar com a gente",
+    "texto": "WhatsApp, Instagram ou agendamento presencial — como preferir."
+  },
+  "canais": [
+    {
+      "rotulo": "Resposta rápida",
+      "titulo": "(81) 98447-4821",
+      "texto": "Atendimento em horário comercial pelo WhatsApp."
+    },
+    {
+      "rotulo": "Instagram",
+      "titulo": "@ednayfrancacontabilidade",
+      "texto": "Conteúdo diário sobre MEI, impostos e previdência."
+    },
+    {
+      "rotulo": "Atendimento",
+      "titulo": "Ouro Preto, Olinda-PE",
+      "texto": "Presencial e online para Olinda e região metropolitana do Recife."
+    }
+  ],
+  "contato": {
+    "sobrancelha": "Primeira conversa gratuita",
+    "titulo": "Prefere resolver direto?",
+    "texto": "Me chame no WhatsApp, conte sua situação e receba a orientação certa."
+  }
+}

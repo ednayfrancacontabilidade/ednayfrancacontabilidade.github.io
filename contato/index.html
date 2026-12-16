@@ -24,7 +24,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../core/estilo.css">
 </head>
-<body>
+<body data-conteudo="../conteudo/contato.json">
 
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
@@ -60,9 +60,9 @@
     <section class="hero">
       <div class="hero__grade">
         <div class="hero__texto">
-          <span class="selo-capa">Contato</span>
-          <h1>Fale com a <em>Ednay</em></h1>
-          <p>O WhatsApp é nosso canal principal: resposta rápida, sem formulário e sem espera.</p>
+          <span class="selo-capa" data-ed="hero.selo">Contato</span>
+          <h1><span data-ed="hero.titulo">Fale com a</span> <em data-ed="hero.destaque">Ednay</em></h1>
+          <p data-ed="hero.texto">O WhatsApp é nosso canal principal: resposta rápida, sem formulário e sem espera.</p>
           <div class="acoes">
             <a class="botao botao--verde" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Vim%20pelo%20site%20e%20quero%20saber%20mais.">Chamar no WhatsApp</a>
           </div>
@@ -87,30 +87,30 @@
 
     <section class="secao">
       <div class="secao__cabeca">
-        <span class="sobrancelha">Canais</span>
-        <h2>Escolha como falar com a gente</h2>
-        <p>WhatsApp, Instagram ou agendamento presencial — como preferir.</p>
+        <span class="sobrancelha" data-ed="secao.sobrancelha">Canais</span>
+        <h2 data-ed="secao.titulo">Escolha como falar com a gente</h2>
+        <p data-ed="secao.texto">WhatsApp, Instagram ou agendamento presencial — como preferir.</p>
       </div>
       <div class="grade grade--bento">
         <div class="cartao cartao--medio">
-          <span class="cartao__num"><span class="dot" aria-hidden="true"></span>Resposta rápida</span>
-          <h3>(81) 98447-4821</h3>
-          <p>Atendimento em horário comercial pelo WhatsApp.</p>
+          <span class="cartao__num"><span class="dot" aria-hidden="true"></span><span data-ed="canais.0.rotulo">Resposta rápida</span></span>
+          <h3 data-ed="canais.0.titulo">(81) 98447-4821</h3>
+          <p data-ed="canais.0.texto">Atendimento em horário comercial pelo WhatsApp.</p>
           <a class="botao botao--verde" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Vim%20pelo%20site%20e%20quero%20saber%20mais.">
             <svg class="botao__icone" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.3-2.2c2.3 1.3 5 1.9 7.7 1.9 8.8 0 16-7.2 16-16S24.8 0 16 0zm0 29.2c-2.4 0-4.8-.6-6.9-1.8l-.5-.3-4.9 1.3 1.3-4.8-.3-.5c-1.3-2.1-2-4.5-2-7.1C2.7 8.7 8.7 2.7 16 2.7S29.3 8.7 29.3 16 23.3 29.2 16 29.2zm7.4-9.8c-.4-.2-2.4-1.2-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.3-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1.1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-.9-2.2-1.2-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.4 3.9 1.6 4.2c.2.3 2.9 4.4 7 6.2 1 .4 1.7.7 2.3.9 1 .3 1.9.3 2.6.2.8-.1 2.4-1 2.8-2 .3-1 .3-1.8.2-2-.1-.2-.3-.3-.7-.5z"/></svg>
             Enviar mensagem
           </a>
         </div>
         <div class="cartao cartao--medio">
-          <span class="cartao__num">Instagram</span>
-          <h3>@ednayfrancacontabilidade</h3>
-          <p>Conteúdo diário sobre MEI, impostos e previdência.</p>
+          <span class="cartao__num" data-ed="canais.1.rotulo">Instagram</span>
+          <h3 data-ed="canais.1.titulo">@ednayfrancacontabilidade</h3>
+          <p data-ed="canais.1.texto">Conteúdo diário sobre MEI, impostos e previdência.</p>
           <a class="botao botao--discreto" href="https://instagram.com/ednayfrancacontabilidade">Seguir no Instagram</a>
         </div>
         <div class="cartao cartao--largo">
-          <span class="cartao__num">Atendimento</span>
-          <h3>Ouro Preto, Olinda-PE</h3>
-          <p>Presencial e online para Olinda e região metropolitana do Recife.</p>
+          <span class="cartao__num" data-ed="canais.2.rotulo">Atendimento</span>
+          <h3 data-ed="canais.2.titulo">Ouro Preto, Olinda-PE</h3>
+          <p data-ed="canais.2.texto">Presencial e online para Olinda e região metropolitana do Recife.</p>
           <a class="botao botao--discreto" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Vim%20pelo%20site%20e%20quero%20saber%20mais.">Agendar conversa</a>
         </div>
       </div>
@@ -118,9 +118,9 @@
 
     <section class="contato-final">
       <div>
-        <span class="sobrancelha sobrancelha--claro">Primeira conversa gratuita</span>
-        <h2>Prefere resolver direto?</h2>
-        <p>Me chame no WhatsApp, conte sua situação e receba a orientação certa.</p>
+        <span class="sobrancelha sobrancelha--claro" data-ed="contato.sobrancelha">Primeira conversa gratuita</span>
+        <h2 data-ed="contato.titulo">Prefere resolver direto?</h2>
+        <p data-ed="contato.texto">Me chame no WhatsApp, conte sua situação e receba a orientação certa.</p>
       </div>
       <div class="acoes">
         <a class="botao botao--ouro" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Vim%20pelo%20site%20e%20quero%20saber%20mais.">Falar no WhatsApp</a>
@@ -159,5 +159,6 @@
   </a>
 
   <script src="../core/app.js"></script>
+  <script src="../core/conteudo.js"></script>
 </body>
 </html>

@@ -1,0 +1,50 @@
+{
+  "hero": {
+    "selo": "Ferramentas · Sem cadastro",
+    "titulo": "Ferramentas gratuitas para",
+    "destaque": "seu negócio",
+    "texto": "Calculadoras e organizadores criados pela Ednay França Contabilidade para MEIs, pequenas empresas e autônomos — direto no navegador, sem instalar nada.",
+    "cardTitulo": "Por que gratuito?",
+    "cardPassos": [
+      "Ferramenta boa não precisa de cadastro para provar valor.",
+      "Tudo roda no seu navegador, no seu aparelho.",
+      "Se precisar de ajuda, a Ednay está no WhatsApp."
+    ]
+  },
+  "secao": {
+    "sobrancelha": "Em preparação",
+    "titulo": "O que está chegando",
+    "texto": "Todas gratuitas, no navegador e sem cadastro. A mais pedida no WhatsApp sai primeiro."
+  },
+  "ferramentas": [
+    {
+      "titulo": "Calculadora do DAS do MEI",
+      "texto": "Quanto o MEI paga por mês e por ano, sem abrir planilha."
+    },
+    {
+      "titulo": "Simulador MEI → ME",
+      "texto": "Descubra se seu faturamento já pede uma empresa maior."
+    },
+    {
+      "titulo": "Checklist de abertura de MEI",
+      "texto": "O passo a passo para formalizar sem erro e sem retrabalho."
+    },
+    {
+      "titulo": "Prazos e obrigações do MEI",
+      "texto": "O calendário do que entregar e quando: DAS, declaração e mais."
+    },
+    {
+      "titulo": "Planejador previdenciário",
+      "texto": "Organize o caminho até a sua aposentadoria."
+    },
+    {
+      "titulo": "Guia da EC 141/2026",
+      "texto": "O que muda com a reforma tributária, em linguagem simples."
+    }
+  ],
+  "contato": {
+    "sobrancelha": "Sua escolha conta",
+    "titulo": "Qual ferramenta você quer primeiro?",
+    "texto": "Me chama no WhatsApp e diz qual — a mais pedida sai antes."
+  }
+}

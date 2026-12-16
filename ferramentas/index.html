@@ -24,7 +24,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../core/estilo.css">
 </head>
-<body>
+<body data-conteudo="../conteudo/ferramentas.json">
 
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
@@ -60,19 +60,19 @@
     <section class="hero">
       <div class="hero__grade">
         <div class="hero__texto">
-          <span class="selo-capa">Ferramentas · Sem cadastro</span>
-          <h1>Ferramentas gratuitas para <em>seu negócio</em></h1>
-          <p>Calculadoras e organizadores criados pela Ednay França Contabilidade para MEIs, pequenas empresas e autônomos — direto no navegador, sem instalar nada.</p>
+          <span class="selo-capa" data-ed="hero.selo">Ferramentas · Sem cadastro</span>
+          <h1><span data-ed="hero.titulo">Ferramentas gratuitas para</span> <em data-ed="hero.destaque">seu negócio</em></h1>
+          <p data-ed="hero.texto">Calculadoras e organizadores criados pela Ednay França Contabilidade para MEIs, pequenas empresas e autônomos — direto no navegador, sem instalar nada.</p>
           <div class="acoes">
             <a class="botao botao--verde" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Quero%20saber%20quando%20as%20ferramentas%20gratuitas%20lan%C3%A7arem.">Quero saber quando lançar</a>
           </div>
         </div>
         <aside class="hero__card">
-          <strong class="hero__card__titulo">Por que gratuito?</strong>
+          <strong class="hero__card__titulo" data-ed="hero.cardTitulo">Por que gratuito?</strong>
           <ol class="passos">
-            <li>Ferramenta boa não precisa de cadastro para provar valor.</li>
-            <li>Tudo roda no seu navegador, no seu aparelho.</li>
-            <li>Se precisar de ajuda, a Ednay está no WhatsApp.</li>
+            <li data-ed="hero.cardPassos.0">Ferramenta boa não precisa de cadastro para provar valor.</li>
+            <li data-ed="hero.cardPassos.1">Tudo roda no seu navegador, no seu aparelho.</li>
+            <li data-ed="hero.cardPassos.2">Se precisar de ajuda, a Ednay está no WhatsApp.</li>
           </ol>
         </aside>
       </div>
@@ -87,45 +87,45 @@
 
     <section class="secao">
       <div class="secao__cabeca">
-        <span class="sobrancelha">Em preparação</span>
-        <h2>O que está chegando</h2>
-        <p>Todas gratuitas, no navegador e sem cadastro. A mais pedida no WhatsApp sai primeiro.</p>
+        <span class="sobrancelha" data-ed="secao.sobrancelha">Em preparação</span>
+        <h2 data-ed="secao.titulo">O que está chegando</h2>
+        <p data-ed="secao.texto">Todas gratuitas, no navegador e sem cadastro. A mais pedida no WhatsApp sai primeiro.</p>
       </div>
       <div class="grade">
         <a class="cartao" href="das-mei/">
           <span class="cartao__num">01</span>
-          <h3>Calculadora do DAS do MEI</h3>
-          <p>Quanto o MEI paga por mês e por ano, sem abrir planilha.</p>
+          <h3 data-ed="ferramentas.0.titulo">Calculadora do DAS do MEI</h3>
+          <p data-ed="ferramentas.0.texto">Quanto o MEI paga por mês e por ano, sem abrir planilha.</p>
           <span class="selo-breve">Nova</span>
         </a>
         <a class="cartao" href="mei-para-me/">
           <span class="cartao__num">02</span>
-          <h3>Simulador MEI → ME</h3>
-          <p>Descubra se seu faturamento já pede uma empresa maior.</p>
+          <h3 data-ed="ferramentas.1.titulo">Simulador MEI → ME</h3>
+          <p data-ed="ferramentas.1.texto">Descubra se seu faturamento já pede uma empresa maior.</p>
           <span class="selo-breve">Nova</span>
         </a>
         <a class="cartao" href="checklist-mei/">
           <span class="cartao__num">03</span>
-          <h3>Checklist de abertura de MEI</h3>
-          <p>O passo a passo para formalizar sem erro e sem retrabalho.</p>
+          <h3 data-ed="ferramentas.2.titulo">Checklist de abertura de MEI</h3>
+          <p data-ed="ferramentas.2.texto">O passo a passo para formalizar sem erro e sem retrabalho.</p>
           <span class="selo-breve">Nova</span>
         </a>
         <div class="cartao">
           <span class="cartao__num">04</span>
-          <h3>Prazos e obrigações do MEI</h3>
-          <p>O calendário do que entregar e quando: DAS, declaração e mais.</p>
+          <h3 data-ed="ferramentas.3.titulo">Prazos e obrigações do MEI</h3>
+          <p data-ed="ferramentas.3.texto">O calendário do que entregar e quando: DAS, declaração e mais.</p>
           <span class="selo-breve">Em breve</span>
         </div>
         <div class="cartao">
           <span class="cartao__num">05</span>
-          <h3>Planejador previdenciário</h3>
-          <p>Organize o caminho até a sua aposentadoria.</p>
+          <h3 data-ed="ferramentas.4.titulo">Planejador previdenciário</h3>
+          <p data-ed="ferramentas.4.texto">Organize o caminho até a sua aposentadoria.</p>
           <span class="selo-breve">Em breve</span>
         </div>
         <div class="cartao">
           <span class="cartao__num">06</span>
-          <h3>Guia da EC 141/2026</h3>
-          <p>O que muda com a reforma tributária, em linguagem simples.</p>
+          <h3 data-ed="ferramentas.5.titulo">Guia da EC 141/2026</h3>
+          <p data-ed="ferramentas.5.texto">O que muda com a reforma tributária, em linguagem simples.</p>
           <span class="selo-breve">Em breve</span>
         </div>
       </div>
@@ -136,9 +136,9 @@
 
     <section class="contato-final">
       <div>
-        <span class="sobrancelha sobrancelha--claro">Sua escolha conta</span>
-        <h2>Qual ferramenta você quer primeiro?</h2>
-        <p>Me chama no WhatsApp e diz qual — a mais pedida sai antes.</p>
+        <span class="sobrancelha sobrancelha--claro" data-ed="contato.sobrancelha">Sua escolha conta</span>
+        <h2 data-ed="contato.titulo">Qual ferramenta você quer primeiro?</h2>
+        <p data-ed="contato.texto">Me chama no WhatsApp e diz qual — a mais pedida sai antes.</p>
       </div>
       <div class="acoes">
         <a class="botao botao--ouro" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20A%20ferramenta%20que%20eu%20quero%20primeiro%20%C3%A9%3A%20">Pedir minha ferramenta</a>
@@ -177,5 +177,6 @@
   </a>
 
   <script src="../core/app.js"></script>
+  <script src="../core/conteudo.js"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="stylesheet" href="../../core/estilo.css">
 </head>
-<body>
+<body data-conteudo="../conteudo/academia.json">
 
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
@@ -59,14 +59,14 @@
 
     <section class="hero">
       <div class="hero__texto">
-        <span class="selo-capa">Treinamento interno · Academia Hubstrom</span>
-        <h1>Aprenda o <em>Hubstrom</em> de ponta a ponta</h1>
+        <span class="selo-capa" data-ed="hero.selo">Treinamento interno · Academia Hubstrom</span>
+        <h1><span data-ed="hero.titulo">Aprenda o</span> <em data-ed="hero.destaque">Hubstrom</em> de ponta a ponta</h1>
         <p>36 lições dos vídeos de treinamento em dois modos: <strong>wiki de consulta</strong> (padrão, tudo destravado) ou <strong>trilha gamificada</strong> com XP e chefões. A qualquer momento, aperte <span class="kbd">Shift</span> para buscar.</p>
         <ul class="hero__temas">
-          <li>Modo wiki (padrão)</li>
-          <li>Modo gamificado</li>
-          <li>36 lições · 7 módulos</li>
-          <li>Busca com Shift</li>
+          <li data-ed="hero.temas.0">Modo wiki (padrão)</li>
+          <li data-ed="hero.temas.1">Modo gamificado</li>
+          <li data-ed="hero.temas.2">36 lições · 7 módulos</li>
+          <li data-ed="hero.temas.3">Busca com Shift</li>
         </ul>
       </div>
     </section>
@@ -109,5 +109,6 @@
   <script src="conteudo.js"></script>
   <script src="academia.js"></script>
   <script src="../../core/app.js"></script>
+  <script src="../../core/conteudo.js"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../core/estilo.css">
 </head>
-<body>
+<body data-conteudo="../conteudo/servicos.json">
 
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
@@ -60,19 +60,19 @@
     <section class="hero">
       <div class="hero__grade">
         <div class="hero__texto">
-          <span class="selo-capa">Serviços</span>
-          <h1>Cada fase do seu negócio pede uma <em>contabilidade diferente</em></h1>
-          <p>Veja como ajudamos — e chame no WhatsApp para uma conversa sem compromisso.</p>
+          <span class="selo-capa" data-ed="hero.selo">Serviços</span>
+          <h1><span data-ed="hero.titulo">Cada fase do seu negócio pede uma</span> <em data-ed="hero.destaque">contabilidade diferente</em></h1>
+          <p data-ed="hero.texto">Veja como ajudamos — e chame no WhatsApp para uma conversa sem compromisso.</p>
           <div class="acoes">
             <a class="botao botao--verde" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Vim%20pelo%20site%20e%20quero%20saber%20mais.">Falar no WhatsApp</a>
           </div>
         </div>
         <aside class="hero__card">
-          <strong class="hero__card__titulo">Como funciona</strong>
+          <strong class="hero__card__titulo" data-ed="hero.cardTitulo">Como funciona</strong>
           <ol class="passos">
-            <li>Você chama no WhatsApp e conta sua situação.</li>
-            <li>A Ednay aponta o caminho, sem compromisso.</li>
-            <li>Se fizer sentido, a gente cuida do resto.</li>
+            <li data-ed="hero.cardPassos.0">Você chama no WhatsApp e conta sua situação.</li>
+            <li data-ed="hero.cardPassos.1">A Ednay aponta o caminho, sem compromisso.</li>
+            <li data-ed="hero.cardPassos.2">Se fizer sentido, a gente cuida do resto.</li>
           </ol>
         </aside>
       </div>
@@ -87,9 +87,9 @@
 
     <section class="secao">
       <div class="secao__cabeca">
-        <span class="sobrancelha">Nossos serviços</span>
-        <h2>Tudo que a gente cuida</h2>
-        <p>Toque num tema para pular direto — ou role a página no seu ritmo.</p>
+        <span class="sobrancelha" data-ed="secao.sobrancelha">Nossos serviços</span>
+        <h2 data-ed="secao.titulo">Tudo que a gente cuida</h2>
+        <p data-ed="secao.texto">Toque num tema para pular direto — ou role a página no seu ritmo.</p>
       </div>
       <nav class="indice" aria-label="Ir direto para um serviço">
         <a href="#mei">MEI</a>
@@ -101,8 +101,8 @@
       </nav>
 
       <article class="painel" id="mei">
-        <h2><span class="cartao__num">01</span> Abertura e regularização de MEI</h2>
-        <p>Formalize sua atividade com segurança desde o primeiro passo — e fique em dia com o que o MEI precisa entregar.</p>
+        <h2><span class="cartao__num">01</span> <span data-ed="servicos.0.titulo">Abertura e regularização de MEI</span></h2>
+        <p data-ed="servicos.0.texto">Formalize sua atividade com segurança desde o primeiro passo — e fique em dia com o que o MEI precisa entregar.</p>
         <ul>
           <li>Abertura de CNPJ MEI e enquadramento de atividade</li>
           <li>Regularização de MEI que ultrapassou limite de faturamento</li>
@@ -113,8 +113,8 @@
       </article>
 
       <article class="painel" id="simples">
-        <h2><span class="cartao__num">02</span> Simples Nacional</h2>
-        <p>Para empresas já formalizadas no Simples: guias, declarações e planejamento para não pagar mais do que deve.</p>
+        <h2><span class="cartao__num">02</span> <span data-ed="servicos.1.titulo">Simples Nacional</span></h2>
+        <p data-ed="servicos.1.texto">Para empresas já formalizadas no Simples: guias, declarações e planejamento para não pagar mais do que deve.</p>
         <ul>
           <li>Enquadramento e verificação de anexo correto</li>
           <li>PGDAS-D e DEFIS sem sustos</li>
@@ -124,8 +124,8 @@
       </article>
 
       <article class="painel" id="presumido">
-        <h2><span class="cartao__num">03</span> Lucro Presumido</h2>
-        <p>Quando o negócio cresce, a tributação precisa acompanhar. Planejamento para quem fatura acima do MEI e do Simples.</p>
+        <h2><span class="cartao__num">03</span> <span data-ed="servicos.2.titulo">Lucro Presumido</span></h2>
+        <p data-ed="servicos.2.texto">Quando o negócio cresce, a tributação precisa acompanhar. Planejamento para quem fatura acima do MEI e do Simples.</p>
         <ul>
           <li>Estudo do regime mais vantajoso para o seu caso</li>
           <li>Apuração e entrega das obrigações do Lucro Presumido</li>
@@ -135,8 +135,8 @@
       </article>
 
       <article class="painel" id="previdenciario">
-        <h2><span class="cartao__num">04</span> Serviços previdenciários via ADM</h2>
-        <p>Aposentadoria é direito construído ao longo dos anos. Organizamos sua jornada previdenciária com perícia técnica.</p>
+        <h2><span class="cartao__num">04</span> <span data-ed="servicos.3.titulo">Serviços previdenciários via ADM</span></h2>
+        <p data-ed="servicos.3.texto">Aposentadoria é direito construído ao longo dos anos. Organizamos sua jornada previdenciária com perícia técnica.</p>
         <ul>
           <li>Planejamento de aposentadoria para MEI e autônomo</li>
           <li>Reconhecimento de tempo de contribuição</li>
@@ -146,8 +146,8 @@
       </article>
 
       <article class="painel" id="mentoria">
-        <h2><span class="cartao__num">05</span> Mentoria MEI do Zero</h2>
-        <p>Você quer ser MEI mas não sabe por onde começar? A mentoria acompanha você do zero até o negócio formalizado e funcionando.</p>
+        <h2><span class="cartao__num">05</span> <span data-ed="servicos.4.titulo">Mentoria MEI do Zero</span></h2>
+        <p data-ed="servicos.4.texto">Você quer ser MEI mas não sabe por onde começar? A mentoria acompanha você do zero até o negócio formalizado e funcionando.</p>
         <ul>
           <li>Passo a passo para virar MEI com a atividade certa</li>
           <li>Obrigações explicadas em linguagem simples</li>
@@ -157,8 +157,8 @@
       </article>
 
       <article class="painel" id="migracoes">
-        <h2><span class="cartao__num">06</span> Mudança de regime e migrações</h2>
-        <p>O MEI cresceu e precisa virar ME? A empresa quer trocar de regime? Fazemos a migração no momento certo, sem multas.</p>
+        <h2><span class="cartao__num">06</span> <span data-ed="servicos.5.titulo">Mudança de regime e migrações</span></h2>
+        <p data-ed="servicos.5.texto">O MEI cresceu e precisa virar ME? A empresa quer trocar de regime? Fazemos a migração no momento certo, sem multas.</p>
         <ul>
           <li>Migração MEI → ME com planejamento de datas</li>
           <li>Mudança de enquadramento tributário</li>
@@ -172,9 +172,9 @@
 
     <section class="contato-final">
       <div>
-        <span class="sobrancelha sobrancelha--claro">Sem compromisso</span>
-        <h2>Ainda com dúvida sobre o que precisa?</h2>
-        <p>Me conta sua situação no WhatsApp e eu aponto o caminho.</p>
+        <span class="sobrancelha sobrancelha--claro" data-ed="contato.sobrancelha">Sem compromisso</span>
+        <h2 data-ed="contato.titulo">Ainda com dúvida sobre o que precisa?</h2>
+        <p data-ed="contato.texto">Me conta sua situação no WhatsApp e eu aponto o caminho.</p>
       </div>
       <div class="acoes">
         <a class="botao botao--ouro" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Vim%20pelo%20site%20e%20quero%20saber%20mais.">Falar no WhatsApp</a>
@@ -213,5 +213,6 @@
   </a>
 
   <script src="../core/app.js"></script>
+  <script src="../core/conteudo.js"></script>
 </body>
 </html>

@@ -1,20 +1,22 @@
-/* Ednay França Contabilidade - aplica o conteúdo editável da home.
+/* Ednay França Contabilidade - aplica o conteúdo editável das páginas.
+   Cada página indica o próprio JSON em <body data-conteudo="conteudo/x.json">.
    Os textos atuais do HTML continuam valendo quando o JSON não carrega. */
 
 (function () {
   'use strict';
 
+  var caminho = document.body.getAttribute('data-conteudo');
   var alvos = document.querySelectorAll('[data-ed]');
-  if (!alvos.length) return;
+  if (!caminho || !alvos.length) return;
 
-  function valorEm(dados, caminho) {
-    return String(caminho || '').split('.').reduce(function (atual, parte) {
+  function valorEm(dados, chave) {
+    return String(chave || '').split('.').reduce(function (atual, parte) {
       if (atual == null) return undefined;
       return atual[parte];
     }, dados);
   }
 
-  fetch('conteudo/home.json', { cache: 'no-cache' })
+  fetch(caminho, { cache: 'no-cache' })
     .then(function (resposta) { return resposta.ok ? resposta.json() : null; })
     .then(function (dados) {
       if (!dados) return;

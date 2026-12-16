@@ -125,3 +125,220 @@ content:
           - name: descricao
             label: Descrição do escritório
             type: text
+
+  - name: servicos
+    label: Serviços
+    type: file
+    path: conteudo/servicos.json
+    fields:
+      - name: hero
+        label: Topo da página
+        type: object
+        fields:
+          - name: selo
+            label: Selo
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: destaque
+            label: Destaque do título
+            type: string
+          - name: texto
+            label: Texto de apresentação
+            type: text
+          - name: cardTitulo
+            label: Card lateral - título
+            type: string
+          - name: cardPassos
+            label: Card lateral - passos
+            type: string
+            list: true
+      - name: secao
+        label: Cabeçalho da seção
+        type: object
+        fields:
+          - name: sobrancelha
+            label: Sobrancelha
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+      - name: servicos
+        label: Serviços
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Descrição
+            type: text
+      - name: contato
+        label: Chamada final
+        type: object
+        fields:
+          - name: sobrancelha
+            label: Sobrancelha
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+
+  - name: ferramentas
+    label: Ferramentas
+    type: file
+    path: conteudo/ferramentas.json
+    fields:
+      - name: hero
+        label: Topo da página
+        type: object
+        fields:
+          - name: selo
+            label: Selo
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: destaque
+            label: Destaque do título
+            type: string
+          - name: texto
+            label: Texto de apresentação
+            type: text
+          - name: cardTitulo
+            label: Card lateral - título
+            type: string
+          - name: cardPassos
+            label: Card lateral - passos
+            type: string
+            list: true
+      - name: secao
+        label: Cabeçalho da seção
+        type: object
+        fields:
+          - name: sobrancelha
+            label: Sobrancelha
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+      - name: ferramentas
+        label: Cards de ferramentas
+        type: object
+        list: true
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Descrição
+            type: text
+      - name: contato
+        label: Chamada final
+        type: object
+        fields:
+          - name: sobrancelha
+            label: Sobrancelha
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+
+  - name: contato
+    label: Contato
+    type: file
+    path: conteudo/contato.json
+    fields:
+      - name: hero
+        label: Topo da página
+        type: object
+        fields:
+          - name: selo
+            label: Selo
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: destaque
+            label: Destaque do título
+            type: string
+          - name: texto
+            label: Texto de apresentação
+            type: text
+      - name: secao
+        label: Cabeçalho da seção
+        type: object
+        fields:
+          - name: sobrancelha
+            label: Sobrancelha
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+      - name: canais
+        label: Canais de atendimento
+        type: object
+        list: true
+        fields:
+          - name: rotulo
+            label: Rótulo
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Descrição
+            type: text
+      - name: contato
+        label: Chamada final
+        type: object
+        fields:
+          - name: sobrancelha
+            label: Sobrancelha
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: texto
+            label: Texto
+            type: text
+
+  - name: academia
+    label: Academia
+    type: file
+    path: conteudo/academia.json
+    fields:
+      - name: hero
+        label: Topo da página
+        type: object
+        fields:
+          - name: selo
+            label: Selo
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: destaque
+            label: Destaque do título
+            type: string
+          - name: temas
+            label: Temas
+            type: string
+            list: true
