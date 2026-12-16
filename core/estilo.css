@@ -1212,3 +1212,18 @@ html[data-tema="escuro"] .tema-botao__icone--lua { display: none; }
 @media (max-width: 640px) {
   .tema-botao { width: 40px; height: 40px; }
 }
+
+/* ---------- link da bio (Instagram) ---------- */
+.bio { max-width: 560px; margin: 28px auto 56px; text-align: center; }
+.bio__selo { width: 78px; height: 78px; border-radius: 20px; font-size: 1.9rem; margin: 0 auto 18px; }
+.bio h1 {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.08;
+  color: var(--tinta);
+  margin: 0 0 10px;
+}
+.bio__texto { color: var(--texto-suave); margin: 0 auto; max-width: 430px; }
+.bio__links { display: grid; gap: 12px; margin: 28px 0 20px; }
+.bio__link { width: 100%; min-height: 52px; font-size: 1rem; }
+.bio__rodape { font-size: .8rem; color: var(--texto-suave); line-height: 1.5; }
