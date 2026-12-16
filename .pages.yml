@@ -342,3 +342,33 @@ content:
             label: Temas
             type: string
             list: true
+
+  - name: bio
+    label: Link da bio
+    type: file
+    path: conteudo/bio.json
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+      - name: texto
+        label: Texto de apresentação
+        type: text
+      - name: links
+        label: Botões
+        type: object
+        list: true
+        fields:
+          - name: texto
+            label: Texto do botão
+            type: string
+          - name: link
+            label: Link
+            type: string
+            description: Endereço completo (https://...) ou caminho interno (../servicos/).
+      - name: rodape
+        label: Rodapé - endereço
+        type: string
+      - name: rodapeWhats
+        label: Rodapé - WhatsApp
+        type: string

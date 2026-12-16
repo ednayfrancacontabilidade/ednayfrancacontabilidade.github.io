@@ -1,0 +1,32 @@
+{
+  "titulo": "Ednay França Contabilidade",
+  "texto": "Contadora em Olinda-PE · MEI, Simples Nacional e previdenciário. Escolha por onde começar:",
+  "links": [
+    {
+      "texto": "Falar no WhatsApp",
+      "link": "https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Vim%20pelo%20Instagram%20e%20quero%20saber%20mais."
+    },
+    {
+      "texto": "Ferramentas gratuitas · EFCIX",
+      "link": "https://efcix.pages.dev/"
+    },
+    {
+      "texto": "Serviços de contabilidade",
+      "link": "../servicos/"
+    },
+    {
+      "texto": "Instagram · @ednayfrancacontabilidade",
+      "link": "https://instagram.com/ednayfrancacontabilidade"
+    },
+    {
+      "texto": "Instagram · @efcixoficial",
+      "link": "https://instagram.com/efcixoficial"
+    },
+    {
+      "texto": "Onde fica e como chegar",
+      "link": "../contato/"
+    }
+  ],
+  "rodape": "Ouro Preto, Olinda-PE · Atendimento presencial e online",
+  "rodapeWhats": "WhatsApp (81) 98447-4821"
+}

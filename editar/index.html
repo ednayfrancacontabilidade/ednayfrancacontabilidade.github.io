@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f2a04">
+  <script>
+    (function () {
+      var tema = null;
+      try { tema = localStorage.getItem('ednay:tema'); } catch (e) { tema = null; }
+      if (tema !== 'claro' && tema !== 'escuro') {
+        tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro';
+      }
+      var raiz = document.documentElement;
+      raiz.setAttribute('data-tema', tema);
+      raiz.style.colorScheme = tema;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', tema === 'claro' ? '#faf8f1' : '#0f2a04');
+    })();
+  </script>
+  <title>Área de edição do site - Ednay França Contabilidade</title>
+  <meta name="description" content="Como entrar no Pages CMS para atualizar os textos do site da Ednay França Contabilidade.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../core/estilo.css">
+</head>
+<body>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo__linha">
+      <a class="marca" href="../">
+        <span class="marca__selo" aria-hidden="true">EF</span>
+        <span class="marca__texto">
+          <strong>Ednay França</strong>
+          <small>Contabilidade</small>
+        </span>
+      </a>
+      <button type="button" class="tema-botao" data-tema-botao aria-pressed="false" aria-label="Alternar entre modo claro e escuro">
+        <svg class="tema-botao__icone tema-botao__icone--sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="tema-botao__icone tema-botao__icone--lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.78 9.78z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container">
+
+    <div class="ferramenta__cabeca">
+      <a class="voltar" href="../">← Voltar ao site</a>
+      <h1>Área de edição do site</h1>
+      <p>Página da Ednay: é por aqui que os textos do site são atualizados, direto do navegador, sem programar.</p>
+    </div>
+
+    <section class="painel" aria-labelledby="titulo-entrar">
+      <h2 id="titulo-entrar">Entrar no Pages CMS</h2>
+      <div class="acoes" style="margin-top:0">
+        <a class="botao botao--verde" href="https://app.pagescms.org/" target="_blank" rel="noopener">Abrir o Pages CMS</a>
+      </div>
+      <ol class="passos">
+        <li>Clique no botão acima (ou digite <strong>app.pagescms.org</strong> no navegador).</li>
+        <li>Clique em <strong>Sign in with GitHub</strong>.</li>
+        <li>Use a conta do GitHub que tem acesso ao repositório do site. Se não souber qual é, fale com o escritório antes de tentar.</li>
+        <li>Na primeira vez, o GitHub pede para autorizar o aplicativo do Pages CMS: aceite.</li>
+        <li>Escolha o projeto <strong>ednayfrancacontabilidade.github.io</strong> e a branch <strong>main</strong>.</li>
+        <li>No menu da esquerda, abra a página que quer mudar: <strong>Home</strong>, <strong>Serviços</strong>, <strong>Ferramentas</strong>, <strong>Contato</strong>, <strong>Academia</strong> ou <strong>Link da bio</strong>.</li>
+        <li>Edite os campos e clique em <strong>Save</strong>. O site publica sozinho em 1 a 2 minutos.</li>
+      </ol>
+      <p class="dica">Só os textos aparecem para editar - o desenho do site fica protegido. Se algo não abrir ou você não tiver acesso, chame o escritório.</p>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-dicas">
+      <h2 id="titulo-dicas">Antes de salvar</h2>
+      <ul>
+        <li>Confira o texto no próprio painel (ele mostra uma prévia do campo).</li>
+        <li>Deixe vazio um campo que não quer mudar - nada é apagado.</li>
+        <li>Para desfazer, o histórico do repositório guarda todas as versões: o escritório consegue voltar atrás.</li>
+        <li>Nunca mexa em campos de link sem conferir o endereço completo (começa com https:// ou ../).</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__linha">© <span class="ano-atual"></span> Ednay França Contabilidade · Ouro Preto, Olinda-PE</div>
+  </footer>
+
+  <script src="../core/app.js"></script>
+</body>
+</html>
