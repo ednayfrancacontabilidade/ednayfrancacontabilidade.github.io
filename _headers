@@ -1,0 +1,14 @@
+# Cloudflare Pages - cabeçalhos do site da EFC
+# (o GitHub Pages ignora arquivos que começam com "_", então nada muda por lá)
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/core/*
+  Cache-Control: public, max-age=3600
+
+/assets/*
+  Cache-Control: public, max-age=86400
