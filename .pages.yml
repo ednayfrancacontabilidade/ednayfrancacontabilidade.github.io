@@ -1,0 +1,127 @@
+# Pages CMS - o que pode ser editado no site da Ednay França Contabilidade
+# Documentação: https://pagescms.org/docs
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: home
+    label: Home
+    type: file
+    path: conteudo/home.json
+    fields:
+      - name: hero
+        label: Topo da home
+        type: object
+        fields:
+          - name: selo
+            label: Selo
+            type: string
+          - name: titulo
+            label: Título
+            type: string
+          - name: destaque
+            label: Destaque do título
+            type: string
+            description: A parte em dourado (ex. Olinda-PE).
+          - name: texto
+            label: Texto de apresentação
+            type: text
+          - name: temas
+            label: Temas
+            type: string
+            list: true
+          - name: cardTitulo
+            label: Card lateral - título
+            type: string
+          - name: cardPassos
+            label: Card lateral - passos
+            type: string
+            list: true
+
+      - name: contato
+        label: Contato e chamada final
+        type: object
+        fields:
+          - name: whatsapp
+            label: Link do WhatsApp
+            type: string
+            description: Use o endereço completo, começando com https://wa.me/
+          - name: botao
+            label: Texto do botão final
+            type: string
+          - name: sobrancelha
+            label: Chamada final - sobrancelha
+            type: string
+          - name: titulo
+            label: Chamada final - título
+            type: string
+          - name: texto
+            label: Chamada final - texto
+            type: string
+
+      - name: servicos
+        label: Serviços
+        type: object
+        fields:
+          - name: sobrancelha
+            label: Sobrancelha da seção
+            type: string
+          - name: titulo
+            label: Título da seção
+            type: string
+          - name: texto
+            label: Texto da seção
+            type: text
+          - name: itens
+            label: Cards de serviço
+            type: object
+            list: true
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+              - name: descricao
+                label: Descrição
+                type: text
+              - name: link
+                label: Link
+                type: string
+                description: Destino do card (ex. servicos/#mei).
+
+      - name: diferenciais
+        label: Diferenciais
+        type: object
+        fields:
+          - name: sobrancelha
+            label: Sobrancelha da seção
+            type: string
+          - name: titulo
+            label: Título da seção
+            type: string
+          - name: texto
+            label: Texto da seção
+            type: text
+          - name: itens
+            label: Cards de diferenciais
+            type: object
+            list: true
+            fields:
+              - name: rotulo
+                label: Rótulo
+                type: string
+              - name: titulo
+                label: Título
+                type: string
+              - name: descricao
+                label: Descrição
+                type: text
+
+      - name: rodape
+        label: Rodapé
+        type: object
+        fields:
+          - name: descricao
+            label: Descrição do escritório
+            type: text

@@ -1,0 +1,90 @@
+{
+  "hero": {
+    "selo": "Contabilidade · Ouro Preto, Olinda-PE",
+    "titulo": "Contadora para MEIs e pequenas empresas em",
+    "destaque": "Olinda-PE",
+    "texto": "Abertura de MEI, Simples Nacional, Lucro Presumido, serviços previdenciários via ADM e a Mentoria MEI do Zero. Atendimento direto pelo WhatsApp, sem burocracia.",
+    "temas": [
+      "MEI",
+      "Simples Nacional",
+      "Lucro Presumido",
+      "Previdenciário via ADM",
+      "Mentoria MEI do Zero"
+    ],
+    "cardTitulo": "Como funciona",
+    "cardPassos": [
+      "Você chama no WhatsApp e conta sua situação.",
+      "A Ednay aponta o caminho, sem compromisso.",
+      "Se fizer sentido, a gente cuida do resto."
+    ]
+  },
+  "contato": {
+    "whatsapp": "https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Vim%20pelo%20site%20e%20quero%20saber%20mais.",
+    "botao": "Falar no WhatsApp",
+    "sobrancelha": "Primeira conversa gratuita",
+    "titulo": "Não sabe por onde começar?",
+    "texto": "Chame no WhatsApp e conte sua situação."
+  },
+  "servicos": {
+    "sobrancelha": "O que fazemos",
+    "titulo": "Como podemos ajudar",
+    "texto": "Do primeiro CNPJ ao crescimento do negócio, cada etapa com a orientação certa.",
+    "itens": [
+      {
+        "titulo": "Abertura e regularização de MEI",
+        "descricao": "Formalize seu negócio sem complicação e fique em dia com as obrigações.",
+        "link": "servicos/#mei"
+      },
+      {
+        "titulo": "Simples Nacional",
+        "descricao": "Enquadramento, guias e declarações para empresas do Simples.",
+        "link": "servicos/#simples"
+      },
+      {
+        "titulo": "Lucro Presumido",
+        "descricao": "Tributação planejada para quem já cresceu e quer pagar o certo.",
+        "link": "servicos/#presumido"
+      },
+      {
+        "titulo": "Serviços previdenciários via ADM",
+        "descricao": "Aposentadorias, benefícios e aportes com quem entende do assunto.",
+        "link": "servicos/#previdenciario"
+      },
+      {
+        "titulo": "Mentoria MEI do Zero",
+        "descricao": "Do zero ao MEI formalizado, acompanhado passo a passo.",
+        "link": "servicos/#mentoria"
+      },
+      {
+        "titulo": "Mudança de regime",
+        "descricao": "Migração MEI → ME e mudanças de tributação no momento certo.",
+        "link": "servicos/#migracoes"
+      }
+    ]
+  },
+  "diferenciais": {
+    "sobrancelha": "Diferenciais",
+    "titulo": "Por que a Ednay França",
+    "texto": "Atendimento próximo, em linguagem que quem não é contador entende.",
+    "itens": [
+      {
+        "rotulo": "Ouro Preto, Olinda-PE",
+        "titulo": "Presencial e online",
+        "descricao": "Atendimento para Olinda e região metropolitana do Recife."
+      },
+      {
+        "rotulo": "Resposta rápida",
+        "titulo": "Atendimento pelo WhatsApp",
+        "descricao": "Você fala direto com a contadora, sem intermediários e sem filas de e-mail."
+      },
+      {
+        "rotulo": "Jornada completa",
+        "titulo": "Do CNPJ ao crescimento",
+        "descricao": "Acompanhamos todas as fases: abertura, obrigações e evolução do regime."
+      }
+    ]
+  },
+  "rodape": {
+    "descricao": "Contadora em Ouro Preto, Olinda-PE. Expertise em MEI, Simples Nacional e Lucro Presumido, serviços previdenciários via ADM e Mentoria MEI do Zero."
+  }
+}
