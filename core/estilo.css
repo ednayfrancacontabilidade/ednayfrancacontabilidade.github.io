@@ -1300,3 +1300,33 @@ html[data-tema="escuro"] .tema-botao__icone--lua { display: none; }
   .acesso { grid-template-columns: 1fr; gap: 20px; }
   .acesso__cartao { padding: 20px 18px; }
 }
+
+/* link de voltar: pilula com seta */
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 20px;
+  padding: 9px 16px 9px 13px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--papel-2);
+  color: var(--texto-suave);
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.voltar svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform .15s ease;
+}
+.voltar:hover {
+  color: var(--tinta);
+  border-color: var(--ouro);
+  background: var(--ouro-claro);
+}
+.voltar:hover svg { transform: translateX(-3px); }
+.voltar:active { transform: translateY(1px); }
