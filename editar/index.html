@@ -46,37 +46,74 @@
 
   <main id="conteudo" class="container">
 
-    <div class="ferramenta__cabeca">
-      <a class="voltar" href="../">← Voltar ao site</a>
-      <h1>Área de edição do site</h1>
-      <p>Página da Ednay: é por aqui que os textos do site são atualizados, direto do navegador, sem programar.</p>
-    </div>
+    <a class="voltar" href="../">← Voltar ao site</a>
 
-    <section class="painel" aria-labelledby="titulo-entrar">
-      <h2 id="titulo-entrar">Entrar no Pages CMS</h2>
-      <div class="acoes" style="margin-top:0">
-        <a class="botao botao--verde" href="https://app.pagescms.org/" target="_blank" rel="noopener">Abrir o Pages CMS</a>
+    <section class="acesso" aria-labelledby="titulo-editar">
+      <div class="acesso__intro">
+        <span class="sobrancelha">Área do escritório</span>
+        <h1 id="titulo-editar">Editar o site</h1>
+        <p>Atualize os textos das páginas pelo navegador, sem programar. O que você salva vai ao ar sozinho em 1 a 2 minutos.</p>
+        <div class="acesso__cta">
+          <a class="botao botao--verde" href="https://app.pagescms.org/" target="_blank" rel="noopener">Abrir o Pages CMS ↗</a>
+          <span class="dica">Abre em uma nova aba</span>
+        </div>
+        <div class="aviso aviso--ouro" role="note">
+          <span>Use a conta do GitHub que tem acesso ao repositório do site. Se não souber qual é, fale com o escritório antes de tentar.</span>
+        </div>
       </div>
-      <ol class="passos">
-        <li>Clique no botão acima (ou digite <strong>app.pagescms.org</strong> no navegador).</li>
-        <li>Clique em <strong>Sign in with GitHub</strong>.</li>
-        <li>Use a conta do GitHub que tem acesso ao repositório do site. Se não souber qual é, fale com o escritório antes de tentar.</li>
-        <li>Na primeira vez, o GitHub pede para autorizar o aplicativo do Pages CMS: aceite.</li>
-        <li>Escolha o projeto <strong>ednayfrancacontabilidade.github.io</strong> e a branch <strong>main</strong>.</li>
-        <li>No menu da esquerda, abra a página que quer mudar: <strong>Home</strong>, <strong>Serviços</strong>, <strong>Ferramentas</strong>, <strong>Contato</strong>, <strong>Academia</strong> ou <strong>Link da bio</strong>.</li>
-        <li>Edite os campos e clique em <strong>Save</strong>. O site publica sozinho em 1 a 2 minutos.</li>
-      </ol>
-      <p class="dica">Só os textos aparecem para editar - o desenho do site fica protegido. Se algo não abrir ou você não tiver acesso, chame o escritório.</p>
+
+      <aside class="acesso__cartao" aria-labelledby="titulo-como">
+        <h2 id="titulo-como">Como entrar</h2>
+        <ol class="acesso__passos">
+          <li class="acesso__passo">
+            <div><strong>Abra o Pages CMS</strong><span>Clique no botão ao lado ou digite app.pagescms.org.</span></div>
+          </li>
+          <li class="acesso__passo">
+            <div><strong>Sign in with GitHub</strong><span>Entre com a sua conta do GitHub.</span></div>
+          </li>
+          <li class="acesso__passo">
+            <div><strong>Autorize o aplicativo</strong><span>O GitHub só pede permissão na primeira vez.</span></div>
+          </li>
+          <li class="acesso__passo">
+            <div><strong>Escolha o projeto</strong><span>ednayfrancacontabilidade.github.io · branch main</span></div>
+          </li>
+          <li class="acesso__passo">
+            <div><strong>Abra a página</strong><span>No menu da esquerda: Home, Serviços, Ferramentas, Contato, Academia ou Link da bio.</span></div>
+          </li>
+          <li class="acesso__passo">
+            <div><strong>Edite e salve</strong><span>Clique em Save. O site publica sozinho.</span></div>
+          </li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="painel" aria-labelledby="titulo-paginas">
+      <div class="secao__cabeca">
+        <span class="sobrancelha">O que dá para editar</span>
+        <h2 id="titulo-paginas">Páginas no painel</h2>
+        <p>Cada item do menu do Pages CMS corresponde a uma página do site.</p>
+      </div>
+      <div class="acesso__paginas">
+        <a class="acesso__pagina" href="../"><strong>Home</strong><small>Ver página ↗</small></a>
+        <a class="acesso__pagina" href="../servicos/"><strong>Serviços</strong><small>Ver página ↗</small></a>
+        <a class="acesso__pagina" href="../ferramentas/"><strong>Ferramentas</strong><small>Ver página ↗</small></a>
+        <a class="acesso__pagina" href="../contato/"><strong>Contato</strong><small>Ver página ↗</small></a>
+        <a class="acesso__pagina" href="../academia/"><strong>Academia</strong><small>Ver página ↗</small></a>
+        <a class="acesso__pagina" href="../bio/"><strong>Link da bio</strong><small>Ver página ↗</small></a>
+      </div>
     </section>
 
     <section class="painel" aria-labelledby="titulo-dicas">
       <h2 id="titulo-dicas">Antes de salvar</h2>
       <ul>
-        <li>Confira o texto no próprio painel (ele mostra uma prévia do campo).</li>
         <li>Deixe vazio um campo que não quer mudar - nada é apagado.</li>
-        <li>Para desfazer, o histórico do repositório guarda todas as versões: o escritório consegue voltar atrás.</li>
         <li>Nunca mexa em campos de link sem conferir o endereço completo (começa com https:// ou ../).</li>
+        <li>Para desfazer, o histórico do repositório guarda todas as versões: o escritório consegue voltar atrás.</li>
+        <li>Só os textos aparecem para editar - o desenho do site fica protegido.</li>
       </ul>
+      <div class="acoes">
+        <a class="botao botao--ouro" href="https://wa.me/5581984474821?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20para%20editar%20o%20site.">Precisa de ajuda? Fale no WhatsApp</a>
+      </div>
     </section>
 
   </main>
