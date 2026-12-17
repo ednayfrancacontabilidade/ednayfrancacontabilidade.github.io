@@ -50,3 +50,31 @@ document.addEventListener('DOMContentLoaded', () => {
     alvos.forEach((alvo) => alvo.classList.add('visivel'));
   }
 });
+
+/* ---------- identidade visual do escritório (paleta e fontes) ----------
+   A escolha fica em conteudo/tema.json e é feita no Pages CMS.
+   As paletas em si estão no core/estilo.css (html[data-paleta="..."]). */
+
+(function () {
+  const CHAVE = 'ednay:tema-site';
+  const raiz = document.documentElement;
+
+  const aplicar = (dados) => {
+    if (!dados || typeof dados !== 'object') return;
+    if (dados.paleta) raiz.setAttribute('data-paleta', String(dados.paleta));
+    if (dados.fontes) raiz.setAttribute('data-fontes', String(dados.fontes));
+  };
+
+  try {
+    aplicar(JSON.parse(localStorage.getItem(CHAVE) || 'null'));
+  } catch (e) { /* sem cache */ }
+
+  fetch('/conteudo/tema.json', { cache: 'no-cache' })
+    .then((resposta) => (resposta.ok ? resposta.json() : null))
+    .then((dados) => {
+      if (!dados) return;
+      try { localStorage.setItem(CHAVE, JSON.stringify(dados)); } catch (e) { /* modo privado */ }
+      aplicar(dados);
+    })
+    .catch(() => { /* offline: mantém a última conhecida */ });
+})();

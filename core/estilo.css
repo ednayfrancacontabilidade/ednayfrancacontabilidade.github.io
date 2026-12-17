@@ -1330,3 +1330,110 @@ html[data-tema="escuro"] .tema-botao__icone--lua { display: none; }
 }
 .voltar:hover svg { transform: translateX(-3px); }
 .voltar:active { transform: translateY(1px); }
+
+/* ---------- paletas do escritorio (escolhidas no Pages CMS) ---------- */
+html[data-paleta="esmeralda"] {
+  --papel: #f4f8f4;
+  --papel-2: #fbfdfb;
+  --marca: #063a26;
+  --marca-forte: #032318;
+  --marca-clara: #dfeee6;
+  --link: #063a26;
+  --ouro: #d9b44a;
+  --ouro-texto: #6b520f;
+  --ouro-claro: #f7ecc9;
+  --borda: #dbe8df;
+  --verde-grad: linear-gradient(160deg, #0d5136, #063a26);
+  --brilho-ouro: 0 12px 28px rgba(217, 180, 74, .32);
+}
+html[data-tema="escuro"][data-paleta="esmeralda"] {
+  --papel: #08150f;
+  --papel-2: #0f2118;
+  --marca-clara: #123125;
+  --link: #a9e0c4;
+  --ouro-texto: #e8c76a;
+  --ouro-claro: #2e2610;
+  --borda: #1e3a2b;
+}
+
+html[data-paleta="petroleo"] {
+  --papel: #f3f7f7;
+  --papel-2: #fbfdfd;
+  --marca: #0b3d44;
+  --marca-forte: #052429;
+  --marca-clara: #e0eef0;
+  --link: #0b3d44;
+  --ouro: #e8a900;
+  --ouro-texto: #7a5300;
+  --ouro-claro: #fcefc9;
+  --borda: #dce8e9;
+  --verde-grad: linear-gradient(160deg, #13616c, #0b3d44);
+  --brilho-ouro: 0 12px 28px rgba(232, 169, 0, .28);
+}
+html[data-tema="escuro"][data-paleta="petroleo"] {
+  --papel: #061417;
+  --papel-2: #0c2024;
+  --marca-clara: #0d2a2e;
+  --link: #a9dbe0;
+  --ouro-texto: #f0be32;
+  --ouro-claro: #3a2e0d;
+  --borda: #1d3b3f;
+}
+
+html[data-paleta="terracota"] {
+  --papel: #fbf5f0;
+  --papel-2: #fffaf6;
+  --marca: #5b2a12;
+  --marca-forte: #3a1a0a;
+  --marca-clara: #f3e4da;
+  --link: #5b2a12;
+  --ouro: #e0a33a;
+  --ouro-texto: #7a4a0b;
+  --ouro-claro: #f8e8c8;
+  --borda: #ecdfd5;
+  --verde-grad: linear-gradient(160deg, #8a4320, #5b2a12);
+  --brilho-ouro: 0 12px 28px rgba(224, 163, 58, .32);
+}
+html[data-tema="escuro"][data-paleta="terracota"] {
+  --papel: #170d08;
+  --papel-2: #22140d;
+  --marca-clara: #33200f;
+  --link: #f0c9b3;
+  --ouro-texto: #f0be32;
+  --ouro-claro: #3a2a0d;
+  --borda: #3d281a;
+}
+
+html[data-paleta="cacau"] {
+  --papel: #f8f4ef;
+  --papel-2: #fdfbf8;
+  --marca: #3e2b1d;
+  --marca-forte: #241810;
+  --marca-clara: #efe7df;
+  --link: #3e2b1d;
+  --ouro: #d9a441;
+  --ouro-texto: #6b4a0b;
+  --ouro-claro: #f6e9cf;
+  --borda: #e8e0d6;
+  --verde-grad: linear-gradient(160deg, #6b4a33, #3e2b1d);
+  --brilho-ouro: 0 12px 28px rgba(217, 164, 65, .32);
+}
+html[data-tema="escuro"][data-paleta="cacau"] {
+  --papel: #140f0b;
+  --papel-2: #1e1712;
+  --marca-clara: #2b2018;
+  --link: #e6d3c2;
+  --ouro-texto: #e8c76a;
+  --ouro-claro: #2e2610;
+  --borda: #352a20;
+}
+
+/* ---------- pares de fontes ---------- */
+html[data-fontes="redonda"] {
+  --fonte-titulo: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --fonte-texto: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+html[data-fontes="editorial"] {
+  --fonte-titulo: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --fonte-texto: Georgia, "Times New Roman", serif;
+}

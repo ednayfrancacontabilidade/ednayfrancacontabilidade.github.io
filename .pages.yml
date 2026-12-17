@@ -372,3 +372,27 @@ content:
       - name: rodapeWhats
         label: Rodapé - WhatsApp
         type: string
+
+  - name: tema
+    label: Identidade visual
+    type: file
+    path: conteudo/tema.json
+    fields:
+      - name: paleta
+        label: Paleta de cores
+        type: select
+        options:
+          values:
+            - { value: escritorio, label: "Verde e ouro (padrão)" }
+            - { value: esmeralda, label: Esmeralda }
+            - { value: petroleo, label: "Azul petróleo" }
+            - { value: terracota, label: Terracota }
+            - { value: cacau, label: Cacau }
+      - name: fontes
+        label: Fontes
+        type: select
+        options:
+          values:
+            - { value: classica, label: "Clássica (título serifado)" }
+            - { value: redonda, label: "Redonda (tudo sem serifa)" }
+            - { value: editorial, label: "Editorial (tudo serifado)" }
