@@ -12,7 +12,7 @@ jobs:
       issues: write
     steps:
       - name: Abrir issue de atualizacao da regra
-        run: gh issue create --title "Atualizar regra do DAS MEI para o proximo ano" --body "O ano vira e a regra vigente do DAS MEI precisa ser conferida e publicada antes de 01/01: novo salario minimo, composicao (atencao a transicao da EC 141/2026) e vigencia. Arquivo: ferramentas/das-mei/regra.js. Ate a regra nova ficar 'validado', a ferramenta mostra o estado 'em conferencia'."
+        run: gh issue create --title "Atualizar regra do DAS MEI para o proximo ano" --body "O ano vira e a regra vigente do DAS MEI precisa ser conferida e publicada antes de 01/01: novo salario minimo, composicao (atencao a transicao do IBS/CBS da EC 132/2023 e LC 214/2025) e vigencia. Arquivo: ferramentas/das-mei/regra.js. Ate a regra nova ficar 'validado', a ferramenta mostra o estado 'em conferencia'."
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

@@ -52,4 +52,15 @@ assert.strictEqual(situacaoRegra('2025-06-15', [regraValida]).estado, 'sem-regra
 assert.strictEqual(situacaoRegra('2026-06-15', [{ ...regraValida, status: 'pendente' }]).estado, 'pendente');
 assert.strictEqual(situacaoRegra('2026-06-15', [{ ...regraValida, status: 'pendente_validacao' }]).estado, 'previa');
 
+const { REGRAS_CHECKLIST_MEI } = require('./regra.js');
+const regra2027 = REGRAS_CHECKLIST_MEI.find((r) => r.vigencia_inicio === '2027-01-01');
+assert.ok(regra2027, 'regra de 2027 presente');
+assert.strictEqual(regra2027.status, 'pendente_validacao');
+assert.strictEqual(regra2027.teto_faturamento, 110000);
+const itemTeto = regra2027.fases[0].itens.find((i) => i.id === 'teto');
+assert.ok(itemTeto.texto.includes('110 mil'), 'item do teto atualizado para 2027');
+assert.strictEqual(calcularProgresso(['a1'], regra2027).em_conferencia, true);
+assert.strictEqual(situacaoRegra('2026-12-31', REGRAS_CHECKLIST_MEI).estado, 'previa');
+assert.strictEqual(situacaoRegra('2027-06-15', REGRAS_CHECKLIST_MEI).estado, 'previa');
+
 console.log('todos os testes passaram');
