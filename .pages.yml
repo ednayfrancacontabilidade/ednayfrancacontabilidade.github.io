@@ -1,6 +1,24 @@
 # Pages CMS - o que pode ser editado no site da Ednay França Contabilidade
 # Documentação: https://pagescms.org/docs
 
+media:
+  - name: imagens
+    label: Imagens
+    icon: Image01
+    input: midia/imagens
+    output: /midia/imagens
+    categories: [image]
+    rename: safe
+    maxsize: 2MB
+  - name: documentos
+    label: Documentos
+    icon: File01
+    input: midia/documentos
+    output: /midia/documentos
+    categories: [document, spreadsheet]
+    rename: safe
+    maxsize: 5MB
+
 settings:
   content:
     merge: true
@@ -518,7 +536,7 @@ content:
       - name: usuario
         label: Usuário
         type: string
-        description: Ex.: @ednayfrancacontabilidade
+        description: 'Ex.: @ednayfrancacontabilidade'
       - name: perfil
         label: Link do perfil
         type: string
