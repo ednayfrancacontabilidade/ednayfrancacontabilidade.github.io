@@ -128,7 +128,7 @@
   <script src="calculo.js"></script>
   <script src="../../core/app.js"></script>
   <script>
-  (function () {
+  window.CARREGAR_REGRAS_CHECKLIST_MEI().then(function () {
     var CHAVE = 'efc:checklist-mei:marcados';
     var resultado = document.getElementById('resultado');
     var fasesEl = document.getElementById('fases');
@@ -223,7 +223,7 @@
       fasesEl.querySelectorAll('.item-check--feito').forEach(function (l) { l.classList.remove('item-check--feito'); });
       if (sit.regra) atualizarProgresso(sit.regra);
     });
-  })();
+  });
   </script>
 </body>
 </html>

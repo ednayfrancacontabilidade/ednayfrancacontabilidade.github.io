@@ -136,7 +136,7 @@
   <script src="calculo.js"></script>
   <script src="../../core/app.js"></script>
   <script>
-  (function () {
+  window.CARREGAR_REGRAS_DAS_MEI().then(function () {
     var CHAVE = 'efc:das-mei:atividade';
     var resultado = document.getElementById('resultado');
     var acoes = document.getElementById('acoes-resultado');
@@ -250,7 +250,7 @@
     var salva = atividadeSalva();
     if (salva) pintarChips(salva);
     render();
-  })();
+  });
   </script>
 </body>
 </html>

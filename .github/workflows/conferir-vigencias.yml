@@ -1,0 +1,17 @@
+name: Conferir vigências
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Contexto do Pages CMS
+        required: false
+        type: string
+  schedule:
+    - cron: '0 9 1 11 *'
+jobs:
+  vigencias:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Listar regras vencendo em até 60 dias
+        run: node scripts/conferir-vigencias.mjs

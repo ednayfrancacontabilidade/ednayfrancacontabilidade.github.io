@@ -576,3 +576,71 @@ content:
             - { value: classica, label: "Clássica (título serifado)" }
             - { value: redonda, label: "Redonda (tudo sem serifa)" }
             - { value: editorial, label: "Editorial (tudo serifado)" }
+
+  - name: regras
+    label: Regras fiscais
+    type: collection
+    path: conteudo/regras
+    filename: "{primary}.json"
+    operations: { delete: false, rename: false }
+    view:
+      fields: [vigencia_inicio, vigencia_fim, status]
+      default: { sort: vigencia_inicio, order: desc }
+    description: 'Só a Ednay pode mudar status para validado. Regra pendente aparece como prévia em conferência.'
+    fields:
+      - { name: vigencia_inicio, label: Vale a partir de, type: date, required: true }
+      - { name: vigencia_fim, label: Vale até, type: date, required: true }
+      - name: status
+        label: Situação
+        type: select
+        required: true
+        default: pendente_validacao
+        options:
+          values:
+            - { value: pendente_validacao, label: Aguardando validação }
+            - { value: validado, label: Validado pela Ednay }
+      - { name: salario_minimo, label: Salário mínimo (R$), type: number }
+      - { name: percentual_inss, label: INSS MEI (%), type: number }
+      - { name: percentual_inss_caminhoneiro, label: INSS caminhoneiro (%), type: number }
+      - { name: icms, label: ICMS fixo (R$), type: number }
+      - { name: iss, label: ISS fixo (R$), type: number }
+      - { name: cbs, label: CBS fixa (R$), type: number }
+      - { name: ibs, label: IBS fixo (R$), type: number }
+      - { name: teto_mei, label: Teto do MEI (R$), type: number }
+      - { name: margem_excesso_pct, label: Tolerância de excesso (%), type: number }
+      - { name: teto_2027, label: Teto 2027 (R$), type: number }
+      - { name: teto_2028, label: Teto 2028 (R$), type: number }
+      - { name: empregados_mei_2027, label: Empregados MEI 2027, type: number }
+      - { name: teto_me_simples, label: Teto ME no Simples (R$), type: number }
+      - { name: limite_simulacao_mensal, label: Limite de simulação mensal (R$), type: number }
+      - { name: teto_faturamento, label: Teto de faturamento (R$), type: number }
+      - { name: fonte, label: Fonte oficial, type: text }
+      - { name: fonte_secundaria, label: Fonte secundária, type: text }
+      - { name: base_legal, label: Base legal, type: text }
+      - { name: observacoes, label: Observações, type: text }
+      - { name: revisado_por, label: Revisado por, type: string }
+      - { name: revisado_em, label: Revisado em, type: date }
+      - name: fases
+        label: Fases do checklist
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Título da fase, type: string, required: true }
+          - name: itens
+            label: Itens
+            type: object
+            list: true
+            fields:
+              - { name: id, label: Identificador (não alterar), type: string, required: true }
+              - { name: texto, label: Texto do item, type: string, required: true }
+
+actions:
+  - name: testar
+    label: Testar ferramentas
+    workflow: testar.yml
+  - name: vigencias
+    label: Conferir vigências
+    workflow: conferir-vigencias.yml
+  - name: pendencias
+    label: Conferir pendências
+    workflow: conferir-pendencias.yml

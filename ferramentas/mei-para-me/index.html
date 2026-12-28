@@ -144,7 +144,7 @@
   <script src="calculo.js"></script>
   <script src="../../core/app.js"></script>
   <script>
-  (function () {
+  window.CARREGAR_REGRAS_MEI_PARA_ME().then(function () {
     var CHAVE = 'efc:mei-para-me:faturamento';
     var entrada = document.getElementById('faturamento');
     var resultado = document.getElementById('resultado');
@@ -270,7 +270,7 @@
 
     try { entrada.value = CalculoMeiParaMe.sanitizarEntrada(localStorage.getItem(CHAVE) || '', 10); } catch (e) {}
     render();
-  })();
+  });
   </script>
 </body>
 </html>
