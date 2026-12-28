@@ -1,0 +1,9 @@
+{
+  "itens": [
+    { "chave": "site-geral", "texto": "Olá, Ednay! Vim pelo site e quero saber mais." },
+    { "chave": "instagram", "texto": "Olá, Ednay! Vim pelo Instagram e quero saber mais." },
+    { "chave": "abrir-mei", "texto": "Olá, Ednay! Quero abrir meu MEI com a sua ajuda." },
+    { "chave": "das-mei", "texto": "Olá, Ednay! Quero abrir meu MEI e entender o valor do DAS." },
+    { "chave": "mei-para-me", "texto": "Olá, Ednay! Quero avaliar minha migração de MEI para ME." }
+  ]
+}

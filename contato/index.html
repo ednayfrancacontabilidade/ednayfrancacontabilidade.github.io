@@ -38,10 +38,10 @@
         </span>
       </a>
       <nav aria-label="Navegação principal">
-        <a class="nav-inicio" href="../">Início</a>
-        <a class="nav-servicos" href="../servicos/">Serviços</a>
-        <a href="../ferramentas/">Ferramentas</a>
-                <a class="nav-contato" href="./" aria-current="page">Contato</a>
+        <a class="nav-inicio" href="../" data-menu-item="inicio">Início</a>
+        <a class="nav-servicos" href="../servicos/" data-menu-item="servicos">Serviços</a>
+        <a href="../ferramentas/" data-menu-item="ferramentas">Ferramentas</a>
+        <a class="nav-contato" href="./" aria-current="page" data-menu-item="contato">Contato</a>
       </nav>
       <button type="button" class="tema-botao" data-tema-botao aria-pressed="false" aria-label="Alternar entre modo claro e escuro">
         <svg class="tema-botao__icone tema-botao__icone--sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -102,13 +102,13 @@
         </div>
         <div class="cartao cartao--medio">
           <span class="cartao__num" data-ed="canais.1.rotulo">Instagram</span>
-          <h3 data-ed="canais.1.titulo">@ednayfrancacontabilidade</h3>
+          <h3 data-ed="canais.1.titulo" data-escritorio="instagram">@ednayfrancacontabilidade</h3>
           <p data-ed="canais.1.texto">Conteúdo diário sobre MEI, impostos e previdência.</p>
           <a class="botao botao--discreto" href="https://instagram.com/ednayfrancacontabilidade">Seguir no Instagram</a>
         </div>
         <div class="cartao cartao--largo">
           <span class="cartao__num" data-ed="canais.2.rotulo">Atendimento</span>
-          <h3 data-ed="canais.2.titulo">Ouro Preto, Olinda-PE</h3>
+          <h3 data-ed="canais.2.titulo" data-escritorio="endereco">Ouro Preto, Olinda-PE</h3>
           <p data-ed="canais.2.texto">Presencial e online para Olinda e região metropolitana do Recife.</p>
           <a class="botao botao--discreto" href="https://wa.me/5581984474821?text=Ol%C3%A1%2C%20Ednay!%20Vim%20pelo%20site%20e%20quero%20saber%20mais.">Agendar conversa</a>
         </div>
@@ -148,7 +148,7 @@
           <a href="https://instagram.com/ednayfrancacontabilidade">@ednayfrancacontabilidade</a>
         </div>
       </div>
-      <div class="rodape__linha">© <span class="ano-atual"></span> Ednay França Contabilidade · CNPJ 11.577.035/0001-04 · Ouro Preto, Olinda-PE</div>
+      <div class="rodape__linha">© <span class="ano-atual"></span> Ednay França Contabilidade · <span data-escritorio="cnpj">11.577.035/0001-04</span> <span data-escritorio-crc hidden></span> · Ouro Preto, Olinda-PE</div>
     </div>
   </footer>
 

@@ -1431,6 +1431,50 @@ html[data-tema="escuro"][data-paleta="esmeralda"] {
 }
 .insta-widget__posts .instagram-media { width: 100% !important; min-width: 0 !important; }
 
+/* ---------- Fase 1 do Pages CMS: aviso e FAQ ---------- */
+.faixa-aviso-cms {
+  background: var(--ouro);
+  color: #182609;
+  font-size: .86rem;
+}
+.faixa-aviso-cms__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  padding: 8px 20px;
+  text-align: center;
+}
+.faixa-aviso-cms a { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.faixa-aviso-cms__fechar {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.faixa-aviso-cms__fechar:hover { background: rgba(0, 0, 0, .08); }
+
+.faq-cms__lista { margin-top: 18px; }
+.faq-cms__lista details {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--borda);
+}
+.faq-cms__lista summary { cursor: pointer; font-weight: 650; color: var(--tinta); }
+.faq-cms__lista summary .faq-cms__categoria {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: .74rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+.faq-cms__lista details p { margin: 8px 0 0; color: var(--texto-suave); line-height: 1.6; }
+
 html[data-paleta="petroleo"] {
   --papel: #f3f7f7;
   --papel-2: #fbfdfd;

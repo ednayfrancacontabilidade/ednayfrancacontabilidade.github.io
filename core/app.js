@@ -86,3 +86,11 @@ if (document.querySelector('.marca__selo') && !document.querySelector('script[sr
   scriptElminho.src = srcApp ? new URL('elminho.js', srcApp).href : '/core/elminho.js';
   document.head.appendChild(scriptElminho);
 }
+
+/* ---------- Fase 1 do Pages CMS (escritório, aviso, mensagens, menu, FAQ) ---------- */
+if (!document.querySelector('script[src*="cms-fase1.js"]')) {
+  const srcCms = document.currentScript && document.currentScript.src;
+  const scriptCms = document.createElement('script');
+  scriptCms.src = srcCms ? new URL('cms-fase1.js', srcCms).href : '/core/cms-fase1.js';
+  document.head.appendChild(scriptCms);
+}
