@@ -78,3 +78,11 @@ document.addEventListener('DOMContentLoaded', () => {
     })
     .catch(() => { /* offline: mantém a última conhecida */ });
 })();
+
+/* ---------- Elminho Contaí na marca do cabeçalho ---------- */
+if (document.querySelector('.marca__selo') && !document.querySelector('script[src*="elminho.js"]')) {
+  const srcApp = document.currentScript && document.currentScript.src;
+  const scriptElminho = document.createElement('script');
+  scriptElminho.src = srcApp ? new URL('elminho.js', srcApp).href : '/core/elminho.js';
+  document.head.appendChild(scriptElminho);
+}

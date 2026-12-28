@@ -182,6 +182,28 @@ html[data-tema="escuro"] .topo { box-shadow: 0 1px 18px rgba(0, 0, 0, .25); }
   font-size: 1.02rem;
   font-weight: 700;
 }
+.marca__elminho {
+  position: relative;
+  overflow: hidden;
+  padding: 2px;
+  transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease;
+}
+.elminho-lottie > svg {
+  width: 100%;
+  height: 100%;
+  /* A arte do Lottie vem deslocada para baixo; enquadramento igual ao EFCIX */
+  transform: translate(-0.3%, -17.8%) scale(1.05) !important;
+}
+@media (hover: hover) and (min-width: 721px) {
+  .marca:hover .marca__elminho {
+    transform: scale(1.24) rotate(-5deg);
+    box-shadow: 0 0 0 2px var(--ouro), 0 10px 22px rgba(0, 0, 0, .3);
+    z-index: 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marca__elminho { transition: none; }
+}
 .marca__texto { display: flex; flex-direction: column; line-height: 1.15; }
 .marca__texto strong {
   font-family: var(--fonte-titulo);
@@ -1354,6 +1376,11 @@ html[data-tema="escuro"][data-paleta="esmeralda"] {
   --ouro-texto: #e8c76a;
   --ouro-claro: #2e2610;
   --borda: #1e3a2b;
+}
+
+/* No celular o WhatsApp já está no botão flutuante: evita estouro do cabeçalho */
+@media (max-width: 480px) {
+  .topo__cta { display: none; }
 }
 
 html[data-paleta="petroleo"] {
