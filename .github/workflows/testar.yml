@@ -1,0 +1,16 @@
+name: Testar ferramentas
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Contexto do Pages CMS
+        required: false
+        type: string
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rodar testes das ferramentas
+        run: |
+          for t in ferramentas/*/teste.js; do node "$t" || exit 1; done
