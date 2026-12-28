@@ -373,6 +373,143 @@ content:
         label: Rodapé - WhatsApp
         type: string
 
+  - name: escritorio
+    label: Escritório
+    type: file
+    path: conteudo/escritorio.json
+    fields:
+      - name: nome
+        label: Nome do escritório
+        type: string
+        required: true
+      - name: cnpj
+        label: CNPJ
+        type: string
+        description: Exibido no rodapé e na link da bio.
+      - name: crc
+        label: Número do CRC
+        type: string
+        description: 'Preencha somente após confirmar com o CRC-PE. Enquanto vazio, nada é publicado.'
+      - name: categoria_crc
+        label: Categoria do CRC
+        type: string
+        description: 'Ex.: Contador. Só aparece junto do número do CRC.'
+      - name: whatsapp
+        label: WhatsApp (só números)
+        type: string
+        required: true
+        description: 'Use 55 + DDD + número, sem espaços ou símbolos. Atualiza os links marcados do site.'
+        pattern: { regex: "^55[0-9]{10,11}$", message: "Use 55 + DDD + número" }
+      - name: instagram
+        label: Usuário do Instagram
+        type: string
+        description: 'Ex.: @ednayfrancacontabilidade'
+      - name: endereco
+        label: Endereço / localização
+        type: string
+        description: 'Ex.: Ouro Preto, Olinda-PE'
+
+  - name: aviso
+    label: Faixa de aviso
+    type: file
+    path: conteudo/aviso.json
+    fields:
+      - name: ativo
+        label: Mostrar aviso no topo
+        type: boolean
+        default: false
+      - name: texto
+        label: Texto do aviso
+        type: string
+        options: { maxlength: 160 }
+        description: 'Deixe vazio para não mostrar nada.'
+      - name: link
+        label: Link "Ver mais" (opcional)
+        type: string
+        description: 'Endereço completo começando com https://.'
+      - name: inicio
+        label: Mostrar a partir de
+        type: date
+        description: 'Opcional; vazio = sem data de início.'
+      - name: fim
+        label: Mostrar até
+        type: date
+        description: 'Opcional; vazio = sem data de fim.'
+
+  - name: mensagens
+    label: Mensagens de WhatsApp
+    type: file
+    path: conteudo/mensagens.json
+    fields:
+      - name: itens
+        label: Mensagens por contexto
+        type: object
+        list: true
+        description: 'Cada chave altera o texto do botão correspondente, mantendo o número do escritório.'
+        fields:
+          - name: chave
+            label: Identificador (não alterar)
+            type: string
+            required: true
+          - name: texto
+            label: Mensagem
+            type: text
+            required: true
+
+  - name: menu
+    label: Menu principal
+    type: file
+    path: conteudo/menu.json
+    fields:
+      - name: itens
+        label: Itens do menu
+        type: object
+        list: true
+        fields:
+          - name: chave
+            label: Identificador (não alterar)
+            type: string
+            required: true
+          - name: rotulo
+            label: Texto exibido
+            type: string
+            required: true
+            options: { maxlength: 24 }
+          - name: visivel
+            label: Mostrar no menu
+            type: boolean
+            default: true
+
+  - name: faq
+    label: Perguntas frequentes
+    type: file
+    path: conteudo/faq.json
+    fields:
+      - name: titulo
+        label: Título da seção
+        type: string
+      - name: itens
+        label: Perguntas e respostas
+        type: object
+        list: true
+        description: 'A seção só aparece quando houver ao menos uma pergunta ativa.'
+        fields:
+          - name: pergunta
+            label: Pergunta
+            type: string
+            required: true
+          - name: resposta
+            label: Resposta
+            type: text
+            required: true
+          - name: categoria
+            label: Categoria (opcional)
+            type: string
+          - name: ativo
+            label: Publicada
+            type: boolean
+            default: true
+
   - name: instagram
     label: Instagram
     type: file

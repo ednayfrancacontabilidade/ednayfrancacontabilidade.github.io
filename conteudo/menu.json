@@ -1,0 +1,8 @@
+{
+  "itens": [
+    { "chave": "inicio", "rotulo": "Início", "visivel": true },
+    { "chave": "servicos", "rotulo": "Serviços", "visivel": true },
+    { "chave": "ferramentas", "rotulo": "Ferramentas", "visivel": true },
+    { "chave": "contato", "rotulo": "Contato", "visivel": true }
+  ]
+}
