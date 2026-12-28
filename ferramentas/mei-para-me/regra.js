@@ -17,6 +17,23 @@
       observacoes: 'Quem faturou até R$ 110 mil em 2026 pode pedir (re)enquadramento como MEI a partir de 01/2027 segundo o gov.br/memp — análise caso a caso pelo escritório. MEI passa a permitir até 2 empregados a partir de 2027 (LC 238/2026). Limite de simulação por campo (parâmetro de interface, não fiscal): R$ 1.000.000/mês — acima disso a ferramenta direciona para análise individual.',
       revisado_por: 'Ednay França',
       revisado_em: '2026-11-27'
+    },
+    {
+      vigencia_inicio: '2027-01-01',
+      vigencia_fim: '2027-12-31',
+      teto_mei: 110000,
+      margem_excesso_pct: 20,
+      teto_2027: 110000,
+      teto_2028: 140000,
+      empregados_mei_2027: 2,
+      teto_me_simples: 360000,
+      limite_simulacao_mensal: 1000000,
+      status: 'pendente_validacao',
+      fonte: 'LC 238/2026, arts. 1º, 2º e 10 — https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm',
+      base_legal: 'Teto MEI 2027: R$ 110.000 (LC 238/2026, art. 2º), proporcional de R$ 9.166,67/mês, com tolerância de 20% até R$ 132.000. Teto 2028: R$ 140.000 (art. 1º), sujeito a condição orçamentária a conferir.',
+      observacoes: 'Regra de 2027 EM CONFERÊNCIA (só a Ednay muda status para validado). [[PENDENTE: conferir no texto da lei se os 2 empregados valem para todo MEI ou apenas MEI rural]] · [[PENDENTE: condição orçamentária do teto de R$ 140.000 para 2028]] · Perdão de dívidas de INSS do MEI (LC 238/2026): conferir condições, requerimento e pagamentos em dia exigidos.',
+      revisado_por: null,
+      revisado_em: null
     }
   ];
 

@@ -41,8 +41,7 @@
         <a class="nav-inicio" href="../../">Início</a>
         <a class="nav-servicos" href="../../servicos/">Serviços</a>
         <a href="../" aria-current="page">Ferramentas</a>
-        <a href="../../academia/">Academia</a>
-        <a class="nav-contato" href="../../contato/">Contato</a>
+                <a class="nav-contato" href="../../contato/">Contato</a>
       </nav>
       <button type="button" class="tema-botao" data-tema-botao aria-pressed="false" aria-label="Alternar entre modo claro e escuro">
         <svg class="tema-botao__icone tema-botao__icone--sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -117,8 +116,7 @@
           <a href="../../">Início</a>
           <a href="../../servicos/">Serviços</a>
           <a href="../">Ferramentas</a>
-          <a href="../../academia/">Academia</a>
-          <a href="../../contato/">Contato</a>
+                    <a href="../../contato/">Contato</a>
         </div>
         <div>
           <strong>Contato</strong>
@@ -218,6 +216,9 @@
       var nota = atividade === 'caminhoneiro'
         ? '<p class="resultado__total">Transporte de cargas com prestação de serviço municipal soma ISS — confirme seu caso com a Ednay.</p>'
         : '';
+      if (calc.em_conferencia) {
+        nota += '<p class="resultado__total">A guia de dezembro/2026, paga em janeiro de 2027, ainda usa o valor de 2026. Confira com a Ednay antes de pagar.</p>';
+      }
 
       resultado.hidden = false;
       acoes.hidden = false;

@@ -41,6 +41,12 @@
     if (caminhoneiro) {
       componentes.push({ nome: 'ICMS (fixo, transporte de cargas)', valor: centavos(regra.icms) });
     }
+    if (regra.cbs != null) {
+      componentes.push({ nome: 'CBS (fixo)', valor: Number(regra.cbs) });
+    }
+    if (regra.ibs != null) {
+      componentes.push({ nome: 'IBS (fixo)', valor: Number(regra.ibs) });
+    }
 
     var mensal = centavos(componentes.reduce(function (s, c) { return s + c.valor; }, 0));
 

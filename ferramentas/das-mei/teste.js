@@ -43,4 +43,17 @@ assert.strictEqual(situacaoRegra('2025-06-15', [regraValida]).estado, 'sem-regra
 assert.strictEqual(situacaoRegra('2026-06-15', [{ ...regraValida, status: 'pendente' }]).estado, 'pendente');
 assert.strictEqual(situacaoRegra('2026-06-15', [{ ...regraValida, status: 'pendente_validacao' }]).estado, 'previa');
 
+const { REGRAS_DAS_MEI } = require('./regra.js');
+const regra2027 = REGRAS_DAS_MEI.find((r) => r.vigencia_inicio === '2027-01-01');
+assert.ok(regra2027, 'regra de 2027 presente');
+assert.strictEqual(regra2027.status, 'pendente_validacao');
+assert.strictEqual(calcularDasMei('comercio', regra2027).mensal, 89.15);
+assert.strictEqual(calcularDasMei('servicos', regra2027).mensal, 93.15);
+assert.strictEqual(calcularDasMei('ambos', regra2027).mensal, 94.15);
+assert.strictEqual(calcularDasMei('caminhoneiro', regra2027).mensal, 211.16);
+assert.strictEqual(calcularDasMei('comercio', regra2027).em_conferencia, true);
+assert.strictEqual(situacaoRegra('2026-12-31', REGRAS_DAS_MEI).estado, 'valida');
+assert.strictEqual(situacaoRegra('2027-01-05', REGRAS_DAS_MEI).estado, 'previa');
+assert.strictEqual(situacaoRegra('2027-12-31', REGRAS_DAS_MEI).estado, 'previa');
+
 console.log('todos os testes passaram');
