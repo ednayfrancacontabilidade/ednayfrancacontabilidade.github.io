@@ -1383,6 +1383,54 @@ html[data-tema="escuro"][data-paleta="esmeralda"] {
   .topo__cta { display: none; }
 }
 
+/* ---------- widget do Instagram (conteudo/instagram.json) ---------- */
+.insta-widget {
+  padding: 20px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--papel-2);
+  box-shadow: var(--sombra);
+}
+.insta-widget__topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.insta-widget__icone {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ouro-claro);
+  color: var(--ouro-texto);
+}
+.insta-widget__icone svg { width: 22px; height: 22px; }
+.insta-widget__topo > div { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.insta-widget__topo strong { font-size: .95rem; color: var(--tinta); }
+.insta-widget__topo > div span { font-size: .78rem; color: var(--texto-suave); }
+.insta-widget__perfil {
+  flex: none;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.insta-widget__texto {
+  margin: 12px 0 0;
+  font-size: .9rem;
+  color: var(--texto-suave);
+}
+.insta-widget__cta { margin-top: 14px; }
+.insta-widget__posts {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.insta-widget__posts .instagram-media { width: 100% !important; min-width: 0 !important; }
+
 html[data-paleta="petroleo"] {
   --papel: #f3f7f7;
   --papel-2: #fbfdfd;

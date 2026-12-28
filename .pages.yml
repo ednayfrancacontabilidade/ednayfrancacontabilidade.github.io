@@ -373,6 +373,31 @@ content:
         label: Rodapé - WhatsApp
         type: string
 
+  - name: instagram
+    label: Instagram
+    type: file
+    path: conteudo/instagram.json
+    fields:
+      - name: usuario
+        label: Usuário
+        type: string
+        description: Ex.: @ednayfrancacontabilidade
+      - name: perfil
+        label: Link do perfil
+        type: string
+        description: Endereço completo (https://instagram.com/...).
+      - name: titulo
+        label: Título do bloco
+        type: string
+      - name: texto
+        label: Descrição
+        type: text
+      - name: posts
+        label: Posts em destaque (links)
+        type: string
+        list: true
+        description: 'Cole links https://www.instagram.com/p/... para exibir o embed oficial de cada post. Deixe vazio para mostrar só o convite ao perfil.'
+
   - name: tema
     label: Identidade visual
     type: file
