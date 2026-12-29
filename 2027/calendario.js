@@ -33,6 +33,11 @@
     grade.textContent = '';
     lista.textContent = '';
 
+    function etiqueta(o) {
+      return criar('span', 'cal-tipo cal-tipo--' + (o.tipo === 'lembrete' ? 'lembrete' : 'prazo'),
+        o.tipo === 'lembrete' ? 'Lembrete' : 'Prazo');
+    }
+
     MESES.forEach(function (nome, indice) {
       var mes = criar('article', 'cal-mes');
       mes.appendChild(criar('h3', null, MESES_CURTOS[indice]));
@@ -41,7 +46,10 @@
       });
       itens.forEach(function (o) {
         var tag = criar('div', 'cal-item');
-        tag.appendChild(criar('strong', null, o.dia ? 'Dia ' + o.dia : 'No mês'));
+        var topo = criar('div', 'cal-item__topo');
+        topo.appendChild(criar('strong', null, o.dia ? 'Dia ' + o.dia : 'No mês'));
+        topo.appendChild(etiqueta(o));
+        tag.appendChild(topo);
         tag.appendChild(criar('span', null, o.titulo));
         mes.appendChild(tag);
       });
@@ -49,57 +57,49 @@
       grade.appendChild(mes);
     });
 
-    /* Mobile: "o que vence primeiro" a partir da data de hoje */
+    /* Mobile: "o que vence primeiro" a partir da data de hoje, na ordem do ano */
     var hoje = new Date();
-    var proximos = [];
+    var corte = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+    var linhas = [];
     obrigacoes.forEach(function (o) {
-      if (!o.dia) return;
-      var mes = Number(o.mes);
-      for (var i = 0; i < 12; i++) {
-        var m = mes == null ? i : mes;
-        var data = new Date(ano, m, Number(o.dia));
-        if (data < new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate())) continue;
-        proximos.push({ data: data, obrigacao: o });
-        break;
-      }
+      var mes = o.recorrente && o.mes == null ? 0 : Number(o.mes) || 0;
+      var data = Number(o.dia) > 0 ? new Date(ano, mes, Number(o.dia)) : null;
+      if (data && data < (ano === corte.getFullYear() ? corte : new Date(ano, 0, 1))) return;
+      linhas.push({ mes: mes, dia: Number(o.dia) || 0, data: data, obrigacao: o });
     });
-    proximos.sort(function (a, b) { return a.data - b.data; });
-    proximos.forEach(function (p) {
+    linhas.sort(function (a, b) { return (a.mes - b.mes) || (a.dia - b.dia); });
+    linhas.forEach(function (p) {
       var linha = criar('div', 'cal-linha');
-      linha.appendChild(criar('strong', null, p.data.getDate() + '/' + String(p.data.getMonth() + 1).padStart(2, '0') + '/' + ano));
+      linha.appendChild(criar('strong', null, p.data
+        ? p.data.getDate() + '/' + String(p.data.getMonth() + 1).padStart(2, '0') + '/' + ano
+        : MESES[p.mes]));
       var texto = criar('div');
-      texto.appendChild(criar('strong', null, p.obrigacao.titulo));
+      var cabeca = criar('div', 'cal-linha__topo');
+      cabeca.appendChild(criar('strong', null, p.obrigacao.titulo));
+      cabeca.appendChild(etiqueta(p.obrigacao));
+      texto.appendChild(cabeca);
       texto.appendChild(criar('p', null, p.obrigacao.descricao || ''));
-      linha.appendChild(texto);
-      lista.appendChild(linha);
-    });
-    obrigacoes.filter(function (o) { return !o.dia; }).forEach(function (o) {
-      var linha = criar('div', 'cal-linha');
-      linha.appendChild(criar('strong', null, MESES[Number(o.mes) || 0]));
-      var texto = criar('div');
-      texto.appendChild(criar('strong', null, o.titulo));
-      texto.appendChild(criar('p', null, (o.descricao || '') + ' Confirme a data exata com a Ednay.'));
       linha.appendChild(texto);
       lista.appendChild(linha);
     });
     if (!lista.children.length) lista.appendChild(criar('p', 'cal-vazio', 'Nenhum prazo cadastrado ainda.'));
 
     document.getElementById('baixar-ics').addEventListener('click', function () {
-      var linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ednay Franca Contabilidade//Calendario 2027//PT'];
+      var linhasIcs = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ednay Franca Contabilidade//Calendario ' + ano + '//PT'];
       obrigacoes.filter(function (o) { return Number(o.dia) > 0; }).forEach(function (o, i) {
         var mes = o.recorrente && o.mes == null ? 1 : (Number(o.mes) + 1);
         var d = String(mes).padStart(2, '0') + String(Number(o.dia)).padStart(2, '0');
-        linhas.push('BEGIN:VEVENT');
-        linhas.push('UID:ednay-2027-' + i + '@ednayfrancacontabilidade.github.io');
-        linhas.push('DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z');
-        linhas.push('DTSTART;VALUE=DATE:' + ano + d);
-        if (o.recorrente) linhas.push('RRULE:FREQ=MONTHLY;BYMONTHDAY=' + Number(o.dia) + ';UNTIL=' + ano + '1231');
-        linhas.push('SUMMARY:' + o.titulo);
-        linhas.push('DESCRIPTION:' + txt(o.descricao).replace(/[\r\n,;]/g, ' '));
-        linhas.push('END:VEVENT');
+        linhasIcs.push('BEGIN:VEVENT');
+        linhasIcs.push('UID:ednay-' + ano + '-' + i + '@ednayfrancacontabilidade.github.io');
+        linhasIcs.push('DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z');
+        linhasIcs.push('DTSTART;VALUE=DATE:' + ano + d);
+        if (o.recorrente) linhasIcs.push('RRULE:FREQ=MONTHLY;BYMONTHDAY=' + Number(o.dia) + ';UNTIL=' + ano + '1231');
+        linhasIcs.push('SUMMARY:' + o.titulo);
+        linhasIcs.push('DESCRIPTION:' + txt(o.descricao).replace(/[\r\n,;]/g, ' '));
+        linhasIcs.push('END:VEVENT');
       });
-      linhas.push('END:VCALENDAR');
-      var blob = new Blob([linhas.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      linhasIcs.push('END:VCALENDAR');
+      var blob = new Blob([linhasIcs.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'lembretes-efc-' + ano + '.ics';
