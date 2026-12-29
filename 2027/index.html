@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR" data-paleta="escritorio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendário 2027 e MEI × ME | Ednay França Contabilidade</title>
+  <meta name="description" content="Calendário 2027 com os prazos do MEI, lembretes para baixar e comparador lado a lado entre MEI e Microempresa, com as regras do escritório.">
+  <meta name="theme-color" content="#0F2A04">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../core/estilo.css">
+  <link rel="stylesheet" href="calendario.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo__linha">
+      <a class="marca" href="../">
+        <span class="marca__selo" aria-hidden="true">EF</span>
+        <span class="marca__texto"><strong>Ednay França</strong><small>Contabilidade</small></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a class="nav-inicio" href="../" data-menu-item="inicio">Início</a>
+        <a class="nav-servicos" href="../servicos/" data-menu-item="servicos">Serviços</a>
+        <a href="../ferramentas/" data-menu-item="ferramentas">Ferramentas</a>
+        <a class="nav-contato" href="../contato/" data-menu-item="contato">Contato</a>
+      </nav>
+      <button type="button" class="tema-botao" data-tema-botao aria-pressed="false" aria-label="Alternar entre modo claro e escuro">
+        <svg class="tema-botao__icone tema-botao__icone--sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></svg>
+        <svg class="tema-botao__icone tema-botao__icone--lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.78 9.78z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container pagina-2027">
+    <section class="bloco">
+      <div class="secao__cabeca">
+        <div>
+          <span class="selo-capa" id="cal-titulo-selo">Calendário 2027</span>
+          <h1 id="cal-titulo">Calendário 2027</h1>
+          <p id="cal-texto">Os prazos documentados nas regras do escritório.</p>
+        </div>
+        <button type="button" class="botao botao--verde" id="baixar-ics">Baixar lembretes (.ics)</button>
+      </div>
+      <div id="calendario-grade" class="calendario-grade"></div>
+      <div id="calendario-lista" class="calendario-lista"></div>
+    </section>
+
+    <section class="bloco" aria-labelledby="comparador-titulo">
+      <div class="secao__cabeca">
+        <div>
+          <span class="selo-capa">MEI × ME</span>
+          <h2 id="comparador-titulo">Quando vale a pena virar Microempresa?</h2>
+          <p>Compare os limites e as obrigações com as regras em conferência do escritório.</p>
+        </div>
+        <a class="botao botao--ouro" href="../ferramentas/mei-para-me/">Simular meu faturamento →</a>
+      </div>
+      <div id="comparador" class="comparador"></div>
+    </section>
+  </main>
+
+  <nav class="raiox-barra" aria-label="Navegação rápida">
+    <a href="../"><span>Início</span></a>
+    <a href="../ferramentas/"><span>Ferramentas</span></a>
+    <a href="https://wa.me/5581984474821" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+  </nav>
+
+  <footer class="rodape">
+    <div class="container rodape__linha">© <span class="ano-atual"></span> Ednay França Contabilidade · CNPJ 11.577.035/0001-04 · Ouro Preto, Olinda-PE</div>
+  </footer>
+
+  <script src="../core/app.js"></script>
+  <script src="calendario.js"></script>
+</body>
+</html>

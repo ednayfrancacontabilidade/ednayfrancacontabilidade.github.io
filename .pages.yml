@@ -528,6 +528,27 @@ content:
             type: boolean
             default: true
 
+  - name: calendario
+    label: Calendário 2027
+    type: file
+    path: conteudo/calendario.json
+    description: 'Prazos documentados pelo escritório. Só inclua datas confirmadas; o comparador MEI × ME lê Regras fiscais.'
+    fields:
+      - { name: ano, label: Ano, type: number, required: true }
+      - { name: titulo, label: Título, type: string }
+      - { name: texto, label: Descrição, type: text }
+      - name: obrigacoes
+        label: Obrigações
+        type: object
+        list: true
+        fields:
+          - { name: titulo, label: Nome da obrigação, type: string, required: true }
+          - { name: mes, label: Mês (0 = janeiro … 11 = dezembro), type: number, required: true }
+          - { name: dia, label: Dia (0 = sem dia fixo), type: number, required: true }
+          - { name: recorrente, label: Repete todo mês, type: boolean, default: false }
+          - { name: descricao, label: Descrição, type: text }
+          - { name: fonte, label: Fonte, type: string }
+
   - name: raiox
     label: Raio-X 2027
     type: file
