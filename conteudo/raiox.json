@@ -1,0 +1,30 @@
+{
+  "selo": "Raio-X 2027",
+  "titulo": "O que muda para o seu negócio?",
+  "texto": "Responda 5 perguntas rápidas e veja sua situação, o que muda em 2027 e o próximo prazo — sem cadastro, direto no aparelho.",
+  "perguntas": {
+    "momento": "Qual é o seu momento?",
+    "atividade": "O que você vende ou presta?",
+    "faturamento": "Quanto você fatura por mês?",
+    "empregados": "Quantas pessoas trabalham com você?",
+    "preocupacao": "Qual é a sua maior preocupação?"
+  },
+  "opcoes": {
+    "momento": [
+      "Quero abrir meu negócio",
+      "Sou MEI e quero ficar em dia",
+      "Meu MEI está crescendo",
+      "Tenho empresa",
+      "Quero cuidar da minha aposentadoria"
+    ],
+    "atividade": ["Vendo produtos", "Presto serviços", "Os dois"],
+    "empregados": ["Ninguém", "1 pessoa", "2 ou mais"],
+    "preocupacao": [
+      "Pagar o DAS em dia",
+      "Aumentei o faturamento",
+      "Quero abrir ou formalizar",
+      "Entender o Simples e a reforma",
+      "Aposentadoria e previdência"
+    ]
+  }
+}
