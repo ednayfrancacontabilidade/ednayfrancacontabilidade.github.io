@@ -1,0 +1,23 @@
+{
+  "ano": 2027,
+  "titulo": "Calendário 2027",
+  "texto": "Os prazos documentados nas regras do escritório. Confira sempre com a Ednay antes de pagar ou declarar.",
+  "obrigacoes": [
+    {
+      "titulo": "DAS do MEI",
+      "mes": 0,
+      "dia": 20,
+      "recorrente": true,
+      "descricao": "Vencimento mensal do DAS, todo dia 20. Em janeiro, a guia de dezembro/2026 ainda usa o valor antigo de 2026.",
+      "fonte": "Portal do Empreendedor / PGMEI"
+    },
+    {
+      "titulo": "DASN-SIMEI",
+      "mes": 0,
+      "dia": 0,
+      "recorrente": false,
+      "descricao": "Declaração anual do MEI, em janeiro do ano seguinte, referente ao ano anterior.",
+      "fonte": "Receita Federal — DASN-SIMEI"
+    }
+  ]
+}
