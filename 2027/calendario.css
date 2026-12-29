@@ -57,6 +57,31 @@
 
 .pagina-2027 .secao__cabeca > div { flex: 1 1 420px; }
 .pagina-2027 .secao__cabeca > .botao { flex: none; align-self: center; }
+.perfil-seletor { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px; }
+.perfil-botao {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--papel-2);
+  color: var(--texto-suave);
+  font: 700 .88rem/1.2 var(--fonte-texto);
+  cursor: pointer;
+}
+.perfil-botao--ativo { background: var(--marca); border-color: var(--marca); color: #fff; }
+.calendario-grade[hidden], .calendario-lista[hidden] { display: none; }
+.calendario-nota { display: grid; justify-items: start; gap: 12px; margin-top: 14px; }
+.cal-nota-aviso {
+  margin: 0;
+  padding: 18px;
+  border: 1px dashed var(--borda);
+  border-radius: 12px;
+  background: var(--papel-2);
+  color: var(--texto-suave);
+  font-size: .94rem;
+  line-height: 1.6;
+}
+.botao:disabled { opacity: .45; cursor: not-allowed; }
 .raiox-barra { display: none; }
 @media (min-width: 721px) {
   .calendario-lista { display: none; }

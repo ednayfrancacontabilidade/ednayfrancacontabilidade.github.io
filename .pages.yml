@@ -532,17 +532,27 @@ content:
     label: Calendário 2027
     type: file
     path: conteudo/calendario.json
-    description: 'Prazos e lembretes documentados pelo escritório. Use tipo "prazo" só para data confirmada e "lembrete" quando o dia ainda não estiver definido; o comparador MEI × ME lê Regras fiscais.'
+    description: 'Prazos e lembretes documentados pelo escritório, por perfil de cliente. Use tipo "prazo" só para data confirmada e "lembrete" quando o dia ainda não estiver definido. Não publique datas sem confirmação; o comparador MEI × ME lê Regras fiscais.'
     fields:
       - { name: ano, label: Ano, type: number, required: true }
       - { name: titulo, label: Título, type: string }
       - { name: texto, label: Descrição, type: text }
+      - name: perfis
+        label: Perfis de cliente
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Identificador (mei, simples, presumido)", type: string, required: true }
+          - { name: nome, label: Nome exibido, type: string, required: true }
+          - { name: descricao, label: Descrição curta, type: string }
+          - { name: em_conferencia, label: Aviso quando não houver datas publicadas, type: text }
       - name: obrigacoes
         label: Obrigações
         type: object
         list: true
         fields:
           - { name: titulo, label: Nome da obrigação, type: string, required: true }
+          - { name: perfis, label: "Perfis (mei, simples, presumido — um ou mais)", type: string, list: true }
           - { name: mes, label: Mês (0 = janeiro … 11 = dezembro), type: number, required: true }
           - { name: dia, label: Dia (0 = sem dia fixo), type: number, required: true }
           - name: tipo
