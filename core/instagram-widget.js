@@ -24,8 +24,12 @@
       ? dados.perfil : 'https://www.instagram.com/ednayfrancacontabilidade/';
     var titulo = dados.titulo || 'Acompanhe por aqui';
     var texto = dados.texto || 'Dicas, novidades e o dia a dia do escritório no Instagram.';
+    /* Aceita https://www.instagram.com/p/CODIGO/ e
+       https://www.instagram.com/usuario/p/CODIGO/ (formato salvo pelo CMS). */
     var posts = Array.isArray(dados.posts) ? dados.posts
-      .filter(function (link) { return /^https:\/\/www\.instagram\.com\/(p|reel)\/[A-Za-z0-9_-]+\/?/.test(String(link || '')); })
+      .filter(function (link) {
+        return /^https:\/\/www\.instagram\.com\/(?:[A-Za-z0-9._]+\/)?(?:p|reel)\/[A-Za-z0-9_-]+\/?/.test(String(link || ''));
+      })
       .slice(0, 4) : [];
 
     alvos.forEach(function (alvo) {
