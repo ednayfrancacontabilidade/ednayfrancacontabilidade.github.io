@@ -1,0 +1,10 @@
+{
+  "ativo": false,
+  "provedor": "",
+  "id_publico": "",
+  "eventos": {
+    "whatsapp_clique": true,
+    "ferramenta_usada": true,
+    "rolagem": true
+  }
+}
