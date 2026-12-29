@@ -528,6 +528,33 @@ content:
             type: boolean
             default: true
 
+  - name: raiox
+    label: Raio-X 2027
+    type: file
+    path: conteudo/raiox.json
+    description: 'Textos e opções do questionário. Os valores fiscais vêm de Regras fiscais e não são editados aqui.'
+    fields:
+      - { name: selo, label: Selo, type: string }
+      - { name: titulo, label: Título, type: string }
+      - { name: texto, label: Descrição, type: text }
+      - name: perguntas
+        label: Perguntas
+        type: object
+        fields:
+          - { name: momento, label: Momento, type: string }
+          - { name: atividade, label: Atividade, type: string }
+          - { name: faturamento, label: Faturamento, type: string }
+          - { name: empregados, label: Empregados, type: string }
+          - { name: preocupacao, label: Preocupação, type: string }
+      - name: opcoes
+        label: Opções
+        type: object
+        fields:
+          - { name: momento, label: Momentos, type: string, list: true }
+          - { name: atividade, label: Atividades, type: string, list: true }
+          - { name: empregados, label: Equipe, type: string, list: true }
+          - { name: preocupacao, label: Preocupações, type: string, list: true }
+
   - name: medicao
     label: Medição
     type: file

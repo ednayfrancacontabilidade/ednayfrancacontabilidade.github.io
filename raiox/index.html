@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR" data-paleta="escritorio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raio-X 2027 | Ednay França Contabilidade</title>
+  <meta name="description" content="Responda 5 perguntas e veja o que muda para o seu negócio em 2027: situação, próximos prazos e um resumo pronto para falar com a Ednay.">
+  <meta name="theme-color" content="#0F2A04">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../core/estilo.css">
+  <link rel="stylesheet" href="raiox.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="container topo__linha">
+      <a class="marca" href="../">
+        <span class="marca__selo" aria-hidden="true">EF</span>
+        <span class="marca__texto"><strong>Ednay França</strong><small>Contabilidade</small></span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <a class="nav-inicio" href="../" data-menu-item="inicio">Início</a>
+        <a class="nav-servicos" href="../servicos/" data-menu-item="servicos">Serviços</a>
+        <a href="../ferramentas/" data-menu-item="ferramentas">Ferramentas</a>
+        <a class="nav-contato" href="../contato/" data-menu-item="contato">Contato</a>
+      </nav>
+      <button type="button" class="tema-botao" data-tema-botao aria-pressed="false" aria-label="Alternar entre modo claro e escuro">
+        <svg class="tema-botao__icone tema-botao__icone--sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></svg>
+        <svg class="tema-botao__icone tema-botao__icone--lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.78 9.78z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="container raiox">
+    <div class="raiox__topo">
+      <span class="selo-capa" id="raiox-selo">Raio-X 2027</span>
+      <h1 id="raiox-titulo">O que muda para o seu negócio?</h1>
+      <p id="raiox-texto">Responda 5 perguntas rápidas e veja sua situação, o que muda em 2027 e o próximo prazo — sem cadastro, direto no aparelho.</p>
+      <p class="raiox__progresso"><span id="raiox-progresso-texto" role="status" aria-live="polite"></span></p>
+      <div class="raiox__barra" aria-hidden="true"><span id="raiox-barra-preenchimento"></span></div>
+    </div>
+
+    <div class="raiox__layout">
+      <div class="raiox__perguntas" id="raiox-perguntas" aria-live="polite"></div>
+      <aside class="raiox__ficha" id="raiox-ficha" aria-label="Ficha do seu negócio">
+        <div class="ficha__cabeca">
+          <strong>FICHA DO SEU NEGÓCIO</strong>
+          <button type="button" id="raiox-recomecar" class="botao botao--discreto" hidden>Recomeçar</button>
+        </div>
+        <dl id="raiox-ficha-lista"></dl>
+        <div id="raiox-resultado" class="ficha__resultado" hidden></div>
+      </aside>
+    </div>
+
+    <div class="raiox__resultado-mobile" id="raiox-resultado-mobile" hidden></div>
+  </main>
+
+  <nav class="raiox-barra" aria-label="Navegação rápida">
+    <a href="../"><span>Início</span></a>
+    <a href="../ferramentas/"><span>Ferramentas</span></a>
+    <a href="https://wa.me/5581984474821" target="_blank" rel="noopener"><span>WhatsApp</span></a>
+  </nav>
+
+  <footer class="rodape">
+    <div class="container rodape__linha">© <span class="ano-atual"></span> Ednay França Contabilidade · CNPJ 11.577.035/0001-04 · Ouro Preto, Olinda-PE</div>
+  </footer>
+
+  <script src="../core/app.js"></script>
+  <script src="raiox.js"></script>
+</body>
+</html>
