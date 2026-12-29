@@ -94,3 +94,12 @@ if (!document.querySelector('script[src*="cms-fase1.js"]')) {
   scriptCms.src = srcCms ? new URL('cms-fase1.js', srcCms).href : '/core/cms-fase1.js';
   document.head.appendChild(scriptCms);
 }
+
+/* ---------- Fase 1 do efc.md (medição e textos do teto) ---------- */
+['medicao.js', 'teto.js'].forEach((arquivo) => {
+  if (document.querySelector('script[src*="' + arquivo + '"]')) return;
+  const srcExtra = document.currentScript && document.currentScript.src;
+  const scriptExtra = document.createElement('script');
+  scriptExtra.src = srcExtra ? new URL(arquivo, srcExtra).href : '/core/' + arquivo;
+  document.head.appendChild(scriptExtra);
+});

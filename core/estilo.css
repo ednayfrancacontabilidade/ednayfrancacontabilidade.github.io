@@ -1474,6 +1474,8 @@ html[data-tema="escuro"][data-paleta="esmeralda"] {
   color: var(--texto-suave);
 }
 .faq-cms__lista details p { margin: 8px 0 0; color: var(--texto-suave); line-height: 1.6; }
+.teto-aviso { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 20px; }
+.teto-aviso a { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 html[data-paleta="petroleo"] {
   --papel: #f3f7f7;

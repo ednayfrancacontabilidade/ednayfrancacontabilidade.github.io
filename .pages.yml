@@ -528,6 +528,51 @@ content:
             type: boolean
             default: true
 
+  - name: medicao
+    label: Medição
+    type: file
+    path: conteudo/medicao.json
+    description: 'Só registra eventos quando ativo e com ID público válido. Use um ID público (GoatCounter ou Umami); nunca guarde chave secreta.'
+    fields:
+      - name: ativo
+        label: Ativar medição
+        type: boolean
+        default: false
+      - name: provedor
+        label: Provedor
+        type: select
+        options:
+          values:
+            - { value: "", label: "Nenhum" }
+            - { value: goatcounter, label: GoatCounter }
+            - { value: umami, label: Umami }
+      - name: id_publico
+        label: ID público
+        type: string
+        description: 'GoatCounter: código do site (ex.: efc). Umami: Website ID.'
+      - name: script_url
+        label: URL do script (Umami)
+        type: string
+        description: 'Opcional; endereço HTTPS do script.js do Umami.'
+      - name: eventos
+        label: Eventos registrados
+        type: object
+        fields:
+          - { name: whatsapp_clique, label: Clique no WhatsApp, type: boolean, default: true }
+          - { name: ferramenta_usada, label: Ferramenta aberta, type: boolean, default: true }
+          - { name: rolagem, label: Rolagem 50% e 90%, type: boolean, default: true }
+
+  - name: teto
+    label: Textos do teto
+    type: file
+    path: conteudo/teto.json
+    description: 'Aviso exibido na página MEI → ME quando ativo e com texto preenchido pela Ednay. Não publicar sem validar a regra.'
+    fields:
+      - { name: ativo, label: Mostrar aviso, type: boolean, default: false }
+      - { name: texto, label: Texto do aviso, type: text }
+      - { name: prazo, label: Prazo (opcional), type: string }
+      - { name: fonte, label: Link da fonte oficial, type: string }
+
   - name: instagram
     label: Instagram
     type: file
