@@ -532,7 +532,7 @@ content:
     label: Calendário 2027
     type: file
     path: conteudo/calendario.json
-    description: 'Prazos documentados pelo escritório. Só inclua datas confirmadas; o comparador MEI × ME lê Regras fiscais.'
+    description: 'Prazos e lembretes documentados pelo escritório. Use tipo "prazo" só para data confirmada e "lembrete" quando o dia ainda não estiver definido; o comparador MEI × ME lê Regras fiscais.'
     fields:
       - { name: ano, label: Ano, type: number, required: true }
       - { name: titulo, label: Título, type: string }
@@ -545,6 +545,14 @@ content:
           - { name: titulo, label: Nome da obrigação, type: string, required: true }
           - { name: mes, label: Mês (0 = janeiro … 11 = dezembro), type: number, required: true }
           - { name: dia, label: Dia (0 = sem dia fixo), type: number, required: true }
+          - name: tipo
+            label: Tipo
+            type: select
+            options:
+              values:
+                - { value: prazo, label: Prazo (data confirmada) }
+                - { value: lembrete, label: Lembrete (sem dia fixo) }
+            default: prazo
           - { name: recorrente, label: Repete todo mês, type: boolean, default: false }
           - { name: descricao, label: Descrição, type: text }
           - { name: fonte, label: Fonte, type: string }

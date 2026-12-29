@@ -1,23 +1,124 @@
 {
   "ano": 2027,
   "titulo": "Calendário 2027",
-  "texto": "Os prazos documentados nas regras do escritório. Confira sempre com a Ednay antes de pagar ou declarar.",
+  "texto": "Prazos e lembretes documentados nas regras do escritório: o DAS vence todo dia 20 e a declaração anual (DASN-SIMEI) é em janeiro. A Agenda Tributária oficial pode publicar outras datas — confirme sempre com a Ednay antes de pagar ou declarar.",
   "obrigacoes": [
     {
-      "titulo": "DAS do MEI",
+      "titulo": "DAS do MEI — janeiro",
       "mes": 0,
       "dia": 20,
-      "recorrente": true,
-      "descricao": "Vencimento mensal do DAS, todo dia 20. Em janeiro, a guia de dezembro/2026 ainda usa o valor antigo de 2026.",
-      "fonte": "Portal do Empreendedor / PGMEI"
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento do DAS de dezembro/2026, pago em janeiro: ainda usa o valor antigo de 2026 (conforme regras do escritório).",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2026.json"
     },
     {
-      "titulo": "DASN-SIMEI",
+      "titulo": "DASN-SIMEI — declaração anual de 2026",
       "mes": 0,
       "dia": 0,
+      "tipo": "lembrete",
       "recorrente": false,
-      "descricao": "Declaração anual do MEI, em janeiro do ano seguinte, referente ao ano anterior.",
-      "fonte": "Receita Federal — DASN-SIMEI"
+      "descricao": "Declaração anual do MEI em janeiro do ano seguinte, referente a 2026. O dia exato não está documentado nas regras do escritório — confirme a data com a Ednay.",
+      "fonte": "Receita Federal — DASN-SIMEI · conteudo/regras/checklist-mei-2027.json"
+    },
+    {
+      "titulo": "DAS do MEI — fevereiro",
+      "mes": 1,
+      "dia": 20,
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento mensal do DAS, dia 20. A partir desta guia entram os valores previstos para 2027, em conferência até a validação pela Ednay.",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
+    },
+    {
+      "titulo": "DAS do MEI — março",
+      "mes": 2,
+      "dia": 20,
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
+    },
+    {
+      "titulo": "DAS do MEI — abril",
+      "mes": 3,
+      "dia": 20,
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
+    },
+    {
+      "titulo": "DAS do MEI — maio",
+      "mes": 4,
+      "dia": 20,
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
+    },
+    {
+      "titulo": "DAS do MEI — junho",
+      "mes": 5,
+      "dia": 20,
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
+    },
+    {
+      "titulo": "DAS do MEI — julho",
+      "mes": 6,
+      "dia": 20,
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
+    },
+    {
+      "titulo": "DAS do MEI — agosto",
+      "mes": 7,
+      "dia": 20,
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
+    },
+    {
+      "titulo": "DAS do MEI — setembro",
+      "mes": 8,
+      "dia": 20,
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
+    },
+    {
+      "titulo": "DAS do MEI — outubro",
+      "mes": 9,
+      "dia": 20,
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
+    },
+    {
+      "titulo": "DAS do MEI — novembro",
+      "mes": 10,
+      "dia": 20,
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
+    },
+    {
+      "titulo": "DAS do MEI — dezembro",
+      "mes": 11,
+      "dia": 20,
+      "tipo": "prazo",
+      "recorrente": false,
+      "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
+      "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
     }
   ]
 }
