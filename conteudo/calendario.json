@@ -1,13 +1,34 @@
 {
   "ano": 2027,
   "titulo": "Calendário 2027",
-  "texto": "Prazos e lembretes documentados nas regras do escritório: o DAS vence todo dia 20 e a declaração anual (DASN-SIMEI) é em janeiro. A Agenda Tributária oficial pode publicar outras datas — confirme sempre com a Ednay antes de pagar ou declarar.",
+  "texto": "Prazos e lembretes documentados nas regras do escritório. Escolha seu perfil para ver só o que se aplica a você — e confirme sempre com a Ednay antes de pagar ou declarar.",
+  "perfis": [
+    {
+      "id": "mei",
+      "nome": "MEI",
+      "descricao": "Microempreendedor Individual",
+      "em_conferencia": ""
+    },
+    {
+      "id": "simples",
+      "nome": "Simples Nacional",
+      "descricao": "Empresa enquadrada no Simples",
+      "em_conferencia": "As guias e declarações de 2027 do Simples Nacional estão em conferência com a Ednay e com a Agenda Tributária oficial. Nenhuma data foi publicada ainda — chame a Ednay para saber as obrigações do seu caso."
+    },
+    {
+      "id": "presumido",
+      "nome": "Lucro Presumido",
+      "descricao": "Empresa enquadrada no Lucro Presumido",
+      "em_conferencia": "As guias e declarações de 2027 do Lucro Presumido estão em conferência com a Ednay e com a Agenda Tributária oficial. Nenhuma data foi publicada ainda — chame a Ednay para saber as obrigações do seu caso."
+    }
+  ],
   "obrigacoes": [
     {
       "titulo": "DAS do MEI — janeiro",
       "mes": 0,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento do DAS de dezembro/2026, pago em janeiro: ainda usa o valor antigo de 2026 (conforme regras do escritório).",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2026.json"
@@ -17,6 +38,7 @@
       "mes": 0,
       "dia": 0,
       "tipo": "lembrete",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Declaração anual do MEI em janeiro do ano seguinte, referente a 2026. O dia exato não está documentado nas regras do escritório — confirme a data com a Ednay.",
       "fonte": "Receita Federal — DASN-SIMEI · conteudo/regras/checklist-mei-2027.json"
@@ -26,6 +48,7 @@
       "mes": 1,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento mensal do DAS, dia 20. A partir desta guia entram os valores previstos para 2027, em conferência até a validação pela Ednay.",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
@@ -35,6 +58,7 @@
       "mes": 2,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
@@ -44,6 +68,7 @@
       "mes": 3,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
@@ -53,6 +78,7 @@
       "mes": 4,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
@@ -62,6 +88,7 @@
       "mes": 5,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
@@ -71,6 +98,7 @@
       "mes": 6,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
@@ -80,6 +108,7 @@
       "mes": 7,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
@@ -89,6 +118,7 @@
       "mes": 8,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
@@ -98,6 +128,7 @@
       "mes": 9,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
@@ -107,6 +138,7 @@
       "mes": 10,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
@@ -116,6 +148,7 @@
       "mes": 11,
       "dia": 20,
       "tipo": "prazo",
+      "perfis": ["mei"],
       "recorrente": false,
       "descricao": "Vencimento mensal do DAS, dia 20. Valores de 2027 em conferência — confirme o valor da sua atividade no PGMEI ou com a Ednay.",
       "fonte": "Portal do Empreendedor / PGMEI · conteudo/regras/das-mei-2027.json"
